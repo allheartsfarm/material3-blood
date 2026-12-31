@@ -31,20 +31,44 @@ pub enum TimeFormat {
     H12
     H24
 }
+pub fn TimeFormat.index(this: TimeFormat) -> u64 {
+    match this {
+        .H12 => 0u64,
+        .H24 => 1u64,
+    }
+}
 /// enum time_picker::TimePickerLayout
 pub enum TimePickerLayout {
     Vertical
     Horizontal
+}
+pub fn TimePickerLayout.index(this: TimePickerLayout) -> u64 {
+    match this {
+        .Vertical => 0u64,
+        .Horizontal => 1u64,
+    }
 }
 /// enum time_picker::TimePickerMode
 pub enum TimePickerMode {
     Dial
     Input
 }
+pub fn TimePickerMode.index(this: TimePickerMode) -> u64 {
+    match this {
+        .Dial => 0u64,
+        .Input => 1u64,
+    }
+}
 /// enum time_picker::Selection
 pub enum Selection {
     Hour
     Minute
+}
+pub fn Selection.index(this: Selection) -> u64 {
+    match this {
+        .Hour => 0u64,
+        .Minute => 1u64,
+    }
 }
 /// struct time_picker::Time
 pub struct Time {
@@ -65,10 +89,14 @@ pub struct TimePickerStrings {
     dismiss: str
 }
 /// const fn hour(self) -> u8
-pub fn Time.hour(this: material3.time_picker.Time) -> u8 {
+pub fn Time.hour(move this: material3.time_picker.Time) -> u8 {
     return this.hour
 }
 /// const fn minute(self) -> u8
-pub fn Time.minute(this: material3.time_picker.Time) -> u8 {
+pub fn Time.minute(move this: material3.time_picker.Time) -> u8 {
     return this.minute
+}
+/// fn default() -> Self
+pub fn TimePickerStrings.default() -> material3.time_picker.TimePickerStrings {
+    return material3.time_picker.TimePickerStrings { title_select_time: "Select time".clone(), title_enter_time: "Enter time".clone(), hour: "Hour".clone(), minute: "Minute".clone(), am: "AM".clone(), pm: "PM".clone(), switch_to_input: "Switch to text input mode for the time input.".clone(), switch_to_dial: "Switch to clock mode for the time input.".clone(), confirm: "OK".clone(), dismiss: "Cancel".clone() }
 }

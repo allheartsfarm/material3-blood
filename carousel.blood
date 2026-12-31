@@ -14,6 +14,12 @@ pub enum CarouselAlignment {
     Start
     Center
 }
+pub fn CarouselAlignment.index(this: CarouselAlignment) -> u64 {
+    match this {
+        .Start => 0u64,
+        .Center => 1u64,
+    }
+}
 /// enum carousel::CarouselStrategy
 pub enum CarouselStrategy {
     MultiBrowse { _0: f32 }
@@ -79,6 +85,39 @@ pub struct Strategy {
     start_shift_points: Vec<f32>
     end_shift_points: Vec<f32>
 }
+/// fn lerp_keyline(start: &Keyline, end: &Keyline, fraction: f32) -> Keyline
+pub fn keylines_lerp_keyline(start: material3.carousel.Keyline, r#end: material3.carousel.Keyline, fraction: f32) -> material3.carousel.Keyline {
+    let v_4: bool = false
+    let b_5: bool = false
+    let v_7: bool = false
+    let b_8: bool = false
+    let v_10: bool = false
+    let b_11: bool = false
+    let pick_end = (fraction >= 0.5)
+    let r_1 = material3.carousel.keylines_lerp(start.size, r#end.size, fraction)
+    let r_2 = material3.carousel.keylines_lerp(start.offset, r#end.offset, fraction)
+    let r_3 = material3.carousel.keylines_lerp(start.unadjusted_offset, r#end.unadjusted_offset, fraction)
+    if pick_end {
+        v_4 = r#end.is_focal
+    } else {
+        b_5 = start.is_focal
+        v_4 = b_5
+    }
+    if pick_end {
+        v_7 = r#end.is_anchor
+    } else {
+        b_8 = start.is_anchor
+        v_7 = b_8
+    }
+    if pick_end {
+        v_10 = r#end.is_pivot
+    } else {
+        b_11 = start.is_pivot
+        v_10 = b_11
+    }
+    let r_13 = material3.carousel.keylines_lerp(start.cutoff, r#end.cutoff, fraction)
+    return material3.carousel.Keyline { size: r_1, offset: r_2, unadjusted_offset: r_3, is_focal: v_4, is_anchor: v_7, is_pivot: v_10, cutoff: r_13 }
+}
 /// fn lerp(start: f32, stop: f32, fraction: f32) -> f32
 pub fn keylines_lerp(start: f32, stop: f32, fraction: f32) -> f32 {
     return (((1.0 - fraction) * start) + (fraction * stop))
@@ -101,13 +140,39 @@ pub fn keylines_coerce_in(value_: f32, lo: f32, hi: f32) -> f32 {
     }
     return v_1
 }
+/// fn new(keylines: Vec<Keyline>) -> Self
+pub fn KeylineList.new(move keylines: Vec<material3.carousel.Keyline>) -> material3.carousel.KeylineList {
+    return material3.carousel.KeylineList { keylines: keylines }
+}
+/// fn as_slice(&self) -> &[Keyline]
+pub fn KeylineList.as_slice(this: material3.carousel.KeylineList) -> [material3.carousel.Keyline] {
+    return this.keylines.clone()
+}
 /// fn into_vec(self) -> Vec<Keyline>
-pub fn KeylineList.into_vec(this: material3.carousel.KeylineList) -> Vec<material3.carousel.Keyline> {
+pub fn KeylineList.into_vec(move this: material3.carousel.KeylineList) -> Vec<material3.carousel.Keyline> {
     return this.keylines.clone()
 }
 /// fn is_empty(&self) -> bool
 pub fn KeylineList.is_empty(this: material3.carousel.KeylineList) -> bool {
     return this.keylines.clone().is_empty()
+}
+/// fn len(&self) -> usize
+pub fn KeylineList.len(this: material3.carousel.KeylineList) -> u64 {
+    return (this.keylines.clone().len())
+}
+/// fn get(&self, index: usize) -> Option<&Keyline>
+pub fn KeylineList.get(this: material3.carousel.KeylineList, index_: u64) -> Option<material3.carousel.Keyline> {
+    return material3.adapters.list.at(this.keylines.clone(), index_)
+}
+/// fn first(&self) -> Option<&Keyline>
+pub fn KeylineList.first(this: material3.carousel.KeylineList) -> Option<material3.carousel.Keyline> {
+    let r_1 = (this.keylines.clone().get_cloned(0))
+    return r_1
+}
+/// fn last(&self) -> Option<&Keyline>
+pub fn KeylineList.last(this: material3.carousel.KeylineList) -> Option<material3.carousel.Keyline> {
+    let r_1 = (this.keylines.clone().get_cloned(std.u64.saturating_sub(this.keylines.clone().len(), 1u64)))
+    return r_1
 }
 /// fn item_count(&self) -> usize
 pub fn Arrangement.item_count(this: material3.carousel.Arrangement) -> u64 {
@@ -120,6 +185,33 @@ pub fn keylines_floor_count(value_: f32) -> u64 {
 /// fn ceil_count(value: f32) -> usize
 pub fn keylines_ceil_count(value_: f32) -> u64 {
     return std.f32.ceil(value_).to_u64()
+}
+/// fn medium_child_size(minimum_medium_size: f32, large_item_size: f32, remaining_space: f32) -> f32
+pub fn keylines_medium_child_size(minimum_medium_size: f32, large_item_size: f32, remaining_space: f32) -> f32 {
+    let size_with_fifth_cut_off: f32 = 0.0
+    let r_1 = std.f32.max(minimum_medium_size, (remaining_space * 1.5))
+    let medium = r_1
+    let threshold = (large_item_size * material3.carousel.KEYLINES_MEDIUM_LARGE_ITEM_DIFF_THRESHOLD)
+    if (medium > threshold) {
+        size_with_fifth_cut_off = (remaining_space * 1.2)
+        let r_2 = std.f32.max(threshold, size_with_fifth_cut_off)
+        medium = std.f32.min(r_2, large_item_size)
+    }
+    return medium
+}
+/// fn new(viewport_width: f32, item_count: usize) -> Self
+pub fn CarouselMetrics.new(viewport_width: f32, item_count: u64) -> material3.carousel.CarouselMetrics {
+    return material3.carousel.CarouselMetrics { viewport_width: viewport_width, item_spacing: material3.carousel.ITEM_SPACING, item_count: item_count, min_small_item_width: material3.carousel.MIN_SMALL_ITEM_WIDTH, max_small_item_width: material3.carousel.MAX_SMALL_ITEM_WIDTH }
+}
+/// fn first_unadjusted(list: &KeylineList) -> f32
+pub fn strategy_first_unadjusted(list_: material3.carousel.KeylineList) -> f32 {
+    let r_1 = material3.carousel.KeylineList.first(list_)
+    return (if r_1 is .Some(k) { k.unadjusted_offset } else { 0.0 })
+}
+/// fn last_unadjusted(list: &KeylineList) -> f32
+pub fn strategy_last_unadjusted(list_: material3.carousel.KeylineList) -> f32 {
+    let r_1 = material3.carousel.KeylineList.last(list_)
+    return (if r_1 is .Some(k) { k.unadjusted_offset } else { 0.0 })
 }
 /// fn lerp_range( output_min: f32, output_max: f32, input_min: f32, input_max: f32, value: f32, ) -> f32
 pub fn strategy_lerp_range(output_min: f32, output_max: f32, input_min: f32, input_max: f32, value_: f32) -> f32 {

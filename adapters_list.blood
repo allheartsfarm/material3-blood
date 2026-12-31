@@ -1,0 +1,8 @@
+/// List answers for concepts of kind list (convert/src/library-map/concepts/list/*.json) that Blood's std leaves out.
+namespace material3.adapters.list
+
+/// slice.get: the item at an index, or .None past the end (lists, slices and fixed arrays alike)
+pub fn at<T: std.Clone>(xs: [T], i: u64) -> Option<T> {
+    if i < xs.len() { return Option.Some(xs[i].clone()) }
+    Option.None
+}

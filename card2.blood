@@ -15,3 +15,10 @@ pub enum Card2Variant {
     Filled
     Outlined
 }
+pub fn Card2Variant.index(this: Card2Variant) -> u64 {
+    match this {
+        .Elevated => 0u64,
+        .Filled => 1u64,
+        .Outlined => 2u64,
+    }
+}

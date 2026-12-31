@@ -1,6 +1,8 @@
 /// tokens: written from its BPMN by the Blood library writer. Edit the model, not this file.
 namespace material3.tokens
 
+pub const BASELINE_LIGHT: [u32; 49] = [6770852u32, 6770852u32, 16777215u32, 15392255u32, 2162781u32, 6445937u32, 16777215u32, 15261432u32, 1906987u32, 8213088u32, 16777215u32, 16767204u32, 3215645u32, 11740702u32, 16777215u32, 16375516u32, 4263435u32, 16709631u32, 1907488u32, 16709631u32, 1907488u32, 15196396u32, 4801871u32, 7959678u32, 13288656u32, 0u32, 0u32, 3288885u32, 16117751u32, 13679871u32, 15392255u32, 2162781u32, 13679871u32, 5191563u32, 15261432u32, 1906987u32, 13419228u32, 4867160u32, 16767204u32, 3215645u32, 15710408u32, 6503240u32, 14604513u32, 16709631u32, 16777215u32, 16249594u32, 15986167u32, 15525616u32, 15130857u32]
+pub const BASELINE_DARK: [u32; 49] = [13679871u32, 13679871u32, 3677810u32, 5191563u32, 15392255u32, 13419228u32, 3353921u32, 4867160u32, 15261432u32, 15710408u32, 4793650u32, 6503240u32, 16767204u32, 15906997u32, 6296592u32, 9182488u32, 16375516u32, 1315352u32, 15130857u32, 1315352u32, 15130857u32, 4801871u32, 13288656u32, 9670553u32, 4801871u32, 0u32, 0u32, 15130857u32, 3288885u32, 6770852u32, 15392255u32, 2162781u32, 13679871u32, 5191563u32, 15261432u32, 1906987u32, 13419228u32, 4867160u32, 16767204u32, 3215645u32, 15710408u32, 6503240u32, 1315352u32, 3881022u32, 986387u32, 1907488u32, 2170662u32, 2828592u32, 3552315u32]
 pub const ELEVATION_KEY_SHADOW_ALPHA: f32 = 0.19
 pub const ELEVATION_AMBIENT_SHADOW_ALPHA: f32 = 0.039
 pub const STATE_HOVER_OPACITY: f32 = 0.08
@@ -9,6 +11,9 @@ pub const STATE_PRESSED_OPACITY: f32 = 0.10
 pub const STATE_DRAGGED_OPACITY: f32 = 0.16
 pub const STATE_DISABLED_CONTENT_OPACITY: f32 = 0.38
 pub const STATE_DISABLED_CONTAINER_OPACITY: f32 = 0.10
+pub const TYPOGRAPHY_WEIGHT_REGULAR: u16 = 400u16
+pub const TYPOGRAPHY_WEIGHT_MEDIUM: u16 = 500u16
+pub const TYPOGRAPHY_WEIGHT_BOLD: u16 = 700u16
 /// enum tokens::color::ColorRole
 pub enum ColorRole {
     Primary
@@ -61,6 +66,59 @@ pub enum ColorRole {
     SurfaceContainerHigh
     SurfaceContainerHighest
 }
+pub fn ColorRole.index(this: ColorRole) -> u64 {
+    match this {
+        .Primary => 0u64,
+        .SurfaceTint => 1u64,
+        .OnPrimary => 2u64,
+        .PrimaryContainer => 3u64,
+        .OnPrimaryContainer => 4u64,
+        .Secondary => 5u64,
+        .OnSecondary => 6u64,
+        .SecondaryContainer => 7u64,
+        .OnSecondaryContainer => 8u64,
+        .Tertiary => 9u64,
+        .OnTertiary => 10u64,
+        .TertiaryContainer => 11u64,
+        .OnTertiaryContainer => 12u64,
+        .Error => 13u64,
+        .OnError => 14u64,
+        .ErrorContainer => 15u64,
+        .OnErrorContainer => 16u64,
+        .Background => 17u64,
+        .OnBackground => 18u64,
+        .Surface => 19u64,
+        .OnSurface => 20u64,
+        .SurfaceVariant => 21u64,
+        .OnSurfaceVariant => 22u64,
+        .Outline => 23u64,
+        .OutlineVariant => 24u64,
+        .Shadow => 25u64,
+        .Scrim => 26u64,
+        .InverseSurface => 27u64,
+        .InverseOnSurface => 28u64,
+        .InversePrimary => 29u64,
+        .PrimaryFixed => 30u64,
+        .OnPrimaryFixed => 31u64,
+        .PrimaryFixedDim => 32u64,
+        .OnPrimaryFixedVariant => 33u64,
+        .SecondaryFixed => 34u64,
+        .OnSecondaryFixed => 35u64,
+        .SecondaryFixedDim => 36u64,
+        .OnSecondaryFixedVariant => 37u64,
+        .TertiaryFixed => 38u64,
+        .OnTertiaryFixed => 39u64,
+        .TertiaryFixedDim => 40u64,
+        .OnTertiaryFixedVariant => 41u64,
+        .SurfaceDim => 42u64,
+        .SurfaceBright => 43u64,
+        .SurfaceContainerLowest => 44u64,
+        .SurfaceContainerLow => 45u64,
+        .SurfaceContainer => 46u64,
+        .SurfaceContainerHigh => 47u64,
+        .SurfaceContainerHighest => 48u64,
+    }
+}
 /// enum tokens::elevation::Elevation
 pub enum Elevation {
     Level0
@@ -70,21 +128,50 @@ pub enum Elevation {
     Level4
     Level5
 }
+pub fn Elevation.index(this: Elevation) -> u64 {
+    match this {
+        .Level0 => 0u64,
+        .Level1 => 1u64,
+        .Level2 => 2u64,
+        .Level3 => 3u64,
+        .Level4 => 4u64,
+        .Level5 => 5u64,
+    }
+}
 /// enum tokens::motion::SpringSpeed
 pub enum SpringSpeed {
     Fast
     Default
     Slow
 }
+pub fn SpringSpeed.index(this: SpringSpeed) -> u64 {
+    match this {
+        .Fast => 0u64,
+        .Default => 1u64,
+        .Slow => 2u64,
+    }
+}
 /// enum tokens::motion::MotionScheme
 pub enum MotionScheme {
     Standard
     Expressive
 }
+pub fn MotionScheme.index(this: MotionScheme) -> u64 {
+    match this {
+        .Standard => 0u64,
+        .Expressive => 1u64,
+    }
+}
 /// enum tokens::shape::LayoutDirection
 pub enum LayoutDirection {
     Ltr
     Rtl
+}
+pub fn LayoutDirection.index(this: LayoutDirection) -> u64 {
+    match this {
+        .Ltr => 0u64,
+        .Rtl => 1u64,
+    }
 }
 /// enum tokens::shape::CornerSize
 pub enum CornerSize {
@@ -99,12 +186,34 @@ pub enum CornerSize {
     ExtraExtraLarge
     Full
 }
+pub fn CornerSize.index(this: CornerSize) -> u64 {
+    match this {
+        .None => 0u64,
+        .ExtraSmall => 1u64,
+        .Small => 2u64,
+        .Medium => 3u64,
+        .Large => 4u64,
+        .LargeIncreased => 5u64,
+        .ExtraLarge => 6u64,
+        .ExtraLargeIncreased => 7u64,
+        .ExtraExtraLarge => 8u64,
+        .Full => 9u64,
+    }
+}
 /// enum tokens::shape::Corners
 pub enum Corners {
     All
     Top
     End
     Start
+}
+pub fn Corners.index(this: Corners) -> u64 {
+    match this {
+        .All => 0u64,
+        .Top => 1u64,
+        .End => 2u64,
+        .Start => 3u64,
+    }
 }
 /// enum tokens::typography::TypeRole
 pub enum TypeRole {
@@ -123,6 +232,29 @@ pub enum TypeRole {
     LabelLarge
     LabelMedium
     LabelSmall
+}
+pub fn TypeRole.index(this: TypeRole) -> u64 {
+    match this {
+        .DisplayLarge => 0u64,
+        .DisplayMedium => 1u64,
+        .DisplaySmall => 2u64,
+        .HeadlineLarge => 3u64,
+        .HeadlineMedium => 4u64,
+        .HeadlineSmall => 5u64,
+        .TitleLarge => 6u64,
+        .TitleMedium => 7u64,
+        .TitleSmall => 8u64,
+        .BodyLarge => 9u64,
+        .BodyMedium => 10u64,
+        .BodySmall => 11u64,
+        .LabelLarge => 12u64,
+        .LabelMedium => 13u64,
+        .LabelSmall => 14u64,
+    }
+}
+/// struct tokens::color::ColorScheme
+pub struct ColorScheme {
+    colors: Vec<ui.Color>
 }
 /// struct tokens::motion::CubicBezier
 pub struct CubicBezier {
@@ -162,8 +294,230 @@ pub struct TypeStyle {
     weight: u16
     tracking: f32
 }
+/// fn from_hex_table(table: &[u32; ColorRole::ALL.len()]) -> Self
+pub fn ColorScheme.from_hex_table(table: [u32]) -> material3.tokens.ColorScheme {
+    let colors = (table.to_vec().map { rgb => let v_2 = material3.adapters.num.be_bytes(rgb); let r = v_2[1]; let g = v_2[2]; let b = v_2[3]; let b_1 = material3.adapters.paint.rgb(r, g, b); b_1 })
+    return material3.tokens.ColorScheme { colors: colors }
+}
+/// fn baseline_light() -> Self
+pub fn ColorScheme.baseline_light() -> material3.tokens.ColorScheme {
+    let c_1 = material3.tokens.BASELINE_LIGHT
+    let r_2 = material3.tokens.ColorScheme.from_hex_table(c_1)
+    return r_2
+}
+/// fn baseline_dark() -> Self
+pub fn ColorScheme.baseline_dark() -> material3.tokens.ColorScheme {
+    let c_1 = material3.tokens.BASELINE_DARK
+    let r_2 = material3.tokens.ColorScheme.from_hex_table(c_1)
+    return r_2
+}
+/// fn baseline(dark: bool) -> Self
+pub fn ColorScheme.baseline(dark: bool) -> material3.tokens.ColorScheme {
+    let v_1: material3.tokens.ColorScheme = material3.tokens.ColorScheme { colors: Vec.new<ui.Color>() }
+    let b_3: material3.tokens.ColorScheme = material3.tokens.ColorScheme { colors: Vec.new<ui.Color>() }
+    if dark {
+        let r_2 = material3.tokens.ColorScheme.baseline_dark()
+        v_1 = r_2
+    } else {
+        let r_4 = material3.tokens.ColorScheme.baseline_light()
+        b_3 = r_4
+        v_1 = b_3
+    }
+    return v_1
+}
+/// fn get(&self, role: ColorRole) -> Color32
+pub fn ColorScheme.get(this: material3.tokens.ColorScheme, move role: material3.tokens.ColorRole) -> ui.Color {
+    return ((material3.adapters.list.at(this.colors.clone(), material3.tokens.ColorRole.index(role))) ?? (ui.Color { r: 1.0, g: 0.0, b: 1.0, a: 1.0 }))
+}
+/// fn default() -> Self
+pub fn ColorScheme.default() -> material3.tokens.ColorScheme {
+    let r_1 = material3.tokens.ColorScheme.baseline_light()
+    return r_1
+}
+/// fn index(&self, role: ColorRole) -> &Color32
+pub fn ColorScheme.index(this: material3.tokens.ColorScheme, move role: material3.tokens.ColorRole) -> ui.Color {
+    return (material3.adapters.list.at(this.colors.clone(), material3.tokens.ColorRole.index(role)) ?? (ui.Color { r: 1.0, g: 0.0, b: 1.0, a: 1.0 }))
+}
+/// const fn dp(self) -> f32
+pub fn Elevation.dp(move this: material3.tokens.Elevation) -> f32 {
+    let v_2: f32 = 0.0
+    let m_1 = this
+    if (m_1 is .Level0) {
+        v_2 = 0.0
+    } else {
+        if (m_1 is .Level1) {
+            v_2 = 1.0
+        } else {
+            if (m_1 is .Level2) {
+                v_2 = 3.0
+            } else {
+                if (m_1 is .Level3) {
+                    v_2 = 6.0
+                } else {
+                    if (m_1 is .Level4) {
+                        v_2 = 8.0
+                    } else {
+                        if (m_1 is .Level5) {
+                            v_2 = 12.0
+                        } else {
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return v_2
+}
+/// const fn new(x1: f32, y1: f32, x2: f32, y2: f32) -> Self
+pub fn CubicBezier.new(x1: f32, y1: f32, x2: f32, y2: f32) -> material3.tokens.CubicBezier {
+    return material3.tokens.CubicBezier { x1: x1, y1: y1, x2: x2, y2: y2 }
+}
 /// fn bezier(t: f32, p1: f32, p2: f32) -> f32
 pub fn CubicBezier.bezier(t: f32, p1: f32, p2: f32) -> f32 {
     let u = (1.0 - t)
     return ((((((3.0 * u) * u) * t) * p1) + ((((3.0 * u) * t) * t) * p2)) + ((t * t) * t))
+}
+/// const fn new(damping_ratio: f32, stiffness: f32) -> Self
+pub fn SpringSpec.new(damping_ratio: f32, stiffness: f32) -> material3.tokens.SpringSpec {
+    return material3.tokens.SpringSpec { damping_ratio: damping_ratio, stiffness: stiffness }
+}
+/// const fn effects(self, speed: SpringSpeed) -> SpringSpec
+pub fn MotionScheme.effects(move this: material3.tokens.MotionScheme, move speed: material3.tokens.SpringSpeed) -> material3.tokens.SpringSpec {
+    let v_2: material3.tokens.SpringSpec = material3.tokens.SpringSpec { damping_ratio: 0.0, stiffness: 0.0 }
+    let m_1 = speed
+    if (m_1 is .Fast) {
+        let r_6 = material3.tokens.SpringSpec.new(1.0, 3800.0)
+        v_2 = r_6
+    } else {
+        if (m_1 is .Default) {
+            let r_5 = material3.tokens.SpringSpec.new(1.0, 1600.0)
+            v_2 = r_5
+        } else {
+            if (m_1 is .Slow) {
+                let r_4 = material3.tokens.SpringSpec.new(1.0, 800.0)
+                v_2 = r_4
+            } else {
+            }
+        }
+    }
+    return v_2
+}
+/// const fn all(size: CornerSize) -> Self
+pub fn Shape.all(move size: material3.tokens.CornerSize) -> material3.tokens.Shape {
+    return material3.tokens.Shape { size: size, corners: material3.tokens.Corners.All }
+}
+/// fn opacity(self) -> f32
+pub fn InteractionState.opacity(move this: material3.tokens.InteractionState) -> f32 {
+    let v_1: f32 = 0.0
+    let v_2: f32 = 0.0
+    let v_3: f32 = 0.0
+    let v_4: f32 = 0.0
+    let b_5: f32 = 0.0
+    if this.dragged {
+        v_1 = material3.tokens.STATE_DRAGGED_OPACITY
+    } else {
+        if this.pressed {
+            v_2 = material3.tokens.STATE_PRESSED_OPACITY
+        } else {
+            if this.focused {
+                v_3 = material3.tokens.STATE_FOCUS_OPACITY
+            } else {
+                if this.hovered {
+                    v_4 = material3.tokens.STATE_HOVER_OPACITY
+                } else {
+                    b_5 = 0.0
+                    v_4 = b_5
+                }
+                v_3 = v_4
+            }
+            v_2 = v_3
+        }
+        v_1 = v_2
+    }
+    return v_1
+}
+/// const fn ts(size: f32, line_height: f32, tracking: f32, weight: u16) -> TypeStyle
+pub fn typography_ts(size: f32, line_height: f32, tracking: f32, weight: u16) -> material3.tokens.TypeStyle {
+    return material3.tokens.TypeStyle { size: size, line_height: line_height, weight: weight, tracking: tracking }
+}
+/// const fn style(self) -> TypeStyle
+pub fn TypeRole.style(move this: material3.tokens.TypeRole) -> material3.tokens.TypeStyle {
+    let v_2: material3.tokens.TypeStyle = material3.tokens.TypeStyle { size: 0.0, line_height: 0.0, weight: 0u16, tracking: 0.0 }
+    let m_1 = this
+    if (m_1 is .DisplayLarge) {
+        let r_18 = material3.tokens.typography_ts(57.0, 64.0, (- 0.25), material3.tokens.TYPOGRAPHY_WEIGHT_REGULAR)
+        v_2 = r_18
+    } else {
+        if (m_1 is .DisplayMedium) {
+            let r_17 = material3.tokens.typography_ts(45.0, 52.0, 0.0, material3.tokens.TYPOGRAPHY_WEIGHT_REGULAR)
+            v_2 = r_17
+        } else {
+            if (m_1 is .DisplaySmall) {
+                let r_16 = material3.tokens.typography_ts(36.0, 44.0, 0.0, material3.tokens.TYPOGRAPHY_WEIGHT_REGULAR)
+                v_2 = r_16
+            } else {
+                if (m_1 is .HeadlineLarge) {
+                    let r_15 = material3.tokens.typography_ts(32.0, 40.0, 0.0, material3.tokens.TYPOGRAPHY_WEIGHT_REGULAR)
+                    v_2 = r_15
+                } else {
+                    if (m_1 is .HeadlineMedium) {
+                        let r_14 = material3.tokens.typography_ts(28.0, 36.0, 0.0, material3.tokens.TYPOGRAPHY_WEIGHT_REGULAR)
+                        v_2 = r_14
+                    } else {
+                        if (m_1 is .HeadlineSmall) {
+                            let r_13 = material3.tokens.typography_ts(24.0, 32.0, 0.0, material3.tokens.TYPOGRAPHY_WEIGHT_REGULAR)
+                            v_2 = r_13
+                        } else {
+                            if (m_1 is .TitleLarge) {
+                                let r_12 = material3.tokens.typography_ts(22.0, 28.0, 0.0, material3.tokens.TYPOGRAPHY_WEIGHT_REGULAR)
+                                v_2 = r_12
+                            } else {
+                                if (m_1 is .TitleMedium) {
+                                    let r_11 = material3.tokens.typography_ts(16.0, 24.0, 0.15, material3.tokens.TYPOGRAPHY_WEIGHT_MEDIUM)
+                                    v_2 = r_11
+                                } else {
+                                    if (m_1 is .TitleSmall) {
+                                        let r_10 = material3.tokens.typography_ts(14.0, 20.0, 0.1, material3.tokens.TYPOGRAPHY_WEIGHT_MEDIUM)
+                                        v_2 = r_10
+                                    } else {
+                                        if (m_1 is .BodyLarge) {
+                                            let r_9 = material3.tokens.typography_ts(16.0, 24.0, 0.5, material3.tokens.TYPOGRAPHY_WEIGHT_REGULAR)
+                                            v_2 = r_9
+                                        } else {
+                                            if (m_1 is .BodyMedium) {
+                                                let r_8 = material3.tokens.typography_ts(14.0, 20.0, 0.25, material3.tokens.TYPOGRAPHY_WEIGHT_REGULAR)
+                                                v_2 = r_8
+                                            } else {
+                                                if (m_1 is .BodySmall) {
+                                                    let r_7 = material3.tokens.typography_ts(12.0, 16.0, 0.4, material3.tokens.TYPOGRAPHY_WEIGHT_REGULAR)
+                                                    v_2 = r_7
+                                                } else {
+                                                    if (m_1 is .LabelLarge) {
+                                                        let r_6 = material3.tokens.typography_ts(14.0, 20.0, 0.1, material3.tokens.TYPOGRAPHY_WEIGHT_MEDIUM)
+                                                        v_2 = r_6
+                                                    } else {
+                                                        if (m_1 is .LabelMedium) {
+                                                            let r_5 = material3.tokens.typography_ts(12.0, 16.0, 0.5, material3.tokens.TYPOGRAPHY_WEIGHT_MEDIUM)
+                                                            v_2 = r_5
+                                                        } else {
+                                                            if (m_1 is .LabelSmall) {
+                                                                let r_4 = material3.tokens.typography_ts(11.0, 16.0, 0.5, material3.tokens.TYPOGRAPHY_WEIGHT_MEDIUM)
+                                                                v_2 = r_4
+                                                            } else {
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return v_2
 }

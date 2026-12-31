@@ -13,15 +13,35 @@ pub enum TimelinePosition {
     Alternate
     AlternateReverse
 }
+pub fn TimelinePosition.index(this: TimelinePosition) -> u64 {
+    match this {
+        .Left => 0u64,
+        .Right => 1u64,
+        .Alternate => 2u64,
+        .AlternateReverse => 3u64,
+    }
+}
 /// enum timeline::Side
 pub enum Side {
     Left
     Right
 }
+pub fn Side.index(this: Side) -> u64 {
+    match this {
+        .Left => 0u64,
+        .Right => 1u64,
+    }
+}
 /// enum timeline::TimelineDotVariant
 pub enum TimelineDotVariant {
     Filled
     Outlined
+}
+pub fn TimelineDotVariant.index(this: TimelineDotVariant) -> u64 {
+    match this {
+        .Filled => 0u64,
+        .Outlined => 1u64,
+    }
 }
 /// enum timeline::TimelineDotColor
 pub enum TimelineDotColor {
@@ -33,4 +53,16 @@ pub enum TimelineDotColor {
     Info
     Success
     Warning
+}
+pub fn TimelineDotColor.index(this: TimelineDotColor) -> u64 {
+    match this {
+        .Grey => 0u64,
+        .Inherit => 1u64,
+        .Primary => 2u64,
+        .Secondary => 3u64,
+        .Error => 4u64,
+        .Info => 5u64,
+        .Success => 6u64,
+        .Warning => 7u64,
+    }
 }

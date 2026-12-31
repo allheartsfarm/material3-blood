@@ -11,8 +11,20 @@ pub enum FloatingToolbarOrientation {
     Horizontal
     Vertical
 }
+pub fn FloatingToolbarOrientation.index(this: FloatingToolbarOrientation) -> u64 {
+    match this {
+        .Horizontal => 0u64,
+        .Vertical => 1u64,
+    }
+}
 /// enum floating_toolbar::FloatingToolbarStyle
 pub enum FloatingToolbarStyle {
     Standard
     Vibrant
+}
+pub fn FloatingToolbarStyle.index(this: FloatingToolbarStyle) -> u64 {
+    match this {
+        .Standard => 0u64,
+        .Vibrant => 1u64,
+    }
 }

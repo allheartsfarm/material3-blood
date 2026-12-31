@@ -8,11 +8,25 @@ pub enum ContrastLevel {
     Medium
     High
 }
+pub fn ContrastLevel.index(this: ContrastLevel) -> u64 {
+    match this {
+        .Normal => 0u64,
+        .Medium => 1u64,
+        .High => 2u64,
+    }
+}
 /// enum theme::ThemeMode
 pub enum ThemeMode {
     Light
     Dark
     Auto
+}
+pub fn ThemeMode.index(this: ThemeMode) -> u64 {
+    match this {
+        .Light => 0u64,
+        .Dark => 1u64,
+        .Auto => 2u64,
+    }
 }
 /// struct theme::MaterialScheme
 pub struct MaterialScheme {
@@ -65,4 +79,206 @@ pub struct MaterialScheme {
     surface_container: str
     surface_container_high: str
     surface_container_highest: str
+}
+/// fn hex(&self, role: ColorRole) -> &str
+pub fn MaterialScheme.hex(this: material3.theme.MaterialScheme, move role: material3.tokens.ColorRole) -> str {
+    let v_2: str = ""
+    let m_1 = role
+    if (m_1 is .Primary) {
+        v_2 = this.primary.clone()
+    } else {
+        if (m_1 is .SurfaceTint) {
+            v_2 = this.surface_tint.clone()
+        } else {
+            if (m_1 is .OnPrimary) {
+                v_2 = this.on_primary.clone()
+            } else {
+                if (m_1 is .PrimaryContainer) {
+                    v_2 = this.primary_container.clone()
+                } else {
+                    if (m_1 is .OnPrimaryContainer) {
+                        v_2 = this.on_primary_container.clone()
+                    } else {
+                        if (m_1 is .Secondary) {
+                            v_2 = this.secondary.clone()
+                        } else {
+                            if (m_1 is .OnSecondary) {
+                                v_2 = this.on_secondary.clone()
+                            } else {
+                                if (m_1 is .SecondaryContainer) {
+                                    v_2 = this.secondary_container.clone()
+                                } else {
+                                    if (m_1 is .OnSecondaryContainer) {
+                                        v_2 = this.on_secondary_container.clone()
+                                    } else {
+                                        if (m_1 is .Tertiary) {
+                                            v_2 = this.tertiary.clone()
+                                        } else {
+                                            if (m_1 is .OnTertiary) {
+                                                v_2 = this.on_tertiary.clone()
+                                            } else {
+                                                if (m_1 is .TertiaryContainer) {
+                                                    v_2 = this.tertiary_container.clone()
+                                                } else {
+                                                    if (m_1 is .OnTertiaryContainer) {
+                                                        v_2 = this.on_tertiary_container.clone()
+                                                    } else {
+                                                        if (m_1 is .Error) {
+                                                            v_2 = this.error.clone()
+                                                        } else {
+                                                            if (m_1 is .OnError) {
+                                                                v_2 = this.on_error.clone()
+                                                            } else {
+                                                                if (m_1 is .ErrorContainer) {
+                                                                    v_2 = this.error_container.clone()
+                                                                } else {
+                                                                    if (m_1 is .OnErrorContainer) {
+                                                                        v_2 = this.on_error_container.clone()
+                                                                    } else {
+                                                                        if (m_1 is .Background) {
+                                                                            v_2 = this.background.clone()
+                                                                        } else {
+                                                                            if (m_1 is .OnBackground) {
+                                                                                v_2 = this.on_background.clone()
+                                                                            } else {
+                                                                                if (m_1 is .Surface) {
+                                                                                    v_2 = this.surface.clone()
+                                                                                } else {
+                                                                                    if (m_1 is .OnSurface) {
+                                                                                        v_2 = this.on_surface.clone()
+                                                                                    } else {
+                                                                                        if (m_1 is .SurfaceVariant) {
+                                                                                            v_2 = this.surface_variant.clone()
+                                                                                        } else {
+                                                                                            if (m_1 is .OnSurfaceVariant) {
+                                                                                                v_2 = this.on_surface_variant.clone()
+                                                                                            } else {
+                                                                                                if (m_1 is .Outline) {
+                                                                                                    v_2 = this.outline.clone()
+                                                                                                } else {
+                                                                                                    if (m_1 is .OutlineVariant) {
+                                                                                                        v_2 = this.outline_variant.clone()
+                                                                                                    } else {
+                                                                                                        if (m_1 is .Shadow) {
+                                                                                                            v_2 = this.shadow.clone()
+                                                                                                        } else {
+                                                                                                            if (m_1 is .Scrim) {
+                                                                                                                v_2 = this.scrim.clone()
+                                                                                                            } else {
+                                                                                                                if (m_1 is .InverseSurface) {
+                                                                                                                    v_2 = this.inverse_surface.clone()
+                                                                                                                } else {
+                                                                                                                    if (m_1 is .InverseOnSurface) {
+                                                                                                                        v_2 = this.inverse_on_surface.clone()
+                                                                                                                    } else {
+                                                                                                                        if (m_1 is .InversePrimary) {
+                                                                                                                            v_2 = this.inverse_primary.clone()
+                                                                                                                        } else {
+                                                                                                                            if (m_1 is .PrimaryFixed) {
+                                                                                                                                v_2 = this.primary_fixed.clone()
+                                                                                                                            } else {
+                                                                                                                                if (m_1 is .OnPrimaryFixed) {
+                                                                                                                                    v_2 = this.on_primary_fixed.clone()
+                                                                                                                                } else {
+                                                                                                                                    if (m_1 is .PrimaryFixedDim) {
+                                                                                                                                        v_2 = this.primary_fixed_dim.clone()
+                                                                                                                                    } else {
+                                                                                                                                        if (m_1 is .OnPrimaryFixedVariant) {
+                                                                                                                                            v_2 = this.on_primary_fixed_variant.clone()
+                                                                                                                                        } else {
+                                                                                                                                            if (m_1 is .SecondaryFixed) {
+                                                                                                                                                v_2 = this.secondary_fixed.clone()
+                                                                                                                                            } else {
+                                                                                                                                                if (m_1 is .OnSecondaryFixed) {
+                                                                                                                                                    v_2 = this.on_secondary_fixed.clone()
+                                                                                                                                                } else {
+                                                                                                                                                    if (m_1 is .SecondaryFixedDim) {
+                                                                                                                                                        v_2 = this.secondary_fixed_dim.clone()
+                                                                                                                                                    } else {
+                                                                                                                                                        if (m_1 is .OnSecondaryFixedVariant) {
+                                                                                                                                                            v_2 = this.on_secondary_fixed_variant.clone()
+                                                                                                                                                        } else {
+                                                                                                                                                            if (m_1 is .TertiaryFixed) {
+                                                                                                                                                                v_2 = this.tertiary_fixed.clone()
+                                                                                                                                                            } else {
+                                                                                                                                                                if (m_1 is .OnTertiaryFixed) {
+                                                                                                                                                                    v_2 = this.on_tertiary_fixed.clone()
+                                                                                                                                                                } else {
+                                                                                                                                                                    if (m_1 is .TertiaryFixedDim) {
+                                                                                                                                                                        v_2 = this.tertiary_fixed_dim.clone()
+                                                                                                                                                                    } else {
+                                                                                                                                                                        if (m_1 is .OnTertiaryFixedVariant) {
+                                                                                                                                                                            v_2 = this.on_tertiary_fixed_variant.clone()
+                                                                                                                                                                        } else {
+                                                                                                                                                                            if (m_1 is .SurfaceDim) {
+                                                                                                                                                                                v_2 = this.surface_dim.clone()
+                                                                                                                                                                            } else {
+                                                                                                                                                                                if (m_1 is .SurfaceBright) {
+                                                                                                                                                                                    v_2 = this.surface_bright.clone()
+                                                                                                                                                                                } else {
+                                                                                                                                                                                    if (m_1 is .SurfaceContainerLowest) {
+                                                                                                                                                                                        v_2 = this.surface_container_lowest.clone()
+                                                                                                                                                                                    } else {
+                                                                                                                                                                                        if (m_1 is .SurfaceContainerLow) {
+                                                                                                                                                                                            v_2 = this.surface_container_low.clone()
+                                                                                                                                                                                        } else {
+                                                                                                                                                                                            if (m_1 is .SurfaceContainer) {
+                                                                                                                                                                                                v_2 = this.surface_container.clone()
+                                                                                                                                                                                            } else {
+                                                                                                                                                                                                if (m_1 is .SurfaceContainerHigh) {
+                                                                                                                                                                                                    v_2 = this.surface_container_high.clone()
+                                                                                                                                                                                                } else {
+                                                                                                                                                                                                    if (m_1 is .SurfaceContainerHighest) {
+                                                                                                                                                                                                        v_2 = this.surface_container_highest.clone()
+                                                                                                                                                                                                    } else {
+                                                                                                                                                                                                    }
+                                                                                                                                                                                                }
+                                                                                                                                                                                            }
+                                                                                                                                                                                        }
+                                                                                                                                                                                    }
+                                                                                                                                                                                }
+                                                                                                                                                                            }
+                                                                                                                                                                        }
+                                                                                                                                                                    }
+                                                                                                                                                                }
+                                                                                                                                                            }
+                                                                                                                                                        }
+                                                                                                                                                    }
+                                                                                                                                                }
+                                                                                                                                            }
+                                                                                                                                        }
+                                                                                                                                    }
+                                                                                                                                }
+                                                                                                                            }
+                                                                                                                        }
+                                                                                                                    }
+                                                                                                                }
+                                                                                                            }
+                                                                                                        }
+                                                                                                    }
+                                                                                                }
+                                                                                            }
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return v_2
 }

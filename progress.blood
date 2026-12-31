@@ -28,6 +28,12 @@ pub enum ProgressVariant {
     Linear
     Circular
 }
+pub fn ProgressVariant.index(this: ProgressVariant) -> u64 {
+    match this {
+        .Linear => 0u64,
+        .Circular => 1u64,
+    }
+}
 /// struct progress::MaterialProgress
 pub struct MaterialProgress {
     variant: material3.progress.ProgressVariant
@@ -58,7 +64,116 @@ pub struct Colors {
     buffer: ui.Color
     stop: ui.Color
 }
+/// fn new(variant: ProgressVariant) -> Self
+pub fn MaterialProgress.new(move variant: material3.progress.ProgressVariant) -> material3.progress.MaterialProgress {
+    return material3.progress.MaterialProgress { variant: variant, value: 0.0, max: 1.0, buffer: Option.None, indeterminate: false, four_color_enabled: false, size: Option.None, active_color: Option.None, track_color: Option.None, buffer_color: Option.None, border_radius: Option.None, stroke_width: Option.None, track_gap: Option.None, stop_indicator_radius: Option.None, stop_indicator_color: Option.None, wavy: false, large: false, amplitude: Option.None, wavelength: Option.None, label: Option.None }
+}
+/// fn linear() -> Self
+pub fn MaterialProgress.linear() -> material3.progress.MaterialProgress {
+    let r_1 = material3.progress.MaterialProgress.new(material3.progress.ProgressVariant.Linear)
+    return r_1
+}
+/// fn circular() -> Self
+pub fn MaterialProgress.circular() -> material3.progress.MaterialProgress {
+    let r_1 = material3.progress.MaterialProgress.new(material3.progress.ProgressVariant.Circular)
+    return r_1
+}
+/// fn buffer(mut self, buffer: f32) -> Self
+pub fn MaterialProgress.buffer(move this: material3.progress.MaterialProgress, buffer: f32) -> material3.progress.MaterialProgress {
+    this = material3.progress.MaterialProgress { buffer: Option.Some(std.f32.clamp(buffer, 0.0, this.max)), ..this }
+    return this
+}
+/// fn indeterminate(mut self, indeterminate: bool) -> Self
+pub fn MaterialProgress.indeterminate(move this: material3.progress.MaterialProgress, indeterminate: bool) -> material3.progress.MaterialProgress {
+    this = material3.progress.MaterialProgress { indeterminate: indeterminate, ..this }
+    return this
+}
+/// fn four_color_enabled(mut self, enabled: bool) -> Self
+pub fn MaterialProgress.four_color_enabled(move this: material3.progress.MaterialProgress, enabled: bool) -> material3.progress.MaterialProgress {
+    this = material3.progress.MaterialProgress { four_color_enabled: enabled, ..this }
+    return this
+}
+/// fn size(mut self, size: Vec2) -> Self
+pub fn MaterialProgress.size(move this: material3.progress.MaterialProgress, move size: ui.canvas.Pt) -> material3.progress.MaterialProgress {
+    this = material3.progress.MaterialProgress { size: Option.Some(size), ..this }
+    return this
+}
+/// fn active_color(mut self, color: Color32) -> Self
+pub fn MaterialProgress.active_color(move this: material3.progress.MaterialProgress, move color: ui.Color) -> material3.progress.MaterialProgress {
+    this = material3.progress.MaterialProgress { active_color: Option.Some(color), ..this }
+    return this
+}
+/// fn track_color(mut self, color: Color32) -> Self
+pub fn MaterialProgress.track_color(move this: material3.progress.MaterialProgress, move color: ui.Color) -> material3.progress.MaterialProgress {
+    this = material3.progress.MaterialProgress { track_color: Option.Some(color), ..this }
+    return this
+}
+/// fn buffer_color(mut self, color: Color32) -> Self
+pub fn MaterialProgress.buffer_color(move this: material3.progress.MaterialProgress, move color: ui.Color) -> material3.progress.MaterialProgress {
+    this = material3.progress.MaterialProgress { buffer_color: Option.Some(color), ..this }
+    return this
+}
+/// fn border_radius(mut self, radius: f32) -> Self
+pub fn MaterialProgress.border_radius(move this: material3.progress.MaterialProgress, radius: f32) -> material3.progress.MaterialProgress {
+    this = material3.progress.MaterialProgress { border_radius: Option.Some(radius), ..this }
+    return this
+}
+/// fn stroke_width(mut self, width: f32) -> Self
+pub fn MaterialProgress.stroke_width(move this: material3.progress.MaterialProgress, width: f32) -> material3.progress.MaterialProgress {
+    this = material3.progress.MaterialProgress { stroke_width: Option.Some(width), ..this }
+    return this
+}
+/// fn track_gap(mut self, gap: f32) -> Self
+pub fn MaterialProgress.track_gap(move this: material3.progress.MaterialProgress, gap: f32) -> material3.progress.MaterialProgress {
+    this = material3.progress.MaterialProgress { track_gap: Option.Some(gap), ..this }
+    return this
+}
+/// fn stop_indicator_radius(mut self, radius: f32) -> Self
+pub fn MaterialProgress.stop_indicator_radius(move this: material3.progress.MaterialProgress, radius: f32) -> material3.progress.MaterialProgress {
+    this = material3.progress.MaterialProgress { stop_indicator_radius: Option.Some(radius), ..this }
+    return this
+}
+/// fn stop_indicator_color(mut self, color: Color32) -> Self
+pub fn MaterialProgress.stop_indicator_color(move this: material3.progress.MaterialProgress, move color: ui.Color) -> material3.progress.MaterialProgress {
+    this = material3.progress.MaterialProgress { stop_indicator_color: Option.Some(color), ..this }
+    return this
+}
+/// fn four_color(mut self, enabled: bool) -> Self
+pub fn MaterialProgress.four_color(move this: material3.progress.MaterialProgress, enabled: bool) -> material3.progress.MaterialProgress {
+    this = material3.progress.MaterialProgress { four_color_enabled: enabled, ..this }
+    return this
+}
+/// fn wavy(mut self, wavy: bool) -> Self
+pub fn MaterialProgress.wavy(move this: material3.progress.MaterialProgress, wavy: bool) -> material3.progress.MaterialProgress {
+    this = material3.progress.MaterialProgress { wavy: wavy, ..this }
+    return this
+}
+/// fn large(mut self, large: bool) -> Self
+pub fn MaterialProgress.large(move this: material3.progress.MaterialProgress, large: bool) -> material3.progress.MaterialProgress {
+    this = material3.progress.MaterialProgress { large: large, ..this }
+    return this
+}
+/// fn amplitude(mut self, amplitude: f32) -> Self
+pub fn MaterialProgress.amplitude(move this: material3.progress.MaterialProgress, amplitude: f32) -> material3.progress.MaterialProgress {
+    this = material3.progress.MaterialProgress { amplitude: Option.Some(amplitude), ..this }
+    return this
+}
+/// fn wavelength(mut self, wavelength: f32) -> Self
+pub fn MaterialProgress.wavelength(move this: material3.progress.MaterialProgress, wavelength: f32) -> material3.progress.MaterialProgress {
+    this = material3.progress.MaterialProgress { wavelength: Option.Some(wavelength), ..this }
+    return this
+}
 /// fn fraction(&self) -> f32
 pub fn MaterialProgress.fraction(this: material3.progress.MaterialProgress) -> f32 {
     return std.f32.clamp((this.value / this.max), 0.0, 1.0)
+}
+/// fn linear_progress() -> MaterialProgress
+pub fn linear_progress() -> material3.progress.MaterialProgress {
+    let r_1 = material3.progress.MaterialProgress.linear()
+    return r_1
+}
+/// fn circular_progress() -> MaterialProgress
+pub fn circular_progress() -> material3.progress.MaterialProgress {
+    let r_1 = material3.progress.MaterialProgress.circular()
+    return r_1
 }

@@ -21,6 +21,15 @@ pub enum TooltipPosition {
     Right
     Auto
 }
+pub fn TooltipPosition.index(this: TooltipPosition) -> u64 {
+    match this {
+        .Top => 0u64,
+        .Bottom => 1u64,
+        .Left => 2u64,
+        .Right => 3u64,
+        .Auto => 4u64,
+    }
+}
 /// struct tooltip::MaterialTooltip
 pub struct MaterialTooltip {
     text: str
@@ -42,4 +51,39 @@ pub struct RichTooltip {
     position: material3.tooltip.TooltipPosition
     max_width: f32
     persistent: bool
+}
+/// fn position(mut self, position: TooltipPosition) -> Self
+pub fn MaterialTooltip.position(move this: material3.tooltip.MaterialTooltip, move position: material3.tooltip.TooltipPosition) -> material3.tooltip.MaterialTooltip {
+    this = material3.tooltip.MaterialTooltip { position: position, ..this }
+    return this
+}
+/// fn max_width(mut self, width: f32) -> Self
+pub fn MaterialTooltip.max_width(move this: material3.tooltip.MaterialTooltip, width: f32) -> material3.tooltip.MaterialTooltip {
+    this = material3.tooltip.MaterialTooltip { max_width: width, ..this }
+    return this
+}
+/// fn padding(mut self, padding: Vec2) -> Self
+pub fn MaterialTooltip.padding(move this: material3.tooltip.MaterialTooltip, move padding: ui.canvas.Pt) -> material3.tooltip.MaterialTooltip {
+    this = material3.tooltip.MaterialTooltip { padding: padding, ..this }
+    return this
+}
+/// fn font_size(mut self, size: f32) -> Self
+pub fn MaterialTooltip.font_size(move this: material3.tooltip.MaterialTooltip, size: f32) -> material3.tooltip.MaterialTooltip {
+    this = material3.tooltip.MaterialTooltip { font_size: Option.Some(size), ..this }
+    return this
+}
+/// fn position(mut self, position: TooltipPosition) -> Self
+pub fn RichTooltip.position(move this: material3.tooltip.RichTooltip, move position: material3.tooltip.TooltipPosition) -> material3.tooltip.RichTooltip {
+    this = material3.tooltip.RichTooltip { position: position, ..this }
+    return this
+}
+/// fn max_width(mut self, width: f32) -> Self
+pub fn RichTooltip.max_width(move this: material3.tooltip.RichTooltip, width: f32) -> material3.tooltip.RichTooltip {
+    this = material3.tooltip.RichTooltip { max_width: width, ..this }
+    return this
+}
+/// fn persistent(mut self, persistent: bool) -> Self
+pub fn RichTooltip.persistent(move this: material3.tooltip.RichTooltip, persistent: bool) -> material3.tooltip.RichTooltip {
+    this = material3.tooltip.RichTooltip { persistent: persistent, ..this }
+    return this
 }

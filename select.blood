@@ -12,13 +12,40 @@ pub enum SelectVariant {
     Filled
     Outlined
 }
+pub fn SelectVariant.index(this: SelectVariant) -> u64 {
+    match this {
+        .Filled => 0u64,
+        .Outlined => 1u64,
+    }
+}
 /// enum select::MenuAlignment
 pub enum MenuAlignment {
     Start
     End
 }
+pub fn MenuAlignment.index(this: MenuAlignment) -> u64 {
+    match this {
+        .Start => 0u64,
+        .End => 1u64,
+    }
+}
 /// struct select::SelectOption
 pub struct SelectOption {
     value: u64
     text: str
+}
+/// struct select::SelectState
+pub struct SelectState {
+    open: bool
+    highlighted: Option<u64>
+    filter: str
+    filtering: bool
+    typeahead: str
+    typeahead_time: f64
+    menu_rect: Option<material3.adapters.geom.Rect>
+    scroll_to_highlight: bool
+}
+/// struct select::MenuLayout
+pub struct MenuLayout {
+    rect: material3.adapters.geom.Rect
 }

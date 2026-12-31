@@ -9,6 +9,9 @@ pub const RENDERING_MEDIA_VERTICAL_PADDING: f32 = 8.0
 pub const RENDERING_ICON_SIZE: f32 = 24.0
 pub const RENDERING_AVATAR_SIZE: f32 = 40.0
 pub const RENDERING_SEGMENTED_GAP: f32 = 2.0
+pub const RENDERING_CORNER_LARGE: u8 = 16u8
+pub const RENDERING_CORNER_EXTRA_SMALL: u8 = 4u8
+pub const RENDERING_CORNER_SMALL: u8 = 8u8
 pub const RENDERING_TRAILING_WIDGET_WIDTH: f32 = 150.0
 pub const RENDERING_MIN_CONTENT_WIDTH: f32 = 200.0
 pub const RENDERING_MAX_CONTENT_WIDTH: f32 = 800.0
@@ -18,6 +21,12 @@ pub enum ListTileStyle {
     List
     Drawer
 }
+pub fn ListTileStyle.index(this: ListTileStyle) -> u64 {
+    match this {
+        .List => 0u64,
+        .Drawer => 1u64,
+    }
+}
 /// enum list::types::ListTileTitleAlignment
 pub enum ListTileTitleAlignment {
     ThreeLine
@@ -25,6 +34,15 @@ pub enum ListTileTitleAlignment {
     Top
     Center
     Bottom
+}
+pub fn ListTileTitleAlignment.index(this: ListTileTitleAlignment) -> u64 {
+    match this {
+        .ThreeLine => 0u64,
+        .TitleHeight => 1u64,
+        .Top => 2u64,
+        .Center => 3u64,
+        .Bottom => 4u64,
+    }
 }
 /// struct list::rendering::ItemColors
 pub struct ItemColors {
@@ -44,4 +62,33 @@ pub struct ItemStyles {
     primary: material3.tokens.TypeStyle
     secondary: material3.tokens.TypeStyle
     trailing: material3.tokens.TypeStyle
+}
+/// fn mirror(rect: Rect, row: Rect, direction: LayoutDirection) -> Rect
+pub fn rendering_mirror(move rect: material3.adapters.geom.Rect, move row: material3.adapters.geom.Rect, move direction: material3.tokens.LayoutDirection) -> material3.adapters.geom.Rect {
+    let v_2: material3.adapters.geom.Rect = material3.adapters.geom.Rect { min: ui.canvas.Pt { x: 0.0, y: 0.0 }, max: ui.canvas.Pt { x: 0.0, y: 0.0 } }
+    let min_x: f32 = 0.0
+    let t_6: ui.canvas.Pt = ui.canvas.Pt { x: 0.0, y: 0.0 }
+    let b_4: material3.adapters.geom.Rect = material3.adapters.geom.Rect { min: ui.canvas.Pt { x: 0.0, y: 0.0 }, max: ui.canvas.Pt { x: 0.0, y: 0.0 } }
+    let m_1 = direction
+    if (m_1 is .Ltr) {
+        v_2 = rect
+    } else {
+        if (m_1 is .Rtl) {
+            min_x = ((row.min.clone().x + row.max.clone().x) - rect.max.clone().x)
+            t_6 = ui.canvas.Pt.new(min_x, rect.min.clone().y)
+            let r_5 = material3.adapters.geom.size(rect)
+            b_4 = material3.adapters.geom.from_min_size(t_6, r_5)
+            v_2 = b_4
+        } else {
+        }
+    }
+    return v_2
+}
+/// fn new(horizontal: f32, vertical: f32) -> Self
+pub fn VisualDensity.new(horizontal: f32, vertical: f32) -> material3.list.VisualDensity {
+    return material3.list.VisualDensity { horizontal: std.f32.clamp(horizontal, (- 4.0), 4.0), vertical: std.f32.clamp(vertical, (- 4.0), 4.0) }
+}
+/// fn base_size_adjustment(&self) -> Vec2
+pub fn VisualDensity.base_size_adjustment(this: material3.list.VisualDensity) -> ui.canvas.Pt {
+    return ui.canvas.Pt.new((this.horizontal * 4.0), (this.vertical * 4.0))
 }

@@ -2,6 +2,7 @@
 namespace material3.checkbox
 
 pub const CONTAINER_SIZE: f32 = 18.0
+pub const CONTAINER_CORNER: u8 = 2u8
 pub const OUTLINE_WIDTH: f32 = 2.0
 pub const MARK_STROKE_WIDTH: f32 = 2.0
 pub const STATE_LAYER_SIZE: f32 = 40.0
@@ -12,4 +13,11 @@ pub enum ToggleableState {
     On
     Off
     Indeterminate
+}
+pub fn ToggleableState.index(this: ToggleableState) -> u64 {
+    match this {
+        .On => 0u64,
+        .Off => 1u64,
+        .Indeterminate => 2u64,
+    }
 }

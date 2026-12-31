@@ -1,0 +1,55 @@
+// egui's rectangle as Blood keeps it: two corners, min (top left) and max (bottom right), in points, so code that
+// reads rect.min.x or builds Rect::from_min_size reads the same. to_ui gives Blood UI's ui.Rect {x, y, w, h}.
+// Answers the geom.* concepts.
+namespace material3.adapters.geom
+
+@derive(Copy)
+pub struct Rect { min: ui.canvas.Pt, max: ui.canvas.Pt }
+
+pub fn from_min_max(min: ui.canvas.Pt, max: ui.canvas.Pt) -> material3.adapters.geom.Rect { material3.adapters.geom.Rect { min: min, max: max } }
+
+pub fn from_min_size(min: ui.canvas.Pt, size: ui.canvas.Pt) -> material3.adapters.geom.Rect {
+    material3.adapters.geom.Rect { min: min, max: ui.canvas.Pt.new(min.x + size.x, min.y + size.y) }
+}
+
+pub fn from_ui(r: ui.Rect) -> material3.adapters.geom.Rect { from_min_size(ui.canvas.Pt.new(r.x, r.y), ui.canvas.Pt.new(r.w, r.h)) }
+
+pub fn to_ui(r: material3.adapters.geom.Rect) -> ui.Rect { ui.Rect.new(r.min.x, r.min.y, width(r), height(r)) }
+
+pub fn width(r: material3.adapters.geom.Rect) -> f32 { r.max.x - r.min.x }
+pub fn height(r: material3.adapters.geom.Rect) -> f32 { r.max.y - r.min.y }
+pub fn left(r: material3.adapters.geom.Rect) -> f32 { r.min.x }
+pub fn right(r: material3.adapters.geom.Rect) -> f32 { r.max.x }
+pub fn top(r: material3.adapters.geom.Rect) -> f32 { r.min.y }
+pub fn bottom(r: material3.adapters.geom.Rect) -> f32 { r.max.y }
+pub fn size(r: material3.adapters.geom.Rect) -> ui.canvas.Pt { ui.canvas.Pt.new(width(r), height(r)) }
+
+pub fn center(r: material3.adapters.geom.Rect) -> ui.canvas.Pt {
+    ui.canvas.Pt.new((r.min.x + r.max.x) * 0.5, (r.min.y + r.max.y) * 0.5)
+}
+
+pub fn contains(r: material3.adapters.geom.Rect, p: ui.canvas.Pt) -> bool {
+    p.x >= r.min.x && p.x <= r.max.x && p.y >= r.min.y && p.y <= r.max.y
+}
+
+pub fn intersect(a: material3.adapters.geom.Rect, b: material3.adapters.geom.Rect) -> material3.adapters.geom.Rect {
+    from_min_max(ui.canvas.Pt.new(std.f32.max(a.min.x, b.min.x), std.f32.max(a.min.y, b.min.y)),
+        ui.canvas.Pt.new(std.f32.min(a.max.x, b.max.x), std.f32.min(a.max.y, b.max.y)))
+}
+
+pub fn union(a: material3.adapters.geom.Rect, b: material3.adapters.geom.Rect) -> material3.adapters.geom.Rect {
+    from_min_max(ui.canvas.Pt.new(std.f32.min(a.min.x, b.min.x), std.f32.min(a.min.y, b.min.y)),
+        ui.canvas.Pt.new(std.f32.max(a.max.x, b.max.x), std.f32.max(a.max.y, b.max.y)))
+}
+
+pub fn shrink(r: material3.adapters.geom.Rect, d: f32) -> material3.adapters.geom.Rect { shrink2(r, ui.canvas.Pt.new(d, d)) }
+
+pub fn shrink2(r: material3.adapters.geom.Rect, d: ui.canvas.Pt) -> material3.adapters.geom.Rect {
+    from_min_max(ui.canvas.Pt.new(r.min.x + d.x, r.min.y + d.y), ui.canvas.Pt.new(r.max.x - d.x, r.max.y - d.y))
+}
+
+pub fn expand(r: material3.adapters.geom.Rect, d: f32) -> material3.adapters.geom.Rect { shrink(r, - d) }
+
+pub fn translate(r: material3.adapters.geom.Rect, d: ui.canvas.Pt) -> material3.adapters.geom.Rect {
+    from_min_max(ui.canvas.Pt.new(r.min.x + d.x, r.min.y + d.y), ui.canvas.Pt.new(r.max.x + d.x, r.max.y + d.y))
+}

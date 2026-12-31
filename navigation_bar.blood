@@ -16,3 +16,10 @@ pub enum NavigationBarVariant {
     Flexible
     FlexibleHorizontal
 }
+pub fn NavigationBarVariant.index(this: NavigationBarVariant) -> u64 {
+    match this {
+        .Baseline => 0u64,
+        .Flexible => 1u64,
+        .FlexibleHorizontal => 2u64,
+    }
+}

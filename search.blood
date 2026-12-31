@@ -20,6 +20,12 @@ pub enum SearchViewMode {
     Docked
     FullScreen
 }
+pub fn SearchViewMode.index(this: SearchViewMode) -> u64 {
+    match this {
+        .Docked => 0u64,
+        .FullScreen => 1u64,
+    }
+}
 /// struct search::SearchState
 pub struct SearchState {
     expanded: bool
@@ -29,4 +35,18 @@ pub struct SearchState {
 pub struct BarResult {
     changed: bool
     trailing_clicked: Option<u64>
+}
+/// struct search::ViewResult
+pub struct ViewResult {
+    rect: material3.adapters.geom.Rect
+    ids: Vec<ui.Id>
+    changed: bool
+    enter: bool
+    back_clicked: bool
+    selected: Option<u64>
+    trailing_clicked: Option<u64>
+}
+/// fn trailing_offset(index: usize) -> f32
+pub fn trailing_offset(index_: u64) -> f32 {
+    return (material3.search.EDGE_SPACE + (material3.search.ICON_TARGET * index_.to_f32()))
 }

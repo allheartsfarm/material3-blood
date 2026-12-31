@@ -21,3 +21,8 @@ pub struct SegmentColors {
     content: ui.Color
     outline: ui.Color
 }
+/// fn enabled(mut self, enabled: bool) -> Self
+pub fn Segment.enabled(move this: material3.segmented_button.Segment, enabled: bool) -> material3.segmented_button.Segment {
+    this = material3.segmented_button.Segment { enabled: enabled, ..this }
+    return this
+}

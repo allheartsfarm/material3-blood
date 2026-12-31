@@ -9,6 +9,15 @@ pub enum MaterialButtonVariant {
     Elevated
     FilledTonal
 }
+pub fn MaterialButtonVariant.index(this: MaterialButtonVariant) -> u64 {
+    match this {
+        .Filled => 0u64,
+        .Outlined => 1u64,
+        .Text => 2u64,
+        .Elevated => 3u64,
+        .FilledTonal => 4u64,
+    }
+}
 /// enum button::types::ButtonSize
 pub enum ButtonSize {
     ExtraSmall
@@ -17,10 +26,25 @@ pub enum ButtonSize {
     Large
     ExtraLarge
 }
+pub fn ButtonSize.index(this: ButtonSize) -> u64 {
+    match this {
+        .ExtraSmall => 0u64,
+        .Small => 1u64,
+        .Medium => 2u64,
+        .Large => 3u64,
+        .ExtraLarge => 4u64,
+    }
+}
 /// enum button::types::ButtonShape
 pub enum ButtonShape {
     Round
     Square
+}
+pub fn ButtonShape.index(this: ButtonShape) -> u64 {
+    match this {
+        .Round => 0u64,
+        .Square => 1u64,
+    }
 }
 /// enum button::types::SideCorners
 pub enum SideCorners {
@@ -53,4 +77,41 @@ pub struct SegmentCorners {
     start: material3.button.SideCorners
     r#end: material3.button.SideCorners
     selected: bool
+}
+/// const fn shape(&self, shape: ButtonShape) -> CornerSize
+pub fn ButtonMetrics.shape(this: material3.button.ButtonMetrics, move shape: material3.button.ButtonShape) -> material3.tokens.CornerSize {
+    let v_2: material3.tokens.CornerSize = material3.tokens.CornerSize.None
+    let m_1 = shape
+    if (m_1 is .Round) {
+        v_2 = material3.tokens.CornerSize.Full
+    } else {
+        if (m_1 is .Square) {
+            v_2 = this.square_shape.clone()
+        } else {
+        }
+    }
+    return v_2
+}
+/// const fn selected_shape(&self, shape: ButtonShape) -> CornerSize
+pub fn ButtonMetrics.selected_shape(this: material3.button.ButtonMetrics, move shape: material3.button.ButtonShape) -> material3.tokens.CornerSize {
+    let v_2: material3.tokens.CornerSize = material3.tokens.CornerSize.None
+    let m_1 = shape
+    if (m_1 is .Round) {
+        v_2 = this.selected_round_shape.clone()
+    } else {
+        if (m_1 is .Square) {
+            v_2 = this.selected_square_shape.clone()
+        } else {
+        }
+    }
+    return v_2
+}
+/// const fn m( height: f32, space: f32, icon_size: f32, icon_label_space: f32, outline_width: f32, label: TypeRole, shapes: [CornerSize; 4], ) -> ButtonMetrics
+pub fn tokens_m(height: f32, space: f32, icon_size: f32, icon_label_space: f32, outline_width: f32, move label: material3.tokens.TypeRole, move shapes: [material3.tokens.CornerSize; 4]) -> material3.button.ButtonMetrics {
+    let v_1 = shapes
+    let square_shape = v_1[0]
+    let pressed_shape = v_1[1]
+    let selected_round_shape = v_1[2]
+    let selected_square_shape = v_1[3]
+    return material3.button.ButtonMetrics { height: height, leading_space: space, trailing_space: space, icon_size: icon_size, icon_label_space: icon_label_space, outline_width: outline_width, label: label, square_shape: square_shape, pressed_shape: pressed_shape, selected_round_shape: selected_round_shape, selected_square_shape: selected_square_shape, icon_padding_shrinks: false }
 }

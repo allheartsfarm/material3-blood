@@ -17,6 +17,14 @@ pub enum DialogType {
     Confirm
     Form
 }
+pub fn DialogType.index(this: DialogType) -> u64 {
+    match this {
+        .Standard => 0u64,
+        .Alert => 1u64,
+        .Confirm => 2u64,
+        .Form => 3u64,
+    }
+}
 /// enum dialog::DialogCloseReason
 pub enum DialogCloseReason {
     Escape
@@ -30,4 +38,11 @@ pub enum ActionType {
     Text
     FilledTonal
     Filled
+}
+pub fn ActionType.index(this: ActionType) -> u64 {
+    match this {
+        .Text => 0u64,
+        .FilledTonal => 1u64,
+        .Filled => 2u64,
+    }
 }

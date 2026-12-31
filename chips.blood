@@ -20,6 +20,14 @@ pub enum ChipVariant {
     Input
     Suggestion
 }
+pub fn ChipVariant.index(this: ChipVariant) -> u64 {
+    match this {
+        .Assist => 0u64,
+        .Filter => 1u64,
+        .Input => 2u64,
+        .Suggestion => 3u64,
+    }
+}
 /// struct chips::ChipLayout
 pub struct ChipLayout {
     width: f32

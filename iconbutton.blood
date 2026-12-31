@@ -9,6 +9,14 @@ pub enum IconButtonVariant {
     FilledTonal
     Outlined
 }
+pub fn IconButtonVariant.index(this: IconButtonVariant) -> u64 {
+    match this {
+        .Standard => 0u64,
+        .Filled => 1u64,
+        .FilledTonal => 2u64,
+        .Outlined => 3u64,
+    }
+}
 /// enum iconbutton::IconButtonSize
 pub enum IconButtonSize {
     ExtraSmall
@@ -24,10 +32,23 @@ pub enum IconButtonWidth {
     Default
     Wide
 }
+pub fn IconButtonWidth.index(this: IconButtonWidth) -> u64 {
+    match this {
+        .Narrow => 0u64,
+        .Default => 1u64,
+        .Wide => 2u64,
+    }
+}
 /// enum iconbutton::IconButtonShape
 pub enum IconButtonShape {
     Round
     Square
+}
+pub fn IconButtonShape.index(this: IconButtonShape) -> u64 {
+    match this {
+        .Round => 0u64,
+        .Square => 1u64,
+    }
 }
 /// struct iconbutton::IconButtonMetrics
 pub struct IconButtonMetrics {
@@ -46,4 +67,23 @@ pub struct IconButtonColors {
     container: ui.Color
     content: ui.Color
     outline: ui.Color
+}
+/// fn width(&self, width: IconButtonWidth) -> f32
+pub fn IconButtonMetrics.width(this: material3.iconbutton.IconButtonMetrics, move width: material3.iconbutton.IconButtonWidth) -> f32 {
+    let v_2: f32 = 0.0
+    let m_1 = width
+    if (m_1 is .Narrow) {
+        v_2 = this.narrow_space
+    } else {
+        if (m_1 is .Default) {
+            v_2 = this.default_space
+        } else {
+            if (m_1 is .Wide) {
+                v_2 = this.wide_space
+            } else {
+            }
+        }
+    }
+    let space = v_2
+    return (this.icon_size + (2.0 * space))
 }

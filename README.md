@@ -9,21 +9,27 @@ pipeline. **This is not a working library yet.** Nothing here was written or fix
 
 | | Count |
 | --- | --- |
-| Components that render in Blood | **0 of 66** |
-| Constants written | 6,154 |
-| Functions written | 75 (colour maths, carousel, shapes, sliders, time picker helpers ...) |
-| Record types written | 217 (structs and enums) |
-| Source functions and constants not written yet | 3,437 of 9,666 (reasons in `docs/gaps.json`) |
+| Components that render in Blood | **1 of 66** (divider) |
+| Constants written | 6,175 |
+| Functions written | 338 (the divider widget, the theme and colour scheme, colour maths, carousel, shapes, sliders ...) |
+| Record types written | 226 (structs and enums) |
+| Source functions and constants not written yet | 3,278 of 9,666 (reasons in `docs/gaps.json`) |
 
 `blood check` passes on everything that is written (Blood 0.0.28; the package depends on Blood's
 `ui` for colours, points and ids). What is not written is left out, never replaced by something
-simpler. The most common reasons (one function can have several): methods on types whose fields
-Blood can't hold yet (1,111), closures (1,089), locals whose type the model doesn't keep (953),
-signatures with egui types (492), pattern matches (434) and panics (407).
+simpler. The most common reasons (one function can have several): closures (1,161), methods on
+types whose fields Blood can't hold yet (1,084), locals whose type the model doesn't keep (760),
+signatures with egui types (412), numbers without a type (371) and methods no concept answers yet (362).
 
-`docs/side-by-side-1.png` shows every component: the original crate's own egui test picture on the
-left, the Blood kitchen-sink slot on the right (all empty today). `docs/kitchen-sink/view.blood` is
-the generated kitchen-sink page.
+How an egui widget becomes Blood: `Widget::ui(self, ui)` becomes `T.ui(this, mut v: ui.View<Msg>, ...)`;
+the area egui allocates becomes one `v.canvas` node of that size, its painter the canvas; values egui
+keeps in its context for the whole app (the theme) and the area the caller offers (`amb_avail`) are
+passed in as parameters.
+
+`docs/divider-side-by-side.png` shows the first component that renders: the original egui divider on
+the left (egui's own drawing, rasterized on the CPU) and the Blood kitchen-sink slot on the right.
+`docs/kitchen-sink-2.png` is the kitchen sink now, `docs/side-by-side-1.png` the first sheet of every
+component (all empty then), and `docs/kitchen-sink/view.blood.txt` the generated kitchen-sink page.
 
 ## Licence
 

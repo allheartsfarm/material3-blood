@@ -6,6 +6,7 @@ pub const TAB_HEIGHT_WITH_ICON_AND_LABEL: f32 = 64.0
 pub const TAB_ICON_SIZE: f32 = 24.0
 pub const PRIMARY_INDICATOR_HEIGHT: f32 = 3.0
 pub const SECONDARY_INDICATOR_HEIGHT: f32 = 2.0
+pub const INDICATOR_TOP_ROUNDING: u8 = 3u8
 pub const PRIMARY_INDICATOR_MIN_WIDTH: f32 = 24.0
 pub const TAB_HORIZONTAL_PADDING: f32 = 16.0
 pub const SCROLLABLE_MIN_TAB_WIDTH: f32 = 90.0
@@ -23,9 +24,22 @@ pub enum TabVariant {
     Primary
     Secondary
 }
+pub fn TabVariant.index(this: TabVariant) -> u64 {
+    match this {
+        .Primary => 0u64,
+        .Secondary => 1u64,
+    }
+}
 /// enum tabs::TabLayout
 pub enum TabLayout {
     Fixed
     Content
     Scrollable
+}
+pub fn TabLayout.index(this: TabLayout) -> u64 {
+    match this {
+        .Fixed => 0u64,
+        .Content => 1u64,
+        .Scrollable => 2u64,
+    }
 }

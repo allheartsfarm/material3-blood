@@ -18,6 +18,12 @@ pub enum RoveAxis {
     Horizontal
     Vertical
 }
+pub fn RoveAxis.index(this: RoveAxis) -> u64 {
+    match this {
+        .Horizontal => 0u64,
+        .Vertical => 1u64,
+    }
+}
 /// struct navigation::NavigationItem
 pub struct NavigationItem {
     icon: str
@@ -25,6 +31,16 @@ pub struct NavigationItem {
     label: str
     enabled: bool
     badge: Option<material3.navigation.NavigationBadge>
+}
+/// fn enabled(mut self, enabled: bool) -> Self
+pub fn NavigationItem.enabled(move this: material3.navigation.NavigationItem, enabled: bool) -> material3.navigation.NavigationItem {
+    this = material3.navigation.NavigationItem { enabled: enabled, ..this }
+    return this
+}
+/// fn badge(mut self, badge: NavigationBadge) -> Self
+pub fn NavigationItem.badge(move this: material3.navigation.NavigationItem, move badge: material3.navigation.NavigationBadge) -> material3.navigation.NavigationItem {
+    this = material3.navigation.NavigationItem { badge: Option.Some(badge), ..this }
+    return this
 }
 /// fn label(&self) -> &str
 pub fn NavigationItem.label(this: material3.navigation.NavigationItem) -> str {

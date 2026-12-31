@@ -3,6 +3,7 @@ namespace material3.shapes
 
 pub const CUBIC_DISTANCE_EPSILON: f32 = 1e-4
 pub const CUBIC_ANGLE_EPSILON: f32 = 1e-6
+pub const SEGMENTS_PER_CUBIC: u64 = 8u64
 /// enum shapes::material::MaterialShape
 pub enum MaterialShape {
     Circle
@@ -41,6 +42,45 @@ pub enum MaterialShape {
     Bun
     Heart
 }
+pub fn MaterialShape.index(this: MaterialShape) -> u64 {
+    match this {
+        .Circle => 0u64,
+        .Square => 1u64,
+        .Slanted => 2u64,
+        .Arch => 3u64,
+        .Fan => 4u64,
+        .Arrow => 5u64,
+        .SemiCircle => 6u64,
+        .Oval => 7u64,
+        .Pill => 8u64,
+        .Triangle => 9u64,
+        .Diamond => 10u64,
+        .ClamShell => 11u64,
+        .Pentagon => 12u64,
+        .Gem => 13u64,
+        .Sunny => 14u64,
+        .VerySunny => 15u64,
+        .Cookie4Sided => 16u64,
+        .Cookie6Sided => 17u64,
+        .Cookie7Sided => 18u64,
+        .Cookie9Sided => 19u64,
+        .Cookie12Sided => 20u64,
+        .Ghostish => 21u64,
+        .Clover4Leaf => 22u64,
+        .Clover8Leaf => 23u64,
+        .Burst => 24u64,
+        .SoftBurst => 25u64,
+        .Boom => 26u64,
+        .SoftBoom => 27u64,
+        .Flower => 28u64,
+        .Puffy => 29u64,
+        .PuffyDiamond => 30u64,
+        .PixelCircle => 31u64,
+        .PixelTriangle => 32u64,
+        .Bun => 33u64,
+        .Heart => 34u64,
+    }
+}
 /// enum shapes::polygon::ShapeError
 pub enum ShapeError {
     TooFewVertices
@@ -49,6 +89,16 @@ pub enum ShapeError {
     NotContiguous
     ZeroLength
     Unmatched
+}
+pub fn ShapeError.index(this: ShapeError) -> u64 {
+    match this {
+        .TooFewVertices => 0u64,
+        .RoundingCountMismatch => 1u64,
+        .InvalidRadius => 2u64,
+        .NotContiguous => 3u64,
+        .ZeroLength => 4u64,
+        .Unmatched => 5u64,
+    }
 }
 /// enum shapes::polygon::FeatureKind
 pub enum FeatureKind {
@@ -125,7 +175,7 @@ pub struct PointNRound {
     r: material3.shapes.CornerRounding
 }
 /// fn clockwise(a: Vec2, b: Vec2) -> bool
-pub fn cubic_clockwise(a: ui.canvas.Pt, b: ui.canvas.Pt) -> bool {
+pub fn cubic_clockwise(move a: ui.canvas.Pt, move b: ui.canvas.Pt) -> bool {
     return (((a.x * b.y) - (a.y * b.x)) > 0.0)
 }
 /// fn positive_modulo(num: f32, modulus: f32) -> f32
@@ -136,14 +186,45 @@ pub fn cubic_positive_modulo(num: f32, modulus: f32) -> f32 {
 pub fn cubic_lerp(a: f32, b: f32, t: f32) -> f32 {
     return (((1.0 - t) * a) + (t * b))
 }
+/// const fn new(anchor0: Vec2, control0: Vec2, control1: Vec2, anchor1: Vec2) -> Self
+pub fn Cubic.new(move anchor0: ui.canvas.Pt, move control0: ui.canvas.Pt, move control1: ui.canvas.Pt, move anchor1: ui.canvas.Pt) -> material3.shapes.Cubic {
+    return material3.shapes.Cubic { anchor0: anchor0, control0: control0, control1: control1, anchor1: anchor1 }
+}
+/// const fn empty(p: Vec2) -> Self
+pub fn Cubic.empty(move p: ui.canvas.Pt) -> material3.shapes.Cubic {
+    let r_1 = material3.shapes.Cubic.new(p, p, p, p)
+    return r_1
+}
+/// fn reverse(&self) -> Cubic
+pub fn Cubic.reverse(this: material3.shapes.Cubic) -> material3.shapes.Cubic {
+    let r_1 = material3.shapes.Cubic.new(this.anchor1.clone(), this.control1.clone(), this.control0.clone(), this.anchor0.clone())
+    return r_1
+}
 /// fn cross(a: Vec2, b: Vec2) -> f32
-pub fn cross(a: ui.canvas.Pt, b: ui.canvas.Pt) -> f32 {
+pub fn cross(move a: ui.canvas.Pt, move b: ui.canvas.Pt) -> f32 {
     return ((a.x * b.y) - (a.y * b.x))
 }
 /// fn progress_distance(p1: f32, p2: f32) -> f32
 pub fn morph_progress_distance(p1: f32, p2: f32) -> f32 {
     let d = std.f32.abs((p1 - p2))
     return std.f32.min(d, (1.0 - d))
+}
+/// const fn new(radius: f32, smoothing: f32) -> Self
+pub fn CornerRounding.new(radius: f32, smoothing: f32) -> material3.shapes.CornerRounding {
+    return material3.shapes.CornerRounding { radius: radius, smoothing: smoothing }
+}
+/// const fn radius(radius: f32) -> Self
+pub fn CornerRounding.radius(radius: f32) -> material3.shapes.CornerRounding {
+    let r_1 = material3.shapes.CornerRounding.new(radius, 0.0)
+    return r_1
+}
+/// fn features(&self) -> &[Feature]
+pub fn RoundedPolygon.features(this: material3.shapes.RoundedPolygon) -> [material3.shapes.Feature] {
+    return this.features.clone()
+}
+/// fn cubics(&self) -> &[Cubic]
+pub fn RoundedPolygon.cubics(this: material3.shapes.RoundedPolygon) -> [material3.shapes.Cubic] {
+    return this.cubics.clone()
 }
 /// fn center(&self) -> Vec2
 pub fn RoundedPolygon.center(this: material3.shapes.RoundedPolygon) -> ui.canvas.Pt {

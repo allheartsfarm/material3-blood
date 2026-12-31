@@ -1,9 +1,17 @@
 /// fonts: written from its BPMN by the Blood library writer. Edit the model, not this file.
 namespace material3.fonts
 
+pub const SYMBOL_WEIGHT: u16 = 400u16
 /// enum fonts::SymbolStyle
 pub enum SymbolStyle {
     Outlined
     Rounded
     Sharp
+}
+pub fn SymbolStyle.index(this: SymbolStyle) -> u64 {
+    match this {
+        .Outlined => 0u64,
+        .Rounded => 1u64,
+        .Sharp => 2u64,
+    }
 }

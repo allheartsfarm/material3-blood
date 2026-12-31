@@ -12,6 +12,14 @@ pub enum ToolbarElevation {
     Level2
     Level3
 }
+pub fn ToolbarElevation.index(this: ToolbarElevation) -> u64 {
+    match this {
+        .Level0 => 0u64,
+        .Level1 => 1u64,
+        .Level2 => 2u64,
+        .Level3 => 3u64,
+    }
+}
 /// struct toolbar::FabColors
 pub struct FabColors {
     container: ui.Color

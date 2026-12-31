@@ -1,6 +1,7 @@
 /// date_picker: written from its BPMN by the Blood library writer. Edit the model, not this file.
 namespace material3.date_picker
 
+pub const DATE_DATE_MAX_YEAR: i32 = 9999i32
 pub const TOKENS_CONTAINER_WIDTH: f32 = 360.0
 pub const TOKENS_HEADER_HEIGHT: f32 = 120.0
 pub const TOKENS_RANGE_HEADER_HEIGHT: f32 = 128.0
@@ -13,6 +14,8 @@ pub const TOKENS_CELL_SIZE: f32 = 48.0
 pub const TOKENS_MONTH_YEAR_HEIGHT: f32 = 56.0
 pub const TOKENS_HORIZONTAL_PADDING: f32 = 12.0
 pub const TOKENS_YEARS_VERTICAL_PADDING: f32 = 16.0
+pub const TOKENS_MAX_CALENDAR_ROWS: u64 = 6u64
+pub const TOKENS_YEARS_IN_ROW: u64 = 3u64
 pub const TOKENS_HEADER_START_PADDING: f32 = 24.0
 pub const TOKENS_HEADER_END_PADDING: f32 = 12.0
 pub const TOKENS_TITLE_TOP_PADDING: f32 = 16.0
@@ -42,11 +45,30 @@ pub enum Glyph {
     Keyboard
     Clock
 }
+pub fn Glyph.index(this: Glyph) -> u64 {
+    match this {
+        .ChevronLeft => 0u64,
+        .ChevronRight => 1u64,
+        .DropDown => 2u64,
+        .DropUp => 3u64,
+        .Edit => 4u64,
+        .Calendar => 5u64,
+        .Keyboard => 6u64,
+        .Clock => 7u64,
+    }
+}
 /// enum date_picker::common::DialogAction
 pub enum DialogAction {
     Open
     Confirmed
     Dismissed
+}
+pub fn DialogAction.index(this: DialogAction) -> u64 {
+    match this {
+        .Open => 0u64,
+        .Confirmed => 1u64,
+        .Dismissed => 2u64,
+    }
 }
 /// enum date_picker::date::Weekday
 pub enum Weekday {
@@ -58,11 +80,29 @@ pub enum Weekday {
     Saturday
     Sunday
 }
+pub fn Weekday.index(this: Weekday) -> u64 {
+    match this {
+        .Monday => 0u64,
+        .Tuesday => 1u64,
+        .Wednesday => 2u64,
+        .Thursday => 3u64,
+        .Friday => 4u64,
+        .Saturday => 5u64,
+        .Sunday => 6u64,
+    }
+}
 /// enum date_picker::date::DateOrder
 pub enum DateOrder {
     YearMonthDay
     MonthDayYear
     DayMonthYear
+}
+pub fn DateOrder.index(this: DateOrder) -> u64 {
+    match this {
+        .YearMonthDay => 0u64,
+        .MonthDayYear => 1u64,
+        .DayMonthYear => 2u64,
+    }
 }
 /// enum date_picker::date::DateParseError
 pub enum DateParseError {
@@ -70,10 +110,23 @@ pub enum DateParseError {
     YearRange
     NotAllowed
 }
+pub fn DateParseError.index(this: DateParseError) -> u64 {
+    match this {
+        .Pattern => 0u64,
+        .YearRange => 1u64,
+        .NotAllowed => 2u64,
+    }
+}
 /// enum date_picker::DisplayMode
 pub enum DisplayMode {
     Picker
     Input
+}
+pub fn DisplayMode.index(this: DisplayMode) -> u64 {
+    match this {
+        .Picker => 0u64,
+        .Input => 1u64,
+    }
 }
 /// struct date_picker::date::Date
 pub struct Date {
@@ -138,14 +191,14 @@ pub struct State {
     synced: Option<material3.date_picker.Value>
 }
 /// const fn year(self) -> i32
-pub fn Date.year(this: material3.date_picker.Date) -> i32 {
+pub fn Date.year(move this: material3.date_picker.Date) -> i32 {
     return this.year
 }
 /// const fn month(self) -> u8
-pub fn Date.month(this: material3.date_picker.Date) -> u8 {
+pub fn Date.month(move this: material3.date_picker.Date) -> u8 {
     return this.month
 }
 /// const fn day(self) -> u8
-pub fn Date.day(this: material3.date_picker.Date) -> u8 {
+pub fn Date.day(move this: material3.date_picker.Date) -> u8 {
     return this.day
 }

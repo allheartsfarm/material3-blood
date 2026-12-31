@@ -1,13 +1,23 @@
 /// imagelist: written from its BPMN by the Blood library writer. Edit the model, not this file.
 namespace material3.imagelist
 
+pub const MAX_DECODED_DIMENSION: u32 = 8192u32
+pub const MAX_DISPLAY_DIMENSION: u32 = 512u32
+pub const WORKERS: u64 = 4u64
 /// enum imagelist::ImageListVariant
 pub enum ImageListVariant {
     Standard
     Masonry
     Woven
 }
+pub fn ImageListVariant.index(this: ImageListVariant) -> u64 {
+    match this {
+        .Standard => 0u64,
+        .Masonry => 1u64,
+        .Woven => 2u64,
+    }
+}
 /// fn download(_url: &str) -> Option<Vec<u8>>
 pub fn download_2(_url: str) -> Option<Vec<u8>> {
-    return .None
+    return Option.None
 }

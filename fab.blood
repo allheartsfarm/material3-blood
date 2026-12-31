@@ -12,6 +12,18 @@ pub enum FabVariant {
     TertiaryContainer
     Branded
 }
+pub fn FabVariant.index(this: FabVariant) -> u64 {
+    match this {
+        .Surface => 0u64,
+        .Primary => 1u64,
+        .Secondary => 2u64,
+        .Tertiary => 3u64,
+        .PrimaryContainer => 4u64,
+        .SecondaryContainer => 5u64,
+        .TertiaryContainer => 6u64,
+        .Branded => 7u64,
+    }
+}
 /// enum fab::FabSize
 pub enum FabSize {
     Small
@@ -19,6 +31,15 @@ pub enum FabSize {
     Medium
     Large
     Extended
+}
+pub fn FabSize.index(this: FabSize) -> u64 {
+    match this {
+        .Small => 0u64,
+        .Regular => 1u64,
+        .Medium => 2u64,
+        .Large => 3u64,
+        .Extended => 4u64,
+    }
 }
 /// struct fab::FabMetrics
 pub struct FabMetrics {

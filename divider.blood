@@ -8,6 +8,12 @@ pub enum DividerOrientation {
     Horizontal
     Vertical
 }
+pub fn DividerOrientation.index(this: DividerOrientation) -> u64 {
+    match this {
+        .Horizontal => 0u64,
+        .Vertical => 1u64,
+    }
+}
 /// struct divider::MaterialDivider
 pub struct MaterialDivider {
     orientation: material3.divider.DividerOrientation
@@ -17,7 +23,149 @@ pub struct MaterialDivider {
     color: Option<ui.Color>
     length: Option<f32>
 }
+/// fn default() -> Self
+pub fn MaterialDivider.default() -> material3.divider.MaterialDivider {
+    let r_1 = material3.divider.MaterialDivider.new()
+    return r_1
+}
+/// fn new() -> Self
+pub fn MaterialDivider.new() -> material3.divider.MaterialDivider {
+    return material3.divider.MaterialDivider { orientation: material3.divider.DividerOrientation.Horizontal, inset_start: 0.0, inset_end: 0.0, thickness: material3.divider.DIVIDER_THICKNESS, color: Option.None, length: Option.None }
+}
+/// fn inset() -> Self
+pub fn MaterialDivider.inset() -> material3.divider.MaterialDivider {
+    let r_1 = material3.divider.MaterialDivider.new()
+    let r_2 = material3.divider.MaterialDivider.inset_start(r_1, material3.divider.DIVIDER_INSET)
+    return r_2
+}
+/// fn middle_inset() -> Self
+pub fn MaterialDivider.middle_inset() -> material3.divider.MaterialDivider {
+    let r_1 = material3.divider.MaterialDivider.new()
+    let r_2 = material3.divider.MaterialDivider.inset_start(r_1, material3.divider.DIVIDER_INSET)
+    let r_3 = material3.divider.MaterialDivider.inset_end(r_2, material3.divider.DIVIDER_INSET)
+    return r_3
+}
+/// fn vertical() -> Self
+pub fn MaterialDivider.vertical() -> material3.divider.MaterialDivider {
+    let t_2 = material3.divider.DividerOrientation.Vertical
+    let r_1 = material3.divider.MaterialDivider.new()
+    return material3.divider.MaterialDivider { orientation: t_2, ..r_1 }
+}
+/// fn inset_start(mut self, inset: f32) -> Self
+pub fn MaterialDivider.inset_start(move this: material3.divider.MaterialDivider, inset: f32) -> material3.divider.MaterialDivider {
+    let r_1 = std.f32.max(inset, 0.0)
+    this = material3.divider.MaterialDivider { inset_start: r_1, ..this }
+    return this
+}
+/// fn inset_end(mut self, inset: f32) -> Self
+pub fn MaterialDivider.inset_end(move this: material3.divider.MaterialDivider, inset: f32) -> material3.divider.MaterialDivider {
+    let r_1 = std.f32.max(inset, 0.0)
+    this = material3.divider.MaterialDivider { inset_end: r_1, ..this }
+    return this
+}
+/// fn thickness(mut self, thickness: f32) -> Self
+pub fn MaterialDivider.thickness(move this: material3.divider.MaterialDivider, thickness: f32) -> material3.divider.MaterialDivider {
+    let r_1 = std.f32.max(thickness, 0.0)
+    this = material3.divider.MaterialDivider { thickness: r_1, ..this }
+    return this
+}
+/// fn color(mut self, color: Color32) -> Self
+pub fn MaterialDivider.color(move this: material3.divider.MaterialDivider, move color: ui.Color) -> material3.divider.MaterialDivider {
+    this = material3.divider.MaterialDivider { color: Option.Some(color), ..this }
+    return this
+}
+/// fn length(mut self, length: f32) -> Self
+pub fn MaterialDivider.length(move this: material3.divider.MaterialDivider, length: f32) -> material3.divider.MaterialDivider {
+    let r_1 = std.f32.max(length, 0.0)
+    this = material3.divider.MaterialDivider { length: Option.Some(r_1), ..this }
+    return this
+}
 /// fn orientation(&self) -> DividerOrientation
 pub fn MaterialDivider.orientation(this: material3.divider.MaterialDivider) -> material3.divider.DividerOrientation {
     return this.orientation.clone()
+}
+/// fn ui(self, ui: &mut Ui) -> Response
+pub fn MaterialDivider.ui<Msg>(move this: material3.divider.MaterialDivider, mut v: ui.View<Msg>, amb_MaterialTheme: material3.material_theme.MaterialTheme) {
+    let v_4: ui.canvas.Pt = ui.canvas.Pt { x: 0.0, y: 0.0 }
+    let r_1 = amb_MaterialTheme.clone()
+    let theme = r_1
+    let color = (this.color.clone() ?? material3.material_theme.MaterialTheme.color(theme, material3.tokens.ColorRole.OutlineVariant))
+    let m_3 = this.orientation.clone()
+    if (m_3 is .Horizontal) {
+        v_4 = ui.canvas.Pt.new((this.length.clone() ?? (v.vp().w)), this.thickness)
+    } else {
+        if (m_3 is .Vertical) {
+            v_4 = ui.canvas.Pt.new(this.thickness, (this.length.clone() ?? (v.vp().h)))
+        } else {
+        }
+    }
+    let size = v_4
+    let alloc_size = size
+    v.canvas("ui", ui.Size { w: alloc_size.x, h: alloc_size.y }, { mut c, _t =>
+        let rect = material3.adapters.geom.from_min_size(ui.canvas.Pt.new(0.0, 0.0), alloc_size)
+        let r_9 = material3.divider.line_rect(rect, this.orientation.clone(), this.inset_start, this.inset_end, theme.layout_direction.clone())
+        let line = r_9
+        let t_11 = (true)
+        if t_11 {
+            let r_10 = material3.adapters.geom.width(line)
+            t_11 = (r_10 > 0.0)
+        }
+        let t_13 = t_11
+        if t_13 {
+            let r_12 = material3.adapters.geom.height(line)
+            t_13 = (r_12 > 0.0)
+        }
+        if t_13 {
+            let __14 = material3.adapters.paint.rect_filled(mut c, line, 0.0, color)
+        }
+    })
+}
+/// fn line_rect( rect: Rect, orientation: DividerOrientation, start: f32, end: f32, direction: LayoutDirection, ) -> Rect
+pub fn line_rect(move rect: material3.adapters.geom.Rect, move orientation: material3.divider.DividerOrientation, start: f32, r#end: f32, move direction: material3.tokens.LayoutDirection) -> material3.adapters.geom.Rect {
+    let m_5: material3.tokens.LayoutDirection = material3.tokens.LayoutDirection.Ltr
+    let v_6: (f32, f32) = (0.0, 0.0)
+    let v_8: (f32, f32) = (0.0, 0.0)
+    let left: f32 = 0.0
+    let right: f32 = 0.0
+    let line = rect
+    let m_1 = orientation
+    if (m_1 is .Horizontal) {
+        m_5 = direction
+        if (m_5 is .Ltr) {
+            v_6 = (start, r#end)
+        } else {
+            if (m_5 is .Rtl) {
+                v_6 = (r#end, start)
+            } else {
+            }
+        }
+        v_8 = v_6
+        left = v_8.0
+        right = v_8.1
+        line = material3.adapters.geom.Rect { min: ui.canvas.Pt { x: (line.min.clone().x + left), ..line.min.clone() }, ..line }
+        line = material3.adapters.geom.Rect { max: ui.canvas.Pt { x: (line.max.clone().x - right), ..line.max.clone() }, ..line }
+    } else {
+        if (m_1 is .Vertical) {
+            line = material3.adapters.geom.Rect { min: ui.canvas.Pt { y: (line.min.clone().y + start), ..line.min.clone() }, ..line }
+            line = material3.adapters.geom.Rect { max: ui.canvas.Pt { y: (line.max.clone().y - r#end), ..line.max.clone() }, ..line }
+        } else {
+        }
+    }
+    if (line.min.clone().x > line.max.clone().x) {
+        line = material3.adapters.geom.Rect { max: ui.canvas.Pt { x: line.min.clone().x, ..line.max.clone() }, ..line }
+    }
+    if (line.min.clone().y > line.max.clone().y) {
+        line = material3.adapters.geom.Rect { max: ui.canvas.Pt { y: line.min.clone().y, ..line.max.clone() }, ..line }
+    }
+    return line
+}
+/// fn divider() -> MaterialDivider
+pub fn divider() -> material3.divider.MaterialDivider {
+    let r_1 = material3.divider.MaterialDivider.new()
+    return r_1
+}
+/// fn vertical_divider() -> MaterialDivider
+pub fn vertical_divider() -> material3.divider.MaterialDivider {
+    let r_1 = material3.divider.MaterialDivider.vertical()
+    return r_1
 }

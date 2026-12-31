@@ -7,6 +7,13 @@ pub enum NotificationAlign {
     Center
     Right
 }
+pub fn NotificationAlign.index(this: NotificationAlign) -> u64 {
+    match this {
+        .Left => 0u64,
+        .Center => 1u64,
+        .Right => 2u64,
+    }
+}
 /// struct notification::NotificationTimer
 pub struct NotificationTimer {
     shown_at: f64

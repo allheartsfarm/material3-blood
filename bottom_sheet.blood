@@ -13,6 +13,12 @@ pub enum BottomSheetKind {
     Standard
     Modal
 }
+pub fn BottomSheetKind.index(this: BottomSheetKind) -> u64 {
+    match this {
+        .Standard => 0u64,
+        .Modal => 1u64,
+    }
+}
 /// enum bottom_sheet::SheetCloseReason
 pub enum SheetCloseReason {
     Escape
@@ -20,6 +26,15 @@ pub enum SheetCloseReason {
     Dragged
     DragHandle
     Content
+}
+pub fn SheetCloseReason.index(this: SheetCloseReason) -> u64 {
+    match this {
+        .Escape => 0u64,
+        .Scrim => 1u64,
+        .Dragged => 2u64,
+        .DragHandle => 3u64,
+        .Content => 4u64,
+    }
 }
 /// struct bottom_sheet::SpringMotion
 pub struct SpringMotion {
@@ -34,6 +49,14 @@ pub struct SheetState {
     expanded: bool
     motion: material3.bottom_sheet.SpringMotion
     drag: Option<f32>
+}
+/// fn at(value: f32, now: f64) -> Self
+pub fn SpringMotion.at(value_: f32, now_: f64) -> material3.bottom_sheet.SpringMotion {
+    return material3.bottom_sheet.SpringMotion { target: value_, start_time: now_, x0: 0.0, v0: 0.0 }
+}
+/// fn launch(self, target: f32, value: f32, velocity: f32, now: f64) -> Self
+pub fn SpringMotion.launch(move this: material3.bottom_sheet.SpringMotion, target: f32, value_: f32, velocity: f32, now_: f64) -> material3.bottom_sheet.SpringMotion {
+    return material3.bottom_sheet.SpringMotion { target: target, start_time: now_, x0: (value_ - target), v0: velocity }
 }
 /// fn target(&self) -> f32
 pub fn SpringMotion.target(this: material3.bottom_sheet.SpringMotion) -> f32 {

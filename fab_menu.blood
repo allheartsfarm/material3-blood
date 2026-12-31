@@ -15,3 +15,10 @@ pub enum FabMenuColors {
     Secondary
     Tertiary
 }
+pub fn FabMenuColors.index(this: FabMenuColors) -> u64 {
+    match this {
+        .Primary => 0u64,
+        .Secondary => 1u64,
+        .Tertiary => 2u64,
+    }
+}

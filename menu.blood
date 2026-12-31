@@ -22,11 +22,26 @@ pub enum Corner {
     BottomLeft
     BottomRight
 }
+pub fn Corner.index(this: Corner) -> u64 {
+    match this {
+        .TopLeft => 0u64,
+        .TopRight => 1u64,
+        .BottomLeft => 2u64,
+        .BottomRight => 3u64,
+    }
+}
 /// enum menu::FocusState
 pub enum FocusState {
     None
     ListRoot
     FirstItem
+}
+pub fn FocusState.index(this: FocusState) -> u64 {
+    match this {
+        .None => 0u64,
+        .ListRoot => 1u64,
+        .FirstItem => 2u64,
+    }
 }
 /// enum menu::Positioning
 pub enum Positioning {
@@ -35,11 +50,26 @@ pub enum Positioning {
     Document
     Popover
 }
+pub fn Positioning.index(this: Positioning) -> u64 {
+    match this {
+        .Absolute => 0u64,
+        .Fixed => 1u64,
+        .Document => 2u64,
+        .Popover => 3u64,
+    }
+}
 /// enum menu::MenuVariant
 pub enum MenuVariant {
     Baseline
     Standard
     Vibrant
+}
+pub fn MenuVariant.index(this: MenuVariant) -> u64 {
+    match this {
+        .Baseline => 0u64,
+        .Standard => 1u64,
+        .Vibrant => 2u64,
+    }
 }
 /// struct menu::MenuStyle
 pub struct MenuStyle {
@@ -93,6 +123,11 @@ pub struct TopState {
     frames_open: u32
     restore_focus: Option<ui.Id>
 }
+/// struct menu::Outcome
+pub struct Outcome {
+    rects: Vec<material3.adapters.geom.Rect>
+    close_all: bool
+}
 /// struct menu::AnchorSpec
 pub struct AnchorSpec {
     anchor_corner: material3.menu.Corner
@@ -107,4 +142,71 @@ pub struct Keys {
     open_sub: bool
     close_sub: bool
     escape: bool
+}
+/// struct menu::LevelConfig
+pub struct LevelConfig {
+    style: material3.menu.ResolvedMenuStyle
+    items: material3.menu.ResolvedItemTheme
+    theme: material3.material_theme.MaterialTheme
+    segmented: bool
+    typeahead_delay: f64
+    now: f64
+}
+/// fn keep_inside(rect: Rect, screen: Rect) -> Rect
+pub fn keep_inside(move rect: material3.adapters.geom.Rect, move screen: material3.adapters.geom.Rect) -> material3.adapters.geom.Rect {
+    let v_1: f32 = 0.0
+    let b_3: f32 = 0.0
+    let r_2 = material3.adapters.geom.height(screen)
+    if (r_2 > (4.0 * material3.menu.MENU_VERTICAL_MARGIN)) {
+        v_1 = material3.menu.MENU_VERTICAL_MARGIN
+    } else {
+        b_3 = 0.0
+        v_1 = b_3
+    }
+    let vertical_margin = v_1
+    let bounds = material3.adapters.geom.shrink2(screen, ui.canvas.Pt.new(material3.menu.MENU_HORIZONTAL_MARGIN, vertical_margin))
+    let r_5 = material3.adapters.geom.height(rect)
+    let r_6 = material3.adapters.geom.height(bounds)
+    let r_7 = std.f32.max(r_6, 0.0)
+    let height = std.f32.min(r_5, r_7)
+    let r_8 = material3.adapters.geom.width(rect)
+    let width = r_8
+    let r_9 = std.f32.max(std.f32.min(rect.min.clone().x, (bounds.max.x - width)), std.f32.min(bounds.min.x, rect.min.clone().x))
+    let x = r_9
+    let r_10 = std.f32.max(std.f32.min(rect.min.clone().y, (bounds.max.y - height)), bounds.min.y)
+    let y = r_10
+    return material3.adapters.geom.from_min_size(ui.canvas.Pt.new(x, y), ui.canvas.Pt.new(width, height))
+}
+/// fn divider_height(segmented: bool) -> f32
+pub fn divider_height(segmented: bool) -> f32 {
+    let v_1: f32 = 0.0
+    let b_2: f32 = 0.0
+    if segmented {
+        v_1 = (material3.menu.SEGMENTED_GAP + (2.0 * material3.menu.GROUP_PADDING))
+    } else {
+        b_2 = (material3.menu.DIVIDER_THICKNESS + (2.0 * material3.menu.DIVIDER_SPACE))
+        v_1 = b_2
+    }
+    return v_1
+}
+/// fn mirror(rect: Rect, row: Rect, direction: LayoutDirection) -> Rect
+pub fn mirror(move rect: material3.adapters.geom.Rect, move row: material3.adapters.geom.Rect, move direction: material3.tokens.LayoutDirection) -> material3.adapters.geom.Rect {
+    let v_2: material3.adapters.geom.Rect = material3.adapters.geom.Rect { min: ui.canvas.Pt { x: 0.0, y: 0.0 }, max: ui.canvas.Pt { x: 0.0, y: 0.0 } }
+    let min_x: f32 = 0.0
+    let t_6: ui.canvas.Pt = ui.canvas.Pt { x: 0.0, y: 0.0 }
+    let b_4: material3.adapters.geom.Rect = material3.adapters.geom.Rect { min: ui.canvas.Pt { x: 0.0, y: 0.0 }, max: ui.canvas.Pt { x: 0.0, y: 0.0 } }
+    let m_1 = direction
+    if (m_1 is .Ltr) {
+        v_2 = rect
+    } else {
+        if (m_1 is .Rtl) {
+            min_x = ((row.min.clone().x + row.max.clone().x) - rect.max.clone().x)
+            t_6 = ui.canvas.Pt.new(min_x, rect.min.clone().y)
+            let r_5 = material3.adapters.geom.size(rect)
+            b_4 = material3.adapters.geom.from_min_size(t_6, r_5)
+            v_2 = b_4
+        } else {
+        }
+    }
+    return v_2
 }

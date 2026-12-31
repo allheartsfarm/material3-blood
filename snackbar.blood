@@ -22,16 +22,35 @@ pub enum SnackBarBehavior {
     Fixed
     Floating
 }
+pub fn SnackBarBehavior.index(this: SnackBarBehavior) -> u64 {
+    match this {
+        .Fixed => 0u64,
+        .Floating => 1u64,
+    }
+}
 /// enum snackbar::SnackbarPosition
 pub enum SnackbarPosition {
     Bottom
     Top
+}
+pub fn SnackbarPosition.index(this: SnackbarPosition) -> u64 {
+    match this {
+        .Bottom => 0u64,
+        .Top => 1u64,
+    }
 }
 /// enum snackbar::SnackbarDuration
 pub enum SnackbarDuration {
     Short
     Long
     Indefinite
+}
+pub fn SnackbarDuration.index(this: SnackbarDuration) -> u64 {
+    match this {
+        .Short => 0u64,
+        .Long => 1u64,
+        .Indefinite => 2u64,
+    }
 }
 /// enum snackbar::Phase
 pub enum Phase {
@@ -44,6 +63,12 @@ pub enum Phase {
 pub enum SnackbarResult {
     Dismissed
     ActionPerformed
+}
+pub fn SnackbarResult.index(this: SnackbarResult) -> u64 {
+    match this {
+        .Dismissed => 0u64,
+        .ActionPerformed => 1u64,
+    }
 }
 /// struct snackbar::TimerState
 pub struct TimerState {
@@ -62,4 +87,19 @@ pub struct SnackbarVisuals {
 pub struct SnackbarHost {
     id: ui.Id
     position: material3.snackbar.SnackbarPosition
+}
+/// fn with_dismiss_action(mut self, dismiss: bool) -> Self
+pub fn SnackbarVisuals.with_dismiss_action(move this: material3.snackbar.SnackbarVisuals, dismiss: bool) -> material3.snackbar.SnackbarVisuals {
+    this = material3.snackbar.SnackbarVisuals { with_dismiss_action: dismiss, ..this }
+    return this
+}
+/// fn duration(mut self, duration: SnackbarDuration) -> Self
+pub fn SnackbarVisuals.duration(move this: material3.snackbar.SnackbarVisuals, move duration_: material3.snackbar.SnackbarDuration) -> material3.snackbar.SnackbarVisuals {
+    this = material3.snackbar.SnackbarVisuals { duration: duration_, ..this }
+    return this
+}
+/// fn position(mut self, position: SnackbarPosition) -> Self
+pub fn SnackbarHost.position(move this: material3.snackbar.SnackbarHost, move position: material3.snackbar.SnackbarPosition) -> material3.snackbar.SnackbarHost {
+    this = material3.snackbar.SnackbarHost { position: position, ..this }
+    return this
 }

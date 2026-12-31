@@ -1,0 +1,25 @@
+/// material_theme: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.material_theme
+
+/// struct material_theme::MaterialTheme
+pub struct MaterialTheme {
+    colors: material3.tokens.ColorScheme
+    is_dark: bool
+    motion: material3.tokens.MotionScheme
+    layout_direction: material3.tokens.LayoutDirection
+}
+/// fn default() -> Self
+pub fn MaterialTheme.default() -> material3.material_theme.MaterialTheme {
+    let r_1 = material3.material_theme.MaterialTheme.baseline(false)
+    return r_1
+}
+/// fn baseline(dark: bool) -> Self
+pub fn MaterialTheme.baseline(dark: bool) -> material3.material_theme.MaterialTheme {
+    let r_1 = material3.tokens.ColorScheme.baseline(dark)
+    return material3.material_theme.MaterialTheme { colors: r_1, is_dark: dark, motion: material3.tokens.MotionScheme.Standard, layout_direction: material3.tokens.LayoutDirection.Ltr }
+}
+/// fn color(&self, role: ColorRole) -> Color32
+pub fn MaterialTheme.color(this: material3.material_theme.MaterialTheme, move role: material3.tokens.ColorRole) -> ui.Color {
+    let r_1 = material3.tokens.ColorScheme.get(this.colors.clone(), role)
+    return r_1
+}

@@ -11,3 +11,9 @@ pub enum GroupKind {
     Standard
     Connected
 }
+pub fn GroupKind.index(this: GroupKind) -> u64 {
+    match this {
+        .Standard => 0u64,
+        .Connected => 1u64,
+    }
+}

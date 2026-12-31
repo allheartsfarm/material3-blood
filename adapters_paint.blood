@@ -1,0 +1,86 @@
+/// Painting answers for the abstract paint.* concepts (convert/src/library-map/concepts/paint/), drawn on a
+/// `ui.canvas.Ctx`. Written beside a translated package when its model uses these concepts; the concept files name each
+/// function here. Not tied to any source library.
+namespace material3.adapters.paint
+
+const QUARTER: f32 = 1.5707964
+
+/// A colour from 8-bit sRGB channels with straight alpha (`paint.color-srgba`).
+pub fn srgba(r: u8, g: u8, b: u8, a: u8) -> ui.Color {
+    ui.Color.srgb(r, g, b, a.to_f32() / 255.0)
+}
+
+priv fn quad(mut c: ui.canvas.Ctx, x: f32, y: f32, w: f32, h: f32, ink: ui.Color) {
+    if w <= 0.0 || h <= 0.0 { return }
+    let a = ui.canvas.Pt.new(x, y)
+    let b = ui.canvas.Pt.new(x + w, y)
+    let d = ui.canvas.Pt.new(x, y + h)
+    let e = ui.canvas.Pt.new(x + w, y + h)
+    c.tri_solid(a, b, e, ink, 0u32)
+    c.tri_solid(a, e, d, ink, 0u32)
+}
+
+/// A filled rectangle with rounded corners (`paint.rect-fill`): two crossing bands and a quarter disc per corner.
+/// Color32::from_rgb: an opaque colour from sRGB bytes
+pub fn rgb(r: u8, g: u8, b: u8) -> ui.Color {
+    material3.adapters.paint.srgba(r, g, b, 255u8)
+}
+
+pub fn rect_fill(mut c: ui.canvas.Ctx, r: ui.Rect, radius: f32, ink: ui.Color) {
+    let k: f32 = std.num.clamp(radius, 0.0, std.num.min(r.w, r.h) / 2.0)
+    if k <= 0.0 {
+        quad(mut c, r.x, r.y, r.w, r.h, ink)
+        return
+    }
+    quad(mut c, r.x + k, r.y, r.w - 2.0 * k, r.h, ink)
+    quad(mut c, r.x, r.y + k, k, r.h - 2.0 * k, ink)
+    quad(mut c, r.x + r.w - k, r.y + k, k, r.h - 2.0 * k, ink)
+    // a quarter disc is an arc of radius k/2 whose stroke is k wide
+    let st = ui.canvas.StrokeStyle { width: k, ink }
+    c.arc(ui.canvas.Pt.new(r.x + k, r.y + k), k / 2.0, 2.0 * QUARTER, 3.0 * QUARTER, st)
+    c.arc(ui.canvas.Pt.new(r.x + r.w - k, r.y + k), k / 2.0, 3.0 * QUARTER, 4.0 * QUARTER, st)
+    c.arc(ui.canvas.Pt.new(r.x + r.w - k, r.y + r.h - k), k / 2.0, 0.0, QUARTER, st)
+    c.arc(ui.canvas.Pt.new(r.x + k, r.y + r.h - k), k / 2.0, QUARTER, 2.0 * QUARTER, st)
+}
+
+/// A rectangle's outline with rounded corners (`paint.rect-stroke`), the line centred on the edge.
+pub fn rect_stroke(mut c: ui.canvas.Ctx, r: ui.Rect, radius: f32, width: f32, ink: ui.Color) {
+    let k: f32 = std.num.clamp(radius, 0.0, std.num.min(r.w, r.h) / 2.0)
+    let st = ui.canvas.StrokeStyle { width, ink }
+    c.line(ui.canvas.Pt.new(r.x + k, r.y), ui.canvas.Pt.new(r.x + r.w - k, r.y), st)
+    c.line(ui.canvas.Pt.new(r.x + r.w, r.y + k), ui.canvas.Pt.new(r.x + r.w, r.y + r.h - k), st)
+    c.line(ui.canvas.Pt.new(r.x + r.w - k, r.y + r.h), ui.canvas.Pt.new(r.x + k, r.y + r.h), st)
+    c.line(ui.canvas.Pt.new(r.x, r.y + r.h - k), ui.canvas.Pt.new(r.x, r.y + k), st)
+    if k > 0.0 {
+        c.arc(ui.canvas.Pt.new(r.x + k, r.y + k), k, 2.0 * QUARTER, 3.0 * QUARTER, st)
+        c.arc(ui.canvas.Pt.new(r.x + r.w - k, r.y + k), k, 3.0 * QUARTER, 4.0 * QUARTER, st)
+        c.arc(ui.canvas.Pt.new(r.x + r.w - k, r.y + r.h - k), k, 0.0, QUARTER, st)
+        c.arc(ui.canvas.Pt.new(r.x + k, r.y + r.h - k), k, QUARTER, 2.0 * QUARTER, st)
+    }
+}
+
+/// A filled circle (`paint.circle-fill`): a full arc of half the radius, stroked the radius wide.
+pub fn circle_fill(mut c: ui.canvas.Ctx, center: ui.canvas.Pt, radius: f32, ink: ui.Color) {
+    if radius <= 0.0 { return }
+    c.arc(center, radius / 2.0, 0.0, 4.0 * QUARTER, ui.canvas.StrokeStyle { width: radius, ink })
+}
+
+/// A circle's outline (`paint.circle-stroke`).
+pub fn circle_stroke(mut c: ui.canvas.Ctx, center: ui.canvas.Pt, radius: f32, width: f32, ink: ui.Color) {
+    c.arc(center, radius, 0.0, 4.0 * QUARTER, ui.canvas.StrokeStyle { width, ink })
+}
+
+/// A straight line between two points (`paint.line`).
+pub fn line(mut c: ui.canvas.Ctx, a: ui.canvas.Pt, b: ui.canvas.Pt, width: f32, ink: ui.Color) {
+    c.line(a, b, ui.canvas.StrokeStyle { width, ink })
+}
+
+/// egui's painter.rect_filled(rect, corner radius, fill), with egui's min/max rectangle.
+pub fn rect_filled(mut c: ui.canvas.Ctx, r: material3.adapters.geom.Rect, radius: f32, ink: ui.Color) {
+    rect_fill(mut c, material3.adapters.geom.to_ui(r), radius, ink)
+}
+
+/// egui's painter.rect_stroke(rect, corner radius, stroke width, colour), with egui's min/max rectangle.
+pub fn rect_stroked(mut c: ui.canvas.Ctx, r: material3.adapters.geom.Rect, radius: f32, width: f32, ink: ui.Color) {
+    rect_stroke(mut c, material3.adapters.geom.to_ui(r), radius, width, ink)
+}

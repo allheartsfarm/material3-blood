@@ -12,10 +12,23 @@ pub enum DrawerVariant {
     Dismissible
     Modal
 }
+pub fn DrawerVariant.index(this: DrawerVariant) -> u64 {
+    match this {
+        .Permanent => 0u64,
+        .Dismissible => 1u64,
+        .Modal => 2u64,
+    }
+}
 /// enum drawer::DrawerAlignment
 pub enum DrawerAlignment {
     Start
     End
+}
+pub fn DrawerAlignment.index(this: DrawerAlignment) -> u64 {
+    match this {
+        .Start => 0u64,
+        .End => 1u64,
+    }
 }
 /// struct drawer::DrawerHeader
 pub struct DrawerHeader {
@@ -25,4 +38,33 @@ pub struct DrawerHeader {
     height: f32
     title: Option<str>
     subtitle: Option<str>
+}
+/// fn default() -> Self
+pub fn DrawerHeader.default() -> material3.drawer.DrawerHeader {
+    return material3.drawer.DrawerHeader { decoration_color: Option.None, margin: 8.0, padding: ui.canvas.Pt.new(16.0, 16.0), height: 160.0, title: Option.None, subtitle: Option.None }
+}
+/// fn new() -> Self
+pub fn DrawerHeader.new() -> material3.drawer.DrawerHeader {
+    let r_1 = material3.drawer.DrawerHeader.default()
+    return r_1
+}
+/// fn decoration_color(mut self, color: Color32) -> Self
+pub fn DrawerHeader.decoration_color(move this: material3.drawer.DrawerHeader, move color: ui.Color) -> material3.drawer.DrawerHeader {
+    this = material3.drawer.DrawerHeader { decoration_color: Option.Some(color), ..this }
+    return this
+}
+/// fn margin(mut self, margin: f32) -> Self
+pub fn DrawerHeader.margin(move this: material3.drawer.DrawerHeader, margin: f32) -> material3.drawer.DrawerHeader {
+    this = material3.drawer.DrawerHeader { margin: margin, ..this }
+    return this
+}
+/// fn padding(mut self, padding: Vec2) -> Self
+pub fn DrawerHeader.padding(move this: material3.drawer.DrawerHeader, move padding: ui.canvas.Pt) -> material3.drawer.DrawerHeader {
+    this = material3.drawer.DrawerHeader { padding: padding, ..this }
+    return this
+}
+/// fn height(mut self, height: f32) -> Self
+pub fn DrawerHeader.height(move this: material3.drawer.DrawerHeader, height: f32) -> material3.drawer.DrawerHeader {
+    this = material3.drawer.DrawerHeader { height: height, ..this }
+    return this
 }

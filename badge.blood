@@ -7,6 +7,7 @@ pub const HORIZONTAL_PADDING: f32 = 4.0
 pub const WITH_CONTENT_HORIZONTAL_OFFSET: f32 = 12.0
 pub const WITH_CONTENT_VERTICAL_OFFSET: f32 = 14.0
 pub const DOT_OFFSET: f32 = 6.0
+pub const MAX_COUNT: u32 = 999u32
 pub const DOT_DESCRIPTION: str = "New"
 /// enum badge::BadgeColor
 pub enum BadgeColor {
@@ -22,6 +23,13 @@ pub enum BadgeSize {
     Small
     Regular
     Large
+}
+pub fn BadgeSize.index(this: BadgeSize) -> u64 {
+    match this {
+        .Small => 0u64,
+        .Regular => 1u64,
+        .Large => 2u64,
+    }
 }
 /// enum badge::BadgePosition
 pub enum BadgePosition {

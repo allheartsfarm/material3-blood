@@ -4,3 +4,24 @@ namespace material3.treeview
 pub const CHEVRON_SIZE: f32 = 24.0
 pub const ICON_SIZE: f32 = 24.0
 pub const GAP: f32 = 12.0
+/// fn mirror(rect: Rect, row: Rect, direction: LayoutDirection) -> Rect
+pub fn mirror(move rect: material3.adapters.geom.Rect, move row: material3.adapters.geom.Rect, move direction: material3.tokens.LayoutDirection) -> material3.adapters.geom.Rect {
+    let v_2: material3.adapters.geom.Rect = material3.adapters.geom.Rect { min: ui.canvas.Pt { x: 0.0, y: 0.0 }, max: ui.canvas.Pt { x: 0.0, y: 0.0 } }
+    let min_x: f32 = 0.0
+    let t_6: ui.canvas.Pt = ui.canvas.Pt { x: 0.0, y: 0.0 }
+    let b_4: material3.adapters.geom.Rect = material3.adapters.geom.Rect { min: ui.canvas.Pt { x: 0.0, y: 0.0 }, max: ui.canvas.Pt { x: 0.0, y: 0.0 } }
+    let m_1 = direction
+    if (m_1 is .Ltr) {
+        v_2 = rect
+    } else {
+        if (m_1 is .Rtl) {
+            min_x = ((row.min.clone().x + row.max.clone().x) - rect.max.clone().x)
+            t_6 = ui.canvas.Pt.new(min_x, rect.min.clone().y)
+            let r_5 = material3.adapters.geom.size(rect)
+            b_4 = material3.adapters.geom.from_min_size(t_6, r_5)
+            v_2 = b_4
+        } else {
+        }
+    }
+    return v_2
+}

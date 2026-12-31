@@ -13,6 +13,12 @@ pub enum SortDirection {
     Ascending
     Descending
 }
+pub fn SortDirection.index(this: SortDirection) -> u64 {
+    match this {
+        .Ascending => 0u64,
+        .Descending => 1u64,
+    }
+}
 /// enum datatable::types::CompactMode
 pub enum CompactMode {
     Auto
@@ -20,11 +26,26 @@ pub enum CompactMode {
     ForceCompact
     ForceWide
 }
+pub fn CompactMode.index(this: CompactMode) -> u64 {
+    match this {
+        .Auto => 0u64,
+        .ForceNarrow => 1u64,
+        .ForceCompact => 2u64,
+        .ForceWide => 3u64,
+    }
+}
 /// enum datatable::types::VAlign
 pub enum VAlign {
     Top
     Center
     Bottom
+}
+pub fn VAlign.index(this: VAlign) -> u64 {
+    match this {
+        .Top => 0u64,
+        .Center => 1u64,
+        .Bottom => 2u64,
+    }
 }
 /// enum datatable::types::HAlign
 pub enum HAlign {
@@ -32,10 +53,21 @@ pub enum HAlign {
     Center
     Right
 }
+pub fn HAlign.index(this: HAlign) -> u64 {
+    match this {
+        .Left => 0u64,
+        .Center => 1u64,
+        .Right => 2u64,
+    }
+}
 /// enum datatable::types::RowAction
 pub enum RowAction {
     Edit { _0: u64 }
     Delete { _0: u64 }
     Save { _0: u64 }
     Cancel { _0: u64 }
+}
+/// fn default() -> Self
+pub fn ColumnWidth.default() -> material3.datatable.ColumnWidth {
+    return material3.datatable.ColumnWidth.Fixed { _0: 100.0 }
 }

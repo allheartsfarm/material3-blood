@@ -1,36 +1,11 @@
 {
  "processes": 9666,
- "written": 6229,
- "notWritten": 3437,
- "gapEntries": 6962,
+ "written": 6388,
+ "notWritten": 3278,
+ "gapEntries": 6130,
  "byKind": {
-  "type not written": {
-   "count": 1111,
-   "examples": [
-    {
-     "process": "rs_actionsheet__MaterialActionSheet__new",
-     "what": "actionsheet::MaterialActionSheet: a field type Blood can't hold yet"
-    },
-    {
-     "process": "rs_actionsheet__MaterialActionSheet__backdrop",
-     "what": "actionsheet::MaterialActionSheet: a field type Blood can't hold yet"
-    },
-    {
-     "process": "rs_actionsheet__MaterialActionSheet__backdrop_dismissible",
-     "what": "actionsheet::MaterialActionSheet: a field type Blood can't hold yet"
-    },
-    {
-     "process": "rs_actionsheet__MaterialActionSheet__max_width",
-     "what": "actionsheet::MaterialActionSheet: a field type Blood can't hold yet"
-    },
-    {
-     "process": "rs_actionsheet__MaterialActionSheet__label",
-     "what": "actionsheet::MaterialActionSheet: a field type Blood can't hold yet"
-    }
-   ]
-  },
   "closure": {
-   "count": 1089,
+   "count": 1161,
    "examples": [
     {
      "process": "rs_a11y__describe__closure1",
@@ -54,8 +29,33 @@
     }
    ]
   },
+  "type not written": {
+   "count": 1084,
+   "examples": [
+    {
+     "process": "rs_actionsheet__MaterialActionSheet__new",
+     "what": "actionsheet::MaterialActionSheet: a field type Blood can't hold yet"
+    },
+    {
+     "process": "rs_actionsheet__MaterialActionSheet__backdrop",
+     "what": "actionsheet::MaterialActionSheet: a field type Blood can't hold yet"
+    },
+    {
+     "process": "rs_actionsheet__MaterialActionSheet__backdrop_dismissible",
+     "what": "actionsheet::MaterialActionSheet: a field type Blood can't hold yet"
+    },
+    {
+     "process": "rs_actionsheet__MaterialActionSheet__max_width",
+     "what": "actionsheet::MaterialActionSheet: a field type Blood can't hold yet"
+    },
+    {
+     "process": "rs_actionsheet__MaterialActionSheet__label",
+     "what": "actionsheet::MaterialActionSheet: a field type Blood can't hold yet"
+    }
+   ]
+  },
   "untyped local": {
-   "count": 953,
+   "count": 760,
    "examples": [
     {
      "process": "rs_bottom_sheet__SpringMotion__retarget",
@@ -80,7 +80,7 @@
    ]
   },
   "signature": {
-   "count": 492,
+   "count": 412,
    "examples": [
     {
      "process": "rs_a11y__sense",
@@ -104,184 +104,163 @@
     }
    ]
   },
-  "rust matches": {
-   "count": 434,
-   "examples": [
-    {
-     "process": "rs_button__tokens__ButtonMetrics__of",
-     "what": "Rust matches"
-    },
-    {
-     "process": "rs_button__tokens__ButtonMetrics__of",
-     "what": "Rust matches"
-    },
-    {
-     "process": "rs_button__tokens__ButtonMetrics__shape",
-     "what": "Rust matches"
-    },
-    {
-     "process": "rs_button__tokens__ButtonMetrics__shape",
-     "what": "Rust matches"
-    },
-    {
-     "process": "rs_button__tokens__ButtonMetrics__selected_shape",
-     "what": "Rust matches"
-    }
-   ]
-  },
-  "rust panic": {
-   "count": 407,
-   "examples": [
-    {
-     "process": "rs_button__tokens__ButtonMetrics__of",
-     "what": "Rust panic"
-    },
-    {
-     "process": "rs_button__tokens__ButtonMetrics__shape",
-     "what": "Rust panic"
-    },
-    {
-     "process": "rs_button__tokens__ButtonMetrics__selected_shape",
-     "what": "Rust panic"
-    },
-    {
-     "process": "rs_button__tokens__tests__size_tokens_match_compose",
-     "what": "Rust panic"
-    },
-    {
-     "process": "rs_button__tokens__tests__size_tokens_match_compose",
-     "what": "Rust panic"
-    }
-   ]
-  },
-  "ctx": {
-   "count": 302,
-   "examples": [
-    {
-     "process": "rs_button__tokens__ButtonMetrics__shape",
-     "what": "a ctx expression"
-    },
-    {
-     "process": "rs_button__tokens__tests__hovered_elevated_button_rises",
-     "what": "a ctx expression"
-    },
-    {
-     "process": "rs_button__tokens__tests__hovered_elevated_button_rises",
-     "what": "a ctx expression"
-    },
-    {
-     "process": "rs_button__tokens__tests__hovered_elevated_button_rises",
-     "what": "a ctx expression"
-    },
-    {
-     "process": "rs_button__tokens__tests__hovered_elevated_button_rises",
-     "what": "a ctx expression"
-    }
-   ]
-  },
   "untyped number": {
-   "count": 285,
+   "count": 371,
    "examples": [
     {
-     "process": "rs_badge__const__MAX_COUNT",
+     "process": "rs_button_group__connected_segment",
      "what": "a number whose Rust type the model doesn't keep"
     },
     {
-     "process": "rs_checkbox__const__CONTAINER_CORNER",
+     "process": "rs_button_group__connected_segment",
      "what": "a number whose Rust type the model doesn't keep"
     },
     {
-     "process": "rs_date_picker__date__Date__const__MAX_YEAR",
+     "process": "rs_button_group__tests__connected_inner_corners_follow_tokens",
      "what": "a number whose Rust type the model doesn't keep"
     },
     {
-     "process": "rs_date_picker__tokens__const__MAX_CALENDAR_ROWS",
+     "process": "rs_button_group__tests__connected_inner_corners_follow_tokens",
      "what": "a number whose Rust type the model doesn't keep"
     },
     {
-     "process": "rs_date_picker__tokens__const__YEARS_IN_ROW",
+     "process": "rs_button_group__tests__connected_inner_corners_follow_tokens",
      "what": "a number whose Rust type the model doesn't keep"
-    }
-   ]
-  },
-  "rust bind": {
-   "count": 272,
-   "examples": [
-    {
-     "process": "rs_bottom_sheet__SpringMotion__retarget",
-     "what": "Rust bind"
-    },
-    {
-     "process": "rs_bottom_sheet__SpringMotion__retarget",
-     "what": "Rust bind"
-    },
-    {
-     "process": "rs_button__tokens__ButtonMetrics__of",
-     "what": "Rust bind"
-    },
-    {
-     "process": "rs_button__tokens__m",
-     "what": "Rust bind"
-    },
-    {
-     "process": "rs_button__tokens__m",
-     "what": "Rust bind"
-    }
-   ]
-  },
-  "statement": {
-   "count": 237,
-   "examples": [
-    {
-     "process": "rs_button__tokens__tests__size_tokens_match_compose",
-     "what": "use/in/as"
-    },
-    {
-     "process": "rs_carousel__keylines__KeylineList__first",
-     "what": "use/in/as"
-    },
-    {
-     "process": "rs_carousel__keylines__KeylineList__last",
-     "what": "use/in/as"
-    },
-    {
-     "process": "rs_carousel__keylines__multi_browse",
-     "what": "use/in/as"
-    },
-    {
-     "process": "rs_carousel__keylines__multi_browse",
-     "what": "use/in/as"
     }
    ]
   },
   "method": {
-   "count": 218,
+   "count": 362,
    "examples": [
+    {
+     "process": "rs_button__tokens__tests__size_tokens_match_compose",
+     "what": "metrics: no concept answers it"
+    },
+    {
+     "process": "rs_button_group__width_deltas",
+     "what": "collect: no concept answers it"
+    },
     {
      "process": "rs_button_group__tests__width_deltas_keep_the_row_width",
      "what": "sum: no concept answers it"
     },
     {
-     "process": "rs_carousel__keylines__KeylineList__len",
-     "what": "len: no concept answers it"
+     "process": "rs_carousel__keylines__KeylineList__first_index_after_focal_range_with_size",
+     "what": "find: no concept answers it"
     },
     {
-     "process": "rs_carousel__keylines__KeylineList__get",
-     "what": "get: no concept answers it"
+     "process": "rs_carousel__keylines__KeylineList__last_index_before_focal_range_with_size",
+     "what": "find: no concept answers it"
+    }
+   ]
+  },
+  "rust panic": {
+   "count": 335,
+   "examples": [
+    {
+     "process": "rs_button__tokens__tests__size_tokens_match_compose",
+     "what": "Rust panic"
     },
     {
-     "process": "rs_carousel__keylines__KeylineList__first_focal",
-     "what": "and_then: its Blood answer takes a closure"
+     "process": "rs_button__tokens__tests__size_tokens_match_compose",
+     "what": "Rust panic"
     },
     {
-     "process": "rs_carousel__keylines__KeylineList__last_focal",
-     "what": "and_then: its Blood answer takes a closure"
+     "process": "rs_button__tokens__tests__size_tokens_match_compose",
+     "what": "Rust panic"
+    },
+    {
+     "process": "rs_button__tokens__tests__size_tokens_match_compose",
+     "what": "Rust panic"
+    },
+    {
+     "process": "rs_button__tokens__tests__size_tokens_match_compose",
+     "what": "Rust panic"
+    }
+   ]
+  },
+  "statement": {
+   "count": 231,
+   "examples": [
+    {
+     "process": "rs_checkbox__mark_points",
+     "what": "use/in/as"
+    },
+    {
+     "process": "rs_checkbox__mark_points",
+     "what": "use/in/as"
+    },
+    {
+     "process": "rs_checkbox__mark_points",
+     "what": "use/in/as"
+    },
+    {
+     "process": "rs_checkbox__mark_points",
+     "what": "use/in/as"
+    },
+    {
+     "process": "rs_checkbox__mark_points",
+     "what": "use/in/as"
+    }
+   ]
+  },
+  "rust matches": {
+   "count": 188,
+   "examples": [
+    {
+     "process": "rs_button__tokens__ButtonMetrics__of",
+     "what": "a tuple_struct pattern"
+    },
+    {
+     "process": "rs_button__types__SideCorners__radius",
+     "what": "a struct pattern"
+    },
+    {
+     "process": "rs_card2__Card2Variant__elevation",
+     "what": "a or pattern"
+    },
+    {
+     "process": "rs_carousel__keylines__KeylineList__focal_count",
+     "what": "a tuple pattern"
+    },
+    {
+     "process": "rs_carousel__keylines__KeylineList__focal_count",
+     "what": "a or pattern"
+    }
+   ]
+  },
+  "rust bind": {
+   "count": 165,
+   "examples": [
+    {
+     "process": "rs_button__tokens__ButtonMetrics__of",
+     "what": "a pattern other than a tuple of names"
+    },
+    {
+     "process": "rs_button__types__SideCorners__radius",
+     "what": "a pattern other than a tuple of names"
+    },
+    {
+     "process": "rs_button__types__SideCorners__radius",
+     "what": "a pattern other than a tuple of names"
+    },
+    {
+     "process": "rs_button__types__SideCorners__radius",
+     "what": "a pattern other than a tuple of names"
+    },
+    {
+     "process": "rs_button__types__SideCorners__radius",
+     "what": "a pattern other than a tuple of names"
     }
    ]
   },
   "call": {
-   "count": 131,
+   "count": 157,
    "examples": [
+    {
+     "process": "rs_button__tokens__tests__hovered_elevated_button_rises",
+     "what": "Default::default: no concept or process answers it"
+    },
     {
      "process": "rs_button__tokens__tests__hovered_elevated_button_rises",
      "what": "InteractionState::default: no concept or process answers it"
@@ -297,40 +276,11 @@
     {
      "process": "rs_carousel__keylines__uncontained",
      "what": "KeylineList::default: no concept or process answers it"
-    },
-    {
-     "process": "rs_carousel__keylines__uncontained",
-     "what": "usize::from: no concept or process answers it"
-    }
-   ]
-  },
-  "rust struct": {
-   "count": 116,
-   "examples": [
-    {
-     "process": "rs_button__tokens__ButtonMetrics__const__BASELINE",
-     "what": "a constant made by rust struct"
-    },
-    {
-     "process": "rs_list__types__VisualDensity__const__STANDARD",
-     "what": "a constant made by rust struct"
-    },
-    {
-     "process": "rs_list__types__VisualDensity__const__COMFORTABLE",
-     "what": "a constant made by rust struct"
-    },
-    {
-     "process": "rs_list__types__VisualDensity__const__COMPACT",
-     "what": "a constant made by rust struct"
-    },
-    {
-     "process": "rs_tokens__shape__Shape__const__EXTRA_SMALL_TOP",
-     "what": "a constant made by rust struct"
     }
    ]
   },
   "expression": {
-   "count": 99,
+   "count": 97,
    "examples": [
     {
      "process": "rs_button__types__MaterialButtonVariant__const__ALL",
@@ -354,34 +304,17 @@
     }
    ]
   },
-  "rust const value": {
-   "count": 85,
-   "examples": [
-    {
-     "process": "rs_carousel__keylines__multi_browse",
-     "what": "Rust const value"
-    },
-    {
-     "process": "rs_carousel__keylines__multi_browse",
-     "what": "Rust const value"
-    },
-    {
-     "process": "rs_carousel__keylines__uncontained",
-     "what": "Rust const value"
-    },
-    {
-     "process": "rs_carousel__keylines__uncontained",
-     "what": "Rust const value"
-    },
-    {
-     "process": "rs_carousel__keylines__uncontained",
-     "what": "Rust const value"
-    }
-   ]
-  },
   "operator": {
-   "count": 66,
+   "count": 95,
    "examples": [
+    {
+     "process": "rs_button_group__tests__width_deltas_keep_the_row_width",
+     "what": "ne on Vec<f32>"
+    },
+    {
+     "process": "rs_button_group__tests__width_deltas_keep_the_row_width",
+     "what": "ne on Vec<f32>"
+    },
     {
      "process": "rs_button_group__tests__connected_inner_corners_follow_tokens",
      "what": "ne on material3.button.SideCorners"
@@ -393,94 +326,11 @@
     {
      "process": "rs_carousel__strategy__tests__center_aligned_snap_positions",
      "what": "ne on Vec<f32>"
-    },
-    {
-     "process": "rs_carousel__strategy__tests__start_aligned_snap_positions",
-     "what": "ne on Vec<f32>"
-    },
-    {
-     "process": "rs_carousel__strategy__tests__start_aligned_multiple_focal_snap_positions",
-     "what": "ne on Vec<f32>"
-    }
-   ]
-  },
-  "null": {
-   "count": 64,
-   "examples": [
-    {
-     "process": "rs_carousel__keylines__multi_browse",
-     "what": "a null value"
-    },
-    {
-     "process": "rs_carousel__keylines__multi_browse",
-     "what": "a null value"
-    },
-    {
-     "process": "rs_carousel__strategy__Strategy__keylines_for_scroll",
-     "what": "a null value"
-    },
-    {
-     "process": "rs_carousel__strategy__Strategy__keylines_for_scroll",
-     "what": "a null value"
-    },
-    {
-     "process": "rs_carousel__strategy__Strategy__keylines_for_scroll",
-     "what": "a null value"
-    }
-   ]
-  },
-  "list": {
-   "count": 62,
-   "examples": [
-    {
-     "process": "rs_button__tokens__tests__size_tokens_match_compose",
-     "what": "a list expression"
-    },
-    {
-     "process": "rs_button_group__tests__width_deltas_keep_the_row_width",
-     "what": "a list expression"
-    },
-    {
-     "process": "rs_button_group__tests__width_deltas_keep_the_row_width",
-     "what": "a list expression"
-    },
-    {
-     "process": "rs_button_group__tests__width_deltas_keep_the_row_width",
-     "what": "a list expression"
-    },
-    {
-     "process": "rs_carousel__keylines__multi_browse",
-     "what": "a list expression"
-    }
-   ]
-  },
-  "rust with": {
-   "count": 61,
-   "examples": [
-    {
-     "process": "rs_color__scheme__ColorSpec__background",
-     "what": "Rust with"
-    },
-    {
-     "process": "rs_color__scheme__ColorSpec__on",
-     "what": "Rust with"
-    },
-    {
-     "process": "rs_color__scheme__ColorSpec__on",
-     "what": "Rust with"
-    },
-    {
-     "process": "rs_color__scheme__ColorSpec__second",
-     "what": "Rust with"
-    },
-    {
-     "process": "rs_color__scheme__ColorSpec__pair",
-     "what": "Rust with"
     }
    ]
   },
   "op": {
-   "count": 60,
+   "count": 77,
    "examples": [
     {
      "process": "rs_bottom_sheet__SpringMotion__settled",
@@ -504,9 +354,117 @@
     }
    ]
   },
-  "calls an unwritten function": {
-   "count": 54,
+  "list": {
+   "count": 72,
    "examples": [
+    {
+     "process": "rs_button__tokens__tests__size_tokens_match_compose",
+     "what": "a list expression"
+    },
+    {
+     "process": "rs_button_group__tests__width_deltas_keep_the_row_width",
+     "what": "a list expression"
+    },
+    {
+     "process": "rs_button_group__tests__width_deltas_keep_the_row_width",
+     "what": "a list expression"
+    },
+    {
+     "process": "rs_button_group__tests__width_deltas_keep_the_row_width",
+     "what": "a list expression"
+    },
+    {
+     "process": "rs_carousel__keylines__multi_browse",
+     "what": "a list expression"
+    }
+   ]
+  },
+  "rust for": {
+   "count": 67,
+   "examples": [
+    {
+     "process": "rs_button__tokens__tests__size_tokens_match_compose",
+     "what": "Rust for"
+    },
+    {
+     "process": "rs_carousel__keylines__Arrangement__find_lowest_cost",
+     "what": "Rust for"
+    },
+    {
+     "process": "rs_carousel__keylines__Arrangement__find_lowest_cost",
+     "what": "Rust for"
+    },
+    {
+     "process": "rs_carousel__keylines__Arrangement__find_lowest_cost",
+     "what": "Rust for"
+    },
+    {
+     "process": "rs_carousel__keylines__left_aligned",
+     "what": "Rust for"
+    }
+   ]
+  },
+  "constant": {
+   "count": 66,
+   "examples": [
+    {
+     "process": "rs_button__tokens__ButtonMetrics__of",
+     "what": "rs_button__tokens__ButtonMetrics__const__BASELINE: a constant not written yet"
+    },
+    {
+     "process": "rs_color__dynamic_color__tests__every_color_role_has_a_dynamic_color",
+     "what": "rs_tokens__color__ColorRole__const__ALL: a constant not written yet"
+    },
+    {
+     "process": "rs_color__hct_solver__hue_of",
+     "what": "rs_color__hct_solver__const__SCALED_DISCOUNT_FROM_LINRGB: a constant not written yet"
+    },
+    {
+     "process": "rs_color__hct_solver__nth_vertex",
+     "what": "rs_color__hct_solver__const__Y_FROM_LINRGB: a constant not written yet"
+    },
+    {
+     "process": "rs_color__hct_solver__bisect_to_limit",
+     "what": "rs_color__hct_solver__const__CRITICAL_PLANES: a constant not written yet"
+    }
+   ]
+  },
+  "rust path": {
+   "count": 64,
+   "examples": [
+    {
+     "process": "rs_bottom_sheet__SpringMotion__retarget",
+     "what": "f32::EPSILON: no concept answers it"
+    },
+    {
+     "process": "rs_carousel__keylines__Arrangement__cost",
+     "what": "f32::MAX: no concept answers it"
+    },
+    {
+     "process": "rs_carousel__keylines__tests__coerce_in_never_panics",
+     "what": "f32::NAN: no concept answers it"
+    },
+    {
+     "process": "rs_checkbox__tests__mark_morphs_into_a_centred_dash",
+     "what": "Pos2::ZERO: no concept answers it"
+    },
+    {
+     "process": "rs_checkbox__tests__mark_morphs_into_a_centred_dash",
+     "what": "Pos2::ZERO: no concept answers it"
+    }
+   ]
+  },
+  "calls an unwritten function": {
+   "count": 63,
+   "examples": [
+    {
+     "process": "rs_carousel__keylines__KeylineList__first_focal",
+     "what": "rs_carousel__keylines__KeylineList__first_focal_index"
+    },
+    {
+     "process": "rs_carousel__keylines__KeylineList__last_focal",
+     "what": "rs_carousel__keylines__KeylineList__last_focal_index"
+    },
     {
      "process": "rs_carousel__CarouselStrategy__keylines",
      "what": "rs_carousel__CarouselStrategy__strategy"
@@ -518,64 +476,31 @@
     {
      "process": "rs_carousel__CarouselStrategy__max_scroll",
      "what": "rs_carousel__CarouselStrategy__strategy"
-    },
-    {
-     "process": "rs_carousel__CarouselStrategy__snap_offset",
-     "what": "rs_carousel__CarouselStrategy__strategy"
-    },
-    {
-     "process": "rs_carousel__snap_target",
-     "what": "rs_carousel__strategy__Strategy__item_main_axis_size"
     }
    ]
   },
-  "rust tuple": {
-   "count": 47,
+  "null": {
+   "count": 57,
    "examples": [
     {
-     "process": "rs_card2__Card2Variant__elevation",
-     "what": "Rust tuple"
+     "process": "rs_carousel__strategy__Strategy__keylines_for_scroll",
+     "what": "a null value"
     },
     {
-     "process": "rs_card2__Card2Variant__elevation",
-     "what": "Rust tuple"
+     "process": "rs_carousel__strategy__Strategy__keylines_for_scroll",
+     "what": "a null value"
     },
     {
-     "process": "rs_carousel__keylines__KeylineList__focal_count",
-     "what": "Rust tuple"
+     "process": "rs_color__scheme__DynamicScheme__pair_tone_2021",
+     "what": "a null value"
     },
     {
-     "process": "rs_carousel__strategy__Strategy__new",
-     "what": "Rust tuple"
+     "process": "rs_color__scheme__DynamicScheme__pair_tone_2021",
+     "what": "a null value"
     },
     {
-     "process": "rs_carousel__strategy__Strategy__new",
-     "what": "Rust tuple"
-    }
-   ]
-  },
-  "rust for": {
-   "count": 46,
-   "examples": [
-    {
-     "process": "rs_button__tokens__tests__size_tokens_match_compose",
-     "what": "Rust for"
-    },
-    {
-     "process": "rs_carousel__keylines__left_aligned",
-     "what": "Rust for"
-    },
-    {
-     "process": "rs_carousel__keylines__left_aligned",
-     "what": "Rust for"
-    },
-    {
-     "process": "rs_carousel__keylines__left_aligned",
-     "what": "Rust for"
-    },
-    {
-     "process": "rs_carousel__keylines__center_aligned",
-     "what": "Rust for"
+     "process": "rs_color__scheme__DynamicScheme__pair_tone_2021",
+     "what": "a null value"
     }
    ]
   },
@@ -604,58 +529,8 @@
     }
    ]
   },
-  "constant": {
-   "count": 42,
-   "examples": [
-    {
-     "process": "rs_button__tokens__ButtonMetrics__of",
-     "what": "rs_button__tokens__ButtonMetrics__const__BASELINE: a constant not written yet"
-    },
-    {
-     "process": "rs_color__dynamic_color__tests__every_color_role_has_a_dynamic_color",
-     "what": "rs_tokens__color__ColorRole__const__ALL: a constant not written yet"
-    },
-    {
-     "process": "rs_color__hct_solver__hue_of",
-     "what": "rs_color__hct_solver__const__SCALED_DISCOUNT_FROM_LINRGB: a constant not written yet"
-    },
-    {
-     "process": "rs_color__hct_solver__nth_vertex",
-     "what": "rs_color__hct_solver__const__Y_FROM_LINRGB: a constant not written yet"
-    },
-    {
-     "process": "rs_color__hct_solver__find_result_by_j",
-     "what": "rs_color__hct_solver__const__LINRGB_FROM_SCALED_DISCOUNT: a constant not written yet"
-    }
-   ]
-  },
-  "rust path": {
-   "count": 40,
-   "examples": [
-    {
-     "process": "rs_bottom_sheet__SpringMotion__retarget",
-     "what": "Rust path"
-    },
-    {
-     "process": "rs_carousel__keylines__Arrangement__cost",
-     "what": "Rust path"
-    },
-    {
-     "process": "rs_carousel__keylines__tests__coerce_in_never_panics",
-     "what": "Rust path"
-    },
-    {
-     "process": "rs_checkbox__tests__mark_morphs_into_a_centred_dash",
-     "what": "Rust path"
-    },
-    {
-     "process": "rs_checkbox__tests__mark_morphs_into_a_centred_dash",
-     "what": "Rust path"
-    }
-   ]
-  },
   "rust vec": {
-   "count": 31,
+   "count": 37,
    "examples": [
     {
      "process": "rs_button_group__tests__width_deltas_keep_the_row_width",
@@ -704,6 +579,31 @@
     }
    ]
   },
+  "rust format": {
+   "count": 21,
+   "examples": [
+    {
+     "process": "rs_date_picker__date__DateFormat__pattern",
+     "what": "Rust format"
+    },
+    {
+     "process": "rs_date_picker__date__DateFormat__pattern",
+     "what": "Rust format"
+    },
+    {
+     "process": "rs_date_picker__date__DateFormat__pattern",
+     "what": "Rust format"
+    },
+    {
+     "process": "rs_date_picker__date__DateFormat__format",
+     "what": "Rust format"
+    },
+    {
+     "process": "rs_date_picker__date__DateFormat__format",
+     "what": "Rust format"
+    }
+   ]
+  },
   "rust index": {
    "count": 19,
    "examples": [
@@ -729,33 +629,58 @@
     }
    ]
   },
-  "rust format": {
-   "count": 19,
+  "rust struct": {
+   "count": 14,
    "examples": [
     {
-     "process": "rs_date_picker__date__DateFormat__pattern",
-     "what": "Rust format"
+     "process": "rs_button__tokens__ButtonMetrics__const__BASELINE",
+     "what": "a constant made by rust struct"
     },
     {
-     "process": "rs_date_picker__date__DateFormat__pattern",
-     "what": "Rust format"
+     "process": "rs_list__types__VisualDensity__const__STANDARD",
+     "what": "a constant made by rust struct"
     },
     {
-     "process": "rs_date_picker__date__DateFormat__pattern",
-     "what": "Rust format"
+     "process": "rs_list__types__VisualDensity__const__COMFORTABLE",
+     "what": "a constant made by rust struct"
     },
     {
-     "process": "rs_date_picker__date__DateFormat__format",
-     "what": "Rust format"
+     "process": "rs_list__types__VisualDensity__const__COMPACT",
+     "what": "a constant made by rust struct"
     },
     {
-     "process": "rs_date_picker__date__DateFormat__format",
-     "what": "Rust format"
+     "process": "rs_tokens__shape__Shape__const__EXTRA_SMALL_TOP",
+     "what": "a constant made by rust struct"
+    }
+   ]
+  },
+  "painter": {
+   "count": 13,
+   "examples": [
+    {
+     "process": "rs_chips__paint_close",
+     "what": "painting outside an allocated area"
+    },
+    {
+     "process": "rs_drawer__DrawerHeader__show",
+     "what": "painting outside an allocated area"
+    },
+    {
+     "process": "rs_drawer__DrawerHeader__show",
+     "what": "painting outside an allocated area"
+    },
+    {
+     "process": "rs_drawer__DrawerHeader__show",
+     "what": "painting outside an allocated area"
+    },
+    {
+     "process": "rs_drawer__DrawerHeader__show",
+     "what": "painting outside an allocated area"
     }
    ]
   },
   "rust cell": {
-   "count": 9,
+   "count": 11,
    "examples": [
     {
      "process": "rs_chips__tests__test_filter_chip_calls_on_click",
@@ -780,17 +705,13 @@
    ]
   },
   "rust cell get": {
-   "count": 8,
+   "count": 9,
    "examples": [
     {
      "process": "rs_chips__tests__test_filter_chip_calls_on_click",
      "what": "Rust cell get"
     },
     {
-     "process": "rs_datatable__rendering__style_tests__test_table_does_not_leak_style",
-     "what": "Rust cell get"
-    },
-    {
      "process": "rs_drawer__modal_tests__test_modal_scrim_blocks_page_and_dismisses",
      "what": "Rust cell get"
     },
@@ -799,13 +720,42 @@
      "what": "Rust cell get"
     },
     {
-     "process": "rs_snackbar__tests__distinct_id_salts_produce_distinct_ids",
+     "process": "rs_shapes__polygon__build_cubics",
+     "what": "Rust cell get"
+    },
+    {
+     "process": "rs_shapes__polygon__build_cubics",
      "what": "Rust cell get"
     }
    ]
   },
+  "enum value": {
+   "count": 6,
+   "examples": [
+    {
+     "process": "rs_button_group__connected_segment",
+     "what": "SideCorners::Inner: values not by position"
+    },
+    {
+     "process": "rs_carousel__CarouselStrategy__as_Default__default",
+     "what": "CarouselStrategy::MultiBrowse: values not by position"
+    },
+    {
+     "process": "rs_menu__id_tests__next_enabled_skips_disabled_items_and_wraps",
+     "what": "MenuEntry: an enum not written"
+    },
+    {
+     "process": "rs_menu__id_tests__segmented_groups_are_two_dp_apart",
+     "what": "MenuEntry: an enum not written"
+    },
+    {
+     "process": "rs_segmented_button__tests__multi_selection_ignores_segments_past_the_slice",
+     "what": "Selection::Multi: no such variant"
+    }
+   ]
+  },
   "rust try": {
-   "count": 5,
+   "count": 6,
    "examples": [
     {
      "process": "rs_color__parse_hex_color",
@@ -829,8 +779,33 @@
     }
    ]
   },
+  "rust with": {
+   "count": 6,
+   "examples": [
+    {
+     "process": "rs_shapes__cubic__Cubic__bounds",
+     "what": "a record whose type isn't known"
+    },
+    {
+     "process": "rs_shapes__cubic__Cubic__bounds",
+     "what": "a record whose type isn't known"
+    },
+    {
+     "process": "rs_shapes__cubic__Cubic__bounds",
+     "what": "a record whose type isn't known"
+    },
+    {
+     "process": "rs_shapes__cubic__Cubic__bounds",
+     "what": "a record whose type isn't known"
+    },
+    {
+     "process": "rs_theme__set_theme_mode",
+     "what": "a record whose type isn't known"
+    }
+   ]
+  },
   "rust type call": {
-   "count": 4,
+   "count": 5,
    "examples": [
     {
      "process": "rs_color__scheme__DynamicScheme__color",
@@ -846,6 +821,10 @@
     },
     {
      "process": "rs_loading_indicator__LoadingIndicator__new",
+     "what": "Rust type call"
+    },
+    {
+     "process": "rs_loading_indicator__LoadingIndicator__contained",
      "what": "Rust type call"
     }
    ]
@@ -868,6 +847,40 @@
     {
      "process": "rs_theme__detect_os_theme",
      "what": "Rust cfg"
+    }
+   ]
+  },
+  "branch-set record": {
+   "count": 3,
+   "examples": [
+    {
+     "process": "rs_color__hct_solver__bisect_to_limit",
+     "what": "mid: a [f64; 3] set in a branch (needs if as a value)"
+    },
+    {
+     "process": "rs_color__hct_solver__find_result_by_j",
+     "what": "linrgb: a [f64; 3] set in a branch (needs if as a value)"
+    },
+    {
+     "process": "rs_color__hct_solver__find_result_by_j",
+     "what": "v_13: a [f64; 3] set in a branch (needs if as a value)"
+    }
+   ]
+  },
+  "rust store": {
+   "count": 3,
+   "examples": [
+    {
+     "process": "rs_date_picker__array12",
+     "what": "Rust store"
+    },
+    {
+     "process": "rs_date_picker__array7",
+     "what": "Rust store"
+    },
+    {
+     "process": "rs_tokens__color__ColorScheme__set",
+     "what": "Rust store"
     }
    ]
   },
@@ -927,19 +940,6 @@
     }
    ]
   },
-  "rust store": {
-   "count": 2,
-   "examples": [
-    {
-     "process": "rs_date_picker__array12",
-     "what": "Rust store"
-    },
-    {
-     "process": "rs_date_picker__array7",
-     "what": "Rust store"
-    }
-   ]
-  },
   "rust string mut": {
    "count": 2,
    "examples": [
@@ -995,6 +995,15 @@
     {
      "process": "rs_color__cam16__ViewingConditions__as_Default__default",
      "what": "Rust static"
+    }
+   ]
+  },
+  "rust char": {
+   "count": 1,
+   "examples": [
+    {
+     "process": "rs_date_picker__date__DateFormat__as_Default__default",
+     "what": "Rust char"
     }
    ]
   },

@@ -8,10 +8,24 @@ pub enum ColumnType {
     Real
     Boolean
 }
+pub fn ColumnType.index(this: ColumnType) -> u64 {
+    match this {
+        .Text => 0u64,
+        .Integer => 1u64,
+        .Real => 2u64,
+        .Boolean => 3u64,
+    }
+}
 /// enum spreadsheet::FileFormat
 pub enum FileFormat {
     Csv
     Excel
+}
+pub fn FileFormat.index(this: FileFormat) -> u64 {
+    match this {
+        .Csv => 0u64,
+        .Excel => 1u64,
+    }
 }
 /// struct spreadsheet::ColumnDef
 pub struct ColumnDef {

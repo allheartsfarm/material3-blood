@@ -9,3 +9,7 @@ pub struct SymbolOptions {
     style: material3.fonts.SymbolStyle
     mirrored: bool
 }
+/// fn default() -> Self
+pub fn SymbolOptions.default() -> material3.icon.SymbolOptions {
+    return material3.icon.SymbolOptions { filled: false, weight: material3.fonts.SYMBOL_WEIGHT, grade: 0.0, style: material3.fonts.SymbolStyle.Outlined, mirrored: false }
+}

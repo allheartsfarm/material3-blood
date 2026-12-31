@@ -19,6 +19,12 @@ pub enum InputVariant {
     Filled
     Outlined
 }
+pub fn InputVariant.index(this: InputVariant) -> u64 {
+    match this {
+        .Filled => 0u64,
+        .Outlined => 1u64,
+    }
+}
 /// struct input::FieldState
 pub struct FieldState {
     enabled: bool
@@ -44,4 +50,32 @@ pub struct FieldColors {
 pub struct LabelGeometry {
     rest: ui.canvas.Pt
     floated: ui.canvas.Pt
+}
+/// fn floated_label_pos(variant: InputVariant, container: Rect, text_start: f32) -> Pos2
+pub fn floated_label_pos(move variant: material3.input.InputVariant, move container: material3.adapters.geom.Rect, text_start: f32) -> ui.canvas.Pt {
+    let t_7: f32 = 0.0
+    let v_2: ui.canvas.Pt = ui.canvas.Pt { x: 0.0, y: 0.0 }
+    let t_5: f32 = 0.0
+    let m_1 = variant
+    if (m_1 is .Filled) {
+        t_7 = (material3.adapters.geom.left(container) + text_start)
+        let r_6 = material3.adapters.geom.top(container)
+        v_2 = ui.canvas.Pt.new(t_7, (r_6 + 16.0))
+    } else {
+        if (m_1 is .Outlined) {
+            t_5 = (material3.adapters.geom.left(container) + material3.input.HORIZONTAL_PADDING)
+            let r_4 = material3.adapters.geom.top(container)
+            v_2 = ui.canvas.Pt.new(t_5, r_4)
+        } else {
+        }
+    }
+    return v_2
+}
+/// fn label_size(progress: f32) -> f32
+pub fn label_size(progress: f32) -> f32 {
+    let r_1 = material3.tokens.TypeRole.style(material3.tokens.TypeRole.BodyLarge)
+    let rest = r_1.size
+    let r_2 = material3.tokens.TypeRole.style(material3.tokens.TypeRole.BodySmall)
+    let floated = r_2.size
+    return (rest + ((floated - rest) * progress))
 }

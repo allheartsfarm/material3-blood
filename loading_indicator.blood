@@ -11,6 +11,12 @@ pub enum Style {
     Plain
     Contained
 }
+pub fn Style.index(this: Style) -> u64 {
+    match this {
+        .Plain => 0u64,
+        .Contained => 1u64,
+    }
+}
 /// struct loading_indicator::IndicatorFrame
 pub struct IndicatorFrame {
     morph_index: u64
@@ -24,4 +30,14 @@ pub struct LoadingIndicator {
     color: Option<ui.Color>
     container_color: Option<ui.Color>
     label: Option<str>
+}
+/// fn color(mut self, color: Color32) -> Self
+pub fn LoadingIndicator.color(move this: material3.loading_indicator.LoadingIndicator, move color: ui.Color) -> material3.loading_indicator.LoadingIndicator {
+    this = material3.loading_indicator.LoadingIndicator { color: Option.Some(color), ..this }
+    return this
+}
+/// fn container_color(mut self, color: Color32) -> Self
+pub fn LoadingIndicator.container_color(move this: material3.loading_indicator.LoadingIndicator, move color: ui.Color) -> material3.loading_indicator.LoadingIndicator {
+    this = material3.loading_indicator.LoadingIndicator { container_color: Option.Some(color), ..this }
+    return this
 }

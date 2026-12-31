@@ -17,6 +17,15 @@ pub enum SliderSize {
     Large
     ExtraLarge
 }
+pub fn SliderSize.index(this: SliderSize) -> u64 {
+    match this {
+        .ExtraSmall => 0u64,
+        .Small => 1u64,
+        .Medium => 2u64,
+        .Large => 3u64,
+        .ExtraLarge => 4u64,
+    }
+}
 /// enum slider::SliderInteraction
 pub enum SliderInteraction {
     TapAndSlide
@@ -24,15 +33,35 @@ pub enum SliderInteraction {
     SlideOnly
     SlideThumb
 }
+pub fn SliderInteraction.index(this: SliderInteraction) -> u64 {
+    match this {
+        .TapAndSlide => 0u64,
+        .TapOnly => 1u64,
+        .SlideOnly => 2u64,
+        .SlideThumb => 3u64,
+    }
+}
 /// enum slider::ThumbShape
 pub enum ThumbShape {
     Handle
     Round
 }
+pub fn ThumbShape.index(this: ThumbShape) -> u64 {
+    match this {
+        .Handle => 0u64,
+        .Round => 1u64,
+    }
+}
 /// enum slider::Thumb
 pub enum Thumb {
     Start
     End
+}
+pub fn Thumb.index(this: Thumb) -> u64 {
+    match this {
+        .Start => 0u64,
+        .End => 1u64,
+    }
 }
 /// struct slider::SliderMetrics
 pub struct SliderMetrics {
@@ -51,6 +80,13 @@ pub struct Scale {
     min: f32
     max: f32
     step: Option<f32>
+}
+/// struct slider::Track
+pub struct Track {
+    rect: material3.adapters.geom.Rect
+    vertical: bool
+    rtl: bool
+    metrics: material3.slider.SliderMetrics
 }
 /// struct slider::Palette
 pub struct Palette {
@@ -76,6 +112,36 @@ pub enum Layout {
     Centered { _0: material3.slider.Handle }
     Range { _0: material3.slider.Handle, _1: material3.slider.Handle }
 }
+/// const fn metrics(self) -> SliderMetrics
+pub fn SliderSize.metrics(move this: material3.slider.SliderSize) -> material3.slider.SliderMetrics {
+    let v_2: material3.slider.SliderMetrics = material3.slider.SliderMetrics { track_height: 0.0, handle_height: 0.0, track_corner: 0.0, icon_size: Option.None }
+    let m_1 = this
+    if (m_1 is .ExtraSmall) {
+        v_2 = material3.slider.SliderMetrics { track_height: 16.0, handle_height: 44.0, track_corner: 8.0, icon_size: Option.None }
+    } else {
+        if (m_1 is .Small) {
+            v_2 = material3.slider.SliderMetrics { track_height: 24.0, handle_height: 44.0, track_corner: 8.0, icon_size: Option.None }
+        } else {
+            if (m_1 is .Medium) {
+                v_2 = material3.slider.SliderMetrics { track_height: 40.0, handle_height: 52.0, track_corner: 12.0, icon_size: Option.Some(24.0) }
+            } else {
+                if (m_1 is .Large) {
+                    v_2 = material3.slider.SliderMetrics { track_height: 56.0, handle_height: 68.0, track_corner: 16.0, icon_size: Option.Some(24.0) }
+                } else {
+                    if (m_1 is .ExtraLarge) {
+                        v_2 = material3.slider.SliderMetrics { track_height: 96.0, handle_height: 108.0, track_corner: 28.0, icon_size: Option.Some(32.0) }
+                    } else {
+                    }
+                }
+            }
+        }
+    }
+    return v_2
+}
+/// fn new(start: f32, end: f32) -> Self
+pub fn RangeValues.new(start: f32, r#end: f32) -> material3.slider.RangeValues {
+    return material3.slider.RangeValues { start: start, r#end: r#end }
+}
 /// fn span(&self) -> f32
 pub fn Scale.span(this: material3.slider.Scale) -> f32 {
     return (this.max - this.min)
@@ -100,4 +166,57 @@ pub fn Scale.fraction(this: material3.slider.Scale, value_: f32) -> f32 {
 pub fn Scale.key_step(this: material3.slider.Scale) -> f32 {
     let r_1 = material3.slider.Scale.span(this)
     return (this.step.clone() ?? (r_1 / 100.0))
+}
+/// fn pos(&self, along: f32) -> Pos2
+pub fn Track.pos(this: material3.slider.Track, along: f32) -> ui.canvas.Pt {
+    let v_2: ui.canvas.Pt = ui.canvas.Pt { x: 0.0, y: 0.0 }
+    let v_3: ui.canvas.Pt = ui.canvas.Pt { x: 0.0, y: 0.0 }
+    let b_4: ui.canvas.Pt = ui.canvas.Pt { x: 0.0, y: 0.0 }
+    let r_1 = material3.adapters.geom.center(this.rect.clone())
+    let c = r_1
+    if this.vertical {
+        v_2 = ui.canvas.Pt.new(c.x, (this.rect.clone().max.clone().y - along))
+    } else {
+        if this.rtl {
+            v_3 = ui.canvas.Pt.new((this.rect.clone().max.clone().x - along), c.y)
+        } else {
+            b_4 = ui.canvas.Pt.new((this.rect.clone().min.clone().x + along), c.y)
+            v_3 = b_4
+        }
+        v_2 = v_3
+    }
+    return v_2
+}
+/// fn clearance(&self) -> f32
+pub fn Handle.clearance(this: material3.slider.Handle) -> f32 {
+    return ((this.width / 2.0) + material3.slider.HANDLE_GAP)
+}
+/// fn is_rtl(ui: &Ui) -> bool
+pub fn is_rtl<Msg>(mut v: ui.View<Msg>, amb_MaterialTheme: material3.material_theme.MaterialTheme) -> bool {
+    let v_3: bool = false
+    let r_1 = amb_MaterialTheme.clone()
+    let m_2 = r_1.layout_direction.clone()
+    if (m_2 is .Rtl) {
+        v_3 = true
+    } else {
+        if (m_2 is .Ltr) {
+            v_3 = false
+        } else {
+        }
+    }
+    return v_3
+}
+/// fn new(theme: &MaterialTheme, palette: &Palette, enabled: bool) -> Self
+pub fn IconColors.new(theme: material3.material_theme.MaterialTheme, palette: material3.slider.Palette, enabled: bool) -> material3.slider.IconColors {
+    let v_1: material3.slider.IconColors = material3.slider.IconColors { on_active: ui.Color { r: 0.0, g: 0.0, b: 0.0, a: 0.0 }, on_inactive: ui.Color { r: 0.0, g: 0.0, b: 0.0, a: 0.0 } }
+    let b_4: material3.slider.IconColors = material3.slider.IconColors { on_active: ui.Color { r: 0.0, g: 0.0, b: 0.0, a: 0.0 }, on_inactive: ui.Color { r: 0.0, g: 0.0, b: 0.0, a: 0.0 } }
+    if enabled {
+        let r_2 = material3.material_theme.MaterialTheme.color(theme, material3.tokens.ColorRole.OnPrimary)
+        let r_3 = material3.material_theme.MaterialTheme.color(theme, material3.tokens.ColorRole.OnSecondaryContainer)
+        v_1 = material3.slider.IconColors { on_active: r_2, on_inactive: r_3 }
+    } else {
+        b_4 = material3.slider.IconColors { on_active: palette.stop_on_active.clone(), on_inactive: palette.stop_on_inactive.clone() }
+        v_1 = b_4
+    }
+    return v_1
 }

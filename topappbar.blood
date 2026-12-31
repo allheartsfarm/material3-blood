@@ -13,11 +13,28 @@ pub enum TopAppBarVariant {
     MediumFlexible
     LargeFlexible
 }
+pub fn TopAppBarVariant.index(this: TopAppBarVariant) -> u64 {
+    match this {
+        .Regular => 0u64,
+        .Medium => 1u64,
+        .Large => 2u64,
+        .CenterAligned => 3u64,
+        .MediumFlexible => 4u64,
+        .LargeFlexible => 5u64,
+    }
+}
 /// enum topappbar::TopAppBarScrollBehavior
 pub enum TopAppBarScrollBehavior {
     Pinned
     EnterAlways
     ExitUntilCollapsed
+}
+pub fn TopAppBarScrollBehavior.index(this: TopAppBarScrollBehavior) -> u64 {
+    match this {
+        .Pinned => 0u64,
+        .EnterAlways => 1u64,
+        .ExitUntilCollapsed => 2u64,
+    }
 }
 /// enum topappbar::Anchor
 pub enum Anchor {

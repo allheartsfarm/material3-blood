@@ -10,10 +10,17 @@ pub const LIST_ONE_LINE_HEIGHT: f32 = 56.0
 pub const LIST_TWO_LINE_HEIGHT: f32 = 72.0
 pub const LIST_EDGE_SPACE: f32 = 16.0
 pub const LIST_BETWEEN_SPACE: f32 = 12.0
+pub const LIST_SELECTED_CORNER: u8 = 16u8
 pub const LIST_SELECTED_DISABLED_CONTAINER_OPACITY: f32 = 0.38
 pub const DENSE_REDUCTION: f32 = 8.0
 /// enum radio::ListTileControlAffinity
 pub enum ListTileControlAffinity {
     Leading
     Trailing
+}
+pub fn ListTileControlAffinity.index(this: ListTileControlAffinity) -> u64 {
+    match this {
+        .Leading => 0u64,
+        .Trailing => 1u64,
+    }
 }

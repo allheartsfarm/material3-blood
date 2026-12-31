@@ -10,11 +10,28 @@ pub enum TonePolarity {
     RelativeDarker
     RelativeLighter
 }
+pub fn TonePolarity.index(this: TonePolarity) -> u64 {
+    match this {
+        .Darker => 0u64,
+        .Lighter => 1u64,
+        .Nearer => 2u64,
+        .Farther => 3u64,
+        .RelativeDarker => 4u64,
+        .RelativeLighter => 5u64,
+    }
+}
 /// enum color::dynamic_color::DeltaConstraint
 pub enum DeltaConstraint {
     Exact
     Nearer
     Farther
+}
+pub fn DeltaConstraint.index(this: DeltaConstraint) -> u64 {
+    match this {
+        .Exact => 0u64,
+        .Nearer => 1u64,
+        .Farther => 2u64,
+    }
 }
 /// enum color::dynamic_color::DynamicColor
 pub enum DynamicColor {
@@ -78,6 +95,69 @@ pub enum DynamicColor {
     OnTertiaryFixed
     OnTertiaryFixedVariant
 }
+pub fn DynamicColor.index(this: DynamicColor) -> u64 {
+    match this {
+        .PrimaryPaletteKeyColor => 0u64,
+        .SecondaryPaletteKeyColor => 1u64,
+        .TertiaryPaletteKeyColor => 2u64,
+        .NeutralPaletteKeyColor => 3u64,
+        .NeutralVariantPaletteKeyColor => 4u64,
+        .ErrorPaletteKeyColor => 5u64,
+        .Background => 6u64,
+        .OnBackground => 7u64,
+        .Surface => 8u64,
+        .SurfaceDim => 9u64,
+        .SurfaceBright => 10u64,
+        .SurfaceContainerLowest => 11u64,
+        .SurfaceContainerLow => 12u64,
+        .SurfaceContainer => 13u64,
+        .SurfaceContainerHigh => 14u64,
+        .SurfaceContainerHighest => 15u64,
+        .OnSurface => 16u64,
+        .SurfaceVariant => 17u64,
+        .OnSurfaceVariant => 18u64,
+        .InverseSurface => 19u64,
+        .InverseOnSurface => 20u64,
+        .Outline => 21u64,
+        .OutlineVariant => 22u64,
+        .Shadow => 23u64,
+        .Scrim => 24u64,
+        .SurfaceTint => 25u64,
+        .Primary => 26u64,
+        .PrimaryDim => 27u64,
+        .OnPrimary => 28u64,
+        .PrimaryContainer => 29u64,
+        .OnPrimaryContainer => 30u64,
+        .InversePrimary => 31u64,
+        .Secondary => 32u64,
+        .SecondaryDim => 33u64,
+        .OnSecondary => 34u64,
+        .SecondaryContainer => 35u64,
+        .OnSecondaryContainer => 36u64,
+        .Tertiary => 37u64,
+        .TertiaryDim => 38u64,
+        .OnTertiary => 39u64,
+        .TertiaryContainer => 40u64,
+        .OnTertiaryContainer => 41u64,
+        .Error => 42u64,
+        .ErrorDim => 43u64,
+        .OnError => 44u64,
+        .ErrorContainer => 45u64,
+        .OnErrorContainer => 46u64,
+        .PrimaryFixed => 47u64,
+        .PrimaryFixedDim => 48u64,
+        .OnPrimaryFixed => 49u64,
+        .OnPrimaryFixedVariant => 50u64,
+        .SecondaryFixed => 51u64,
+        .SecondaryFixedDim => 52u64,
+        .OnSecondaryFixed => 53u64,
+        .OnSecondaryFixedVariant => 54u64,
+        .TertiaryFixed => 55u64,
+        .TertiaryFixedDim => 56u64,
+        .OnTertiaryFixed => 57u64,
+        .OnTertiaryFixedVariant => 58u64,
+    }
+}
 /// enum color::scheme::Variant
 pub enum Variant {
     Monochrome
@@ -90,10 +170,29 @@ pub enum Variant {
     Rainbow
     FruitSalad
 }
+pub fn Variant.index(this: Variant) -> u64 {
+    match this {
+        .Monochrome => 0u64,
+        .Neutral => 1u64,
+        .TonalSpot => 2u64,
+        .Vibrant => 3u64,
+        .Expressive => 4u64,
+        .Fidelity => 5u64,
+        .Content => 6u64,
+        .Rainbow => 7u64,
+        .FruitSalad => 8u64,
+    }
+}
 /// enum color::scheme::SpecVersion
 pub enum SpecVersion {
     Spec2021
     Spec2025
+}
+pub fn SpecVersion.index(this: SpecVersion) -> u64 {
+    match this {
+        .Spec2021 => 0u64,
+        .Spec2025 => 1u64,
+    }
 }
 /// enum color::scheme::PaletteRole
 pub enum PaletteRole {
@@ -103,6 +202,16 @@ pub enum PaletteRole {
     Neutral
     NeutralVariant
     Error
+}
+pub fn PaletteRole.index(this: PaletteRole) -> u64 {
+    match this {
+        .Primary => 0u64,
+        .Secondary => 1u64,
+        .Tertiary => 2u64,
+        .Neutral => 3u64,
+        .NeutralVariant => 4u64,
+        .Error => 5u64,
+    }
 }
 /// struct color::cam16::ViewingConditions
 pub struct ViewingConditions {
@@ -233,6 +342,10 @@ pub fn contrast_ratio_of_ys(y1: f64, y2: f64) -> f64 {
     let darker = v_4
     return ((lighter + 5.0) / (darker + 5.0))
 }
+/// const fn new(low: f64, normal: f64, medium: f64, high: f64) -> Self
+pub fn ContrastCurve.new(low: f64, normal: f64, medium: f64, high: f64) -> material3.color.ContrastCurve {
+    return material3.color.ContrastCurve { low: low, normal: normal, medium: medium, high: high }
+}
 /// fn get(&self, contrast_level: f64) -> f64
 pub fn ContrastCurve.get(this: material3.color.ContrastCurve, contrast_level: f64) -> f64 {
     let v_1: f64 = 0.0
@@ -265,6 +378,14 @@ pub fn ContrastCurve.get(this: material3.color.ContrastCurve, contrast_level: f6
         v_1 = v_2
     }
     return v_1
+}
+/// const fn new( role_a: DynamicColor, role_b: DynamicColor, delta: f64, polarity: TonePolarity, stay_together: bool, ) -> Self
+pub fn ToneDeltaPair.new(move role_a: material3.color.DynamicColor, move role_b: material3.color.DynamicColor, delta: f64, move polarity: material3.color.TonePolarity, stay_together: bool) -> material3.color.ToneDeltaPair {
+    return material3.color.ToneDeltaPair { role_a: role_a, role_b: role_b, delta: delta, polarity: polarity, stay_together: stay_together, constraint: material3.color.DeltaConstraint.Exact }
+}
+/// const fn with_constraint(self, constraint: DeltaConstraint) -> Self
+pub fn ToneDeltaPair.with_constraint(move this: material3.color.ToneDeltaPair, move constraint: material3.color.DeltaConstraint) -> material3.color.ToneDeltaPair {
+    return material3.color.ToneDeltaPair { constraint: constraint, ..this }
 }
 /// fn tone_prefers_light_foreground(tone: f64) -> bool
 pub fn dynamic_color_tone_prefers_light_foreground(tone: f64) -> bool {
@@ -310,6 +431,11 @@ pub fn Hct.tone(this: material3.color.Hct) -> f64 {
 pub fn Hct.to_argb(this: material3.color.Hct) -> u32 {
     return this.argb
 }
+/// fn to_color32(&self) -> Color32
+pub fn Hct.to_color32(this: material3.color.Hct) -> ui.Color {
+    let r_1 = material3.color.hct_argb_to_color32(this.argb)
+    return r_1
+}
 /// fn is_blue(hue: f64) -> bool
 pub fn Hct.is_blue(hue: f64) -> bool {
     return (hue >= 250.0 && hue < 270.0)
@@ -322,9 +448,21 @@ pub fn Hct.is_yellow(hue: f64) -> bool {
 pub fn Hct.is_cyan(hue: f64) -> bool {
     return (hue >= 170.0 && hue < 207.0)
 }
+/// fn argb_to_color32(argb: u32) -> Color32
+pub fn hct_argb_to_color32(argb: u32) -> ui.Color {
+    let v_1 = material3.adapters.num.be_bytes(argb)
+    let r = v_1[1]
+    let g = v_1[2]
+    let b = v_1[3]
+    return material3.adapters.paint.rgb(r, g, b)
+}
 /// fn intercept(source: f64, mid: f64, target: f64) -> f64
 pub fn hct_solver_intercept(source: f64, mid: f64, target: f64) -> f64 {
     return ((mid - source) / (target - source))
+}
+/// fn component(point: [f64; 3], axis: usize) -> f64
+pub fn hct_solver_component(move point: [f64; 3], axis: u64) -> f64 {
+    return ((material3.adapters.list.at(point, axis)) ?? 0.0)
 }
 /// fn is_bounded(x: f64) -> bool
 pub fn hct_solver_is_bounded(x: f64) -> bool {
@@ -337,6 +475,36 @@ pub fn hct_solver_critical_plane_below(x: f64) -> i32 {
 /// fn critical_plane_above(x: f64) -> i32
 pub fn hct_solver_critical_plane_above(x: f64) -> i32 {
     return std.f64.ceil((x - 0.5)).to_i32()
+}
+/// const fn plain(palette: PaletteRole) -> Self
+pub fn ColorSpec.plain(move palette: material3.color.PaletteRole) -> material3.color.ColorSpec {
+    return material3.color.ColorSpec { palette: palette, is_background: false, chroma_multiplier: 1.0, background: Option.None, second_background: Option.None, contrast_curve: Option.None, tone_delta_pair: Option.None }
+}
+/// const fn background(mut self) -> Self
+pub fn ColorSpec.background(move this: material3.color.ColorSpec) -> material3.color.ColorSpec {
+    this = material3.color.ColorSpec { is_background: true, ..this }
+    return this
+}
+/// const fn on(mut self, background: DynamicColor, curve: ContrastCurve) -> Self
+pub fn ColorSpec.on(move this: material3.color.ColorSpec, move background: material3.color.DynamicColor, move curve: material3.color.ContrastCurve) -> material3.color.ColorSpec {
+    this = material3.color.ColorSpec { background: Option.Some(background), ..this }
+    this = material3.color.ColorSpec { contrast_curve: Option.Some(curve), ..this }
+    return this
+}
+/// const fn second(mut self, background: DynamicColor) -> Self
+pub fn ColorSpec.second(move this: material3.color.ColorSpec, move background: material3.color.DynamicColor) -> material3.color.ColorSpec {
+    this = material3.color.ColorSpec { second_background: Option.Some(background), ..this }
+    return this
+}
+/// const fn pair(mut self, pair: ToneDeltaPair) -> Self
+pub fn ColorSpec.pair(move this: material3.color.ColorSpec, move pair: material3.color.ToneDeltaPair) -> material3.color.ColorSpec {
+    this = material3.color.ColorSpec { tone_delta_pair: Option.Some(pair), ..this }
+    return this
+}
+/// const fn chroma(mut self, multiplier: f64) -> Self
+pub fn ColorSpec.chroma(move this: material3.color.ColorSpec, multiplier: f64) -> material3.color.ColorSpec {
+    this = material3.color.ColorSpec { chroma_multiplier: multiplier, ..this }
+    return this
 }
 /// fn source(&self) -> Hct
 pub fn DynamicScheme.source(this: material3.color.DynamicScheme) -> material3.color.Hct {
@@ -382,6 +550,40 @@ pub fn DynamicScheme.neutral_variant_palette(this: material3.color.DynamicScheme
 pub fn DynamicScheme.error_palette(this: material3.color.DynamicScheme) -> material3.color.TonalPalette {
     return this.palettes.clone().error.clone()
 }
+/// fn palette(&self, role: PaletteRole) -> &TonalPalette
+pub fn DynamicScheme.palette(this: material3.color.DynamicScheme, move role: material3.color.PaletteRole) -> material3.color.TonalPalette {
+    let v_2: material3.color.TonalPalette = material3.color.TonalPalette { hue: 0.0, chroma: 0.0, key_color: material3.color.Hct { hue: 0.0, chroma: 0.0, tone: 0.0, argb: 0u32 } }
+    let m_1 = role
+    if (m_1 is .Primary) {
+        v_2 = this.palettes.clone().primary.clone()
+    } else {
+        if (m_1 is .Secondary) {
+            v_2 = this.palettes.clone().secondary.clone()
+        } else {
+            if (m_1 is .Tertiary) {
+                v_2 = this.palettes.clone().tertiary.clone()
+            } else {
+                if (m_1 is .Neutral) {
+                    v_2 = this.palettes.clone().neutral.clone()
+                } else {
+                    if (m_1 is .NeutralVariant) {
+                        v_2 = this.palettes.clone().neutral_variant.clone()
+                    } else {
+                        if (m_1 is .Error) {
+                            v_2 = this.palettes.clone().error.clone()
+                        } else {
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return v_2
+}
+/// fn light_standard(&self) -> Self
+pub fn DynamicScheme.light_standard(this: material3.color.DynamicScheme) -> material3.color.DynamicScheme {
+    return material3.color.DynamicScheme { is_dark: false, contrast_level: 0.0, ..this.clone() }
+}
 /// fn avoid_mid_tones(tone: f64) -> f64
 pub fn scheme_avoid_mid_tones(tone: f64) -> f64 {
     let v_1: f64 = 0.0
@@ -408,6 +610,69 @@ pub fn scheme_spec_2021_dl(s: material3.color.DynamicScheme, dark: f64, light: f
     }
     return v_1
 }
+/// fn curve(default_contrast: f64) -> ContrastCurve
+pub fn scheme_spec_2025_curve(default_contrast: f64) -> material3.color.ContrastCurve {
+    let v_1: material3.color.ContrastCurve = material3.color.ContrastCurve { low: 0.0, normal: 0.0, medium: 0.0, high: 0.0 }
+    let v_3: material3.color.ContrastCurve = material3.color.ContrastCurve { low: 0.0, normal: 0.0, medium: 0.0, high: 0.0 }
+    let v_5: material3.color.ContrastCurve = material3.color.ContrastCurve { low: 0.0, normal: 0.0, medium: 0.0, high: 0.0 }
+    let v_7: material3.color.ContrastCurve = material3.color.ContrastCurve { low: 0.0, normal: 0.0, medium: 0.0, high: 0.0 }
+    let v_9: material3.color.ContrastCurve = material3.color.ContrastCurve { low: 0.0, normal: 0.0, medium: 0.0, high: 0.0 }
+    let v_11: material3.color.ContrastCurve = material3.color.ContrastCurve { low: 0.0, normal: 0.0, medium: 0.0, high: 0.0 }
+    let v_13: material3.color.ContrastCurve = material3.color.ContrastCurve { low: 0.0, normal: 0.0, medium: 0.0, high: 0.0 }
+    let v_15: material3.color.ContrastCurve = material3.color.ContrastCurve { low: 0.0, normal: 0.0, medium: 0.0, high: 0.0 }
+    let b_17: material3.color.ContrastCurve = material3.color.ContrastCurve { low: 0.0, normal: 0.0, medium: 0.0, high: 0.0 }
+    if (default_contrast == 1.5) {
+        let r_2 = material3.color.ContrastCurve.new(1.5, 1.5, 3.0, 5.5)
+        v_1 = r_2
+    } else {
+        if (default_contrast == 3.0) {
+            let r_4 = material3.color.ContrastCurve.new(3.0, 3.0, 4.5, 7.0)
+            v_3 = r_4
+        } else {
+            if (default_contrast == 4.5) {
+                let r_6 = material3.color.ContrastCurve.new(4.5, 4.5, 7.0, 11.0)
+                v_5 = r_6
+            } else {
+                if (default_contrast == 6.0) {
+                    let r_8 = material3.color.ContrastCurve.new(6.0, 6.0, 7.0, 11.0)
+                    v_7 = r_8
+                } else {
+                    if (default_contrast == 7.0) {
+                        let r_10 = material3.color.ContrastCurve.new(7.0, 7.0, 11.0, 21.0)
+                        v_9 = r_10
+                    } else {
+                        if (default_contrast == 9.0) {
+                            let r_12 = material3.color.ContrastCurve.new(9.0, 9.0, 11.0, 21.0)
+                            v_11 = r_12
+                        } else {
+                            if (default_contrast == 11.0) {
+                                let r_14 = material3.color.ContrastCurve.new(11.0, 11.0, 21.0, 21.0)
+                                v_13 = r_14
+                            } else {
+                                if (default_contrast == 21.0) {
+                                    let r_16 = material3.color.ContrastCurve.new(21.0, 21.0, 21.0, 21.0)
+                                    v_15 = r_16
+                                } else {
+                                    let r_18 = material3.color.ContrastCurve.new(default_contrast, default_contrast, 7.0, 21.0)
+                                    b_17 = r_18
+                                    v_15 = b_17
+                                }
+                                v_13 = v_15
+                            }
+                            v_11 = v_13
+                        }
+                        v_9 = v_11
+                    }
+                    v_7 = v_9
+                }
+                v_5 = v_7
+            }
+            v_3 = v_5
+        }
+        v_1 = v_3
+    }
+    return v_1
+}
 /// fn dl(s: &DynamicScheme, dark: f64, light: f64) -> f64
 pub fn scheme_spec_2025_dl(s: material3.color.DynamicScheme, dark: f64, light: f64) -> f64 {
     let v_1: f64 = 0.0
@@ -419,6 +684,12 @@ pub fn scheme_spec_2025_dl(s: material3.color.DynamicScheme, dark: f64, light: f
         v_1 = b_2
     }
     return v_1
+}
+/// fn from_hct(hct: Hct) -> Self
+pub fn TonalPalette.from_hct(move hct: material3.color.Hct) -> material3.color.TonalPalette {
+    let r_1 = material3.color.Hct.hue(hct)
+    let r_2 = material3.color.Hct.chroma(hct)
+    return material3.color.TonalPalette { hue: r_1, chroma: r_2, key_color: hct }
 }
 /// fn hue(&self) -> f64
 pub fn TonalPalette.hue(this: material3.color.TonalPalette) -> f64 {
@@ -506,6 +777,24 @@ pub fn utils_rotation_direction(r#from: f64, to: f64) -> f64 {
 /// fn difference_degrees(a: f64, b: f64) -> f64
 pub fn utils_difference_degrees(a: f64, b: f64) -> f64 {
     return (180.0 - std.f64.abs((std.f64.abs((a - b)) - 180.0)))
+}
+/// fn red_from_argb(argb: u32) -> u8
+pub fn utils_red_from_argb(argb: u32) -> u8 {
+    let v_1 = material3.adapters.num.be_bytes(argb)
+    let r = v_1[1]
+    return r
+}
+/// fn green_from_argb(argb: u32) -> u8
+pub fn utils_green_from_argb(argb: u32) -> u8 {
+    let v_1 = material3.adapters.num.be_bytes(argb)
+    let g = v_1[2]
+    return g
+}
+/// fn blue_from_argb(argb: u32) -> u8
+pub fn utils_blue_from_argb(argb: u32) -> u8 {
+    let v_1 = material3.adapters.num.be_bytes(argb)
+    let b = v_1[3]
+    return b
 }
 /// fn y_from_lstar(lstar: f64) -> f64
 pub fn utils_y_from_lstar(lstar: f64) -> f64 {
