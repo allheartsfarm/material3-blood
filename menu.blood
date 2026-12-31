@@ -1,0 +1,110 @@
+/// menu: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.menu
+
+pub const MENU_MIN_WIDTH: f32 = 112.0
+pub const MENU_MAX_WIDTH: f32 = 280.0
+pub const MENU_ITEM_HEIGHT: f32 = 48.0
+pub const EXPRESSIVE_MENU_ITEM_HEIGHT: f32 = 44.0
+pub const MENU_VERTICAL_MARGIN: f32 = 48.0
+pub const MENU_HORIZONTAL_MARGIN: f32 = 8.0
+pub const ITEM_HORIZONTAL_PADDING: f32 = 12.0
+pub const GROUP_LABEL_HEIGHT: f32 = 32.0
+pub const ITEM_VERTICAL_SPACE: f32 = 8.0
+pub const GROUP_PADDING: f32 = 4.0
+pub const SEGMENTED_GAP: f32 = 2.0
+pub const DIVIDER_THICKNESS: f32 = 1.0
+pub const DIVIDER_SPACE: f32 = 8.0
+pub const SUBMENU_HOVER_DELAY: f64 = 0.2
+/// enum menu::Corner
+pub enum Corner {
+    TopLeft
+    TopRight
+    BottomLeft
+    BottomRight
+}
+/// enum menu::FocusState
+pub enum FocusState {
+    None
+    ListRoot
+    FirstItem
+}
+/// enum menu::Positioning
+pub enum Positioning {
+    Absolute
+    Fixed
+    Document
+    Popover
+}
+/// enum menu::MenuVariant
+pub enum MenuVariant {
+    Baseline
+    Standard
+    Vibrant
+}
+/// struct menu::MenuStyle
+pub struct MenuStyle {
+    background_color: Option<ui.Color>
+    shadow_color: Option<ui.Color>
+    surface_tint_color: Option<ui.Color>
+    elevation: Option<f32>
+    padding: Option<f32>
+    min_width: Option<f32>
+    max_width: Option<f32>
+    corner_radius: Option<f32>
+}
+/// struct menu::ResolvedMenuStyle
+pub struct ResolvedMenuStyle {
+    background_color: ui.Color
+    shadow_color: ui.Color
+    elevation: material3.tokens.Elevation
+    padding: f32
+    min_width: f32
+    max_width: f32
+    corner_radius: f32
+}
+/// struct menu::MenuThemeData
+pub struct MenuThemeData {
+    style: Option<material3.menu.MenuStyle>
+}
+/// struct menu::MenuBarThemeData
+pub struct MenuBarThemeData {
+    style: Option<material3.menu.MenuStyle>
+}
+/// struct menu::ResolvedItemTheme
+pub struct ResolvedItemTheme {
+    foreground_color: ui.Color
+    icon_color: ui.Color
+    supporting_color: ui.Color
+    selected_container: ui.Color
+    selected_content: ui.Color
+    disabled_foreground_color: ui.Color
+    disabled_icon_color: ui.Color
+    hover_overlay_opacity: f32
+    pressed_overlay_opacity: f32
+    text_size: Option<f32>
+    label_role: material3.tokens.TypeRole
+    min_height: f32
+    icon_size: f32
+    padding_horizontal: f32
+    expressive: bool
+}
+/// struct menu::TopState
+pub struct TopState {
+    frames_open: u32
+    restore_focus: Option<ui.Id>
+}
+/// struct menu::AnchorSpec
+pub struct AnchorSpec {
+    anchor_corner: material3.menu.Corner
+    menu_corner: material3.menu.Corner
+    offset: ui.canvas.Pt
+    no_horizontal_flip: bool
+    no_vertical_flip: bool
+}
+/// struct menu::Keys
+pub struct Keys {
+    activate: bool
+    open_sub: bool
+    close_sub: bool
+    escape: bool
+}

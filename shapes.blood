@@ -1,0 +1,177 @@
+/// shapes: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.shapes
+
+pub const CUBIC_DISTANCE_EPSILON: f32 = 1e-4
+pub const CUBIC_ANGLE_EPSILON: f32 = 1e-6
+/// enum shapes::material::MaterialShape
+pub enum MaterialShape {
+    Circle
+    Square
+    Slanted
+    Arch
+    Fan
+    Arrow
+    SemiCircle
+    Oval
+    Pill
+    Triangle
+    Diamond
+    ClamShell
+    Pentagon
+    Gem
+    Sunny
+    VerySunny
+    Cookie4Sided
+    Cookie6Sided
+    Cookie7Sided
+    Cookie9Sided
+    Cookie12Sided
+    Ghostish
+    Clover4Leaf
+    Clover8Leaf
+    Burst
+    SoftBurst
+    Boom
+    SoftBoom
+    Flower
+    Puffy
+    PuffyDiamond
+    PixelCircle
+    PixelTriangle
+    Bun
+    Heart
+}
+/// enum shapes::polygon::ShapeError
+pub enum ShapeError {
+    TooFewVertices
+    RoundingCountMismatch
+    InvalidRadius
+    NotContiguous
+    ZeroLength
+    Unmatched
+}
+/// enum shapes::polygon::FeatureKind
+pub enum FeatureKind {
+    Edge
+    Corner { _0: bool }
+}
+/// struct shapes::cubic::Cubic
+pub struct Cubic {
+    anchor0: ui.canvas.Pt
+    control0: ui.canvas.Pt
+    control1: ui.canvas.Pt
+    anchor1: ui.canvas.Pt
+}
+/// struct shapes::morph::MeasuredCubic
+pub struct MeasuredCubic {
+    cubic: material3.shapes.Cubic
+    start: f32
+    r#end: f32
+    size: f32
+}
+/// struct shapes::morph::ProgressableFeature
+pub struct ProgressableFeature {
+    progress: f32
+    convex: bool
+    representative: ui.canvas.Pt
+}
+/// struct shapes::morph::MeasuredPolygon
+pub struct MeasuredPolygon {
+    cubics: Vec<material3.shapes.MeasuredCubic>
+    features: Vec<material3.shapes.ProgressableFeature>
+}
+/// struct shapes::morph::DoubleMapper
+pub struct DoubleMapper {
+    source: Vec<f32>
+    target: Vec<f32>
+}
+/// struct shapes::polygon::CornerRounding
+pub struct CornerRounding {
+    radius: f32
+    smoothing: f32
+}
+/// struct shapes::polygon::Feature
+pub struct Feature {
+    cubics: Vec<material3.shapes.Cubic>
+    kind: material3.shapes.FeatureKind
+}
+/// struct shapes::polygon::RoundedPolygon
+pub struct RoundedPolygon {
+    features: Vec<material3.shapes.Feature>
+    center: ui.canvas.Pt
+    cubics: Vec<material3.shapes.Cubic>
+}
+/// struct shapes::polygon::RoundedCorner
+pub struct RoundedCorner {
+    p0: ui.canvas.Pt
+    p1: ui.canvas.Pt
+    p2: ui.canvas.Pt
+    d1: ui.canvas.Pt
+    d2: ui.canvas.Pt
+    corner_radius: f32
+    smoothing: f32
+    expected_round_cut: f32
+}
+/// struct shapes::polygon::FlankInput
+pub struct FlankInput {
+    actual_round_cut: f32
+    corner: ui.canvas.Pt
+    circle_center: ui.canvas.Pt
+    actual_r: f32
+}
+/// struct shapes::material::PointNRound
+pub struct PointNRound {
+    o: ui.canvas.Pt
+    r: material3.shapes.CornerRounding
+}
+/// fn clockwise(a: Vec2, b: Vec2) -> bool
+pub fn cubic_clockwise(a: ui.canvas.Pt, b: ui.canvas.Pt) -> bool {
+    return (((a.x * b.y) - (a.y * b.x)) > 0.0)
+}
+/// fn positive_modulo(num: f32, modulus: f32) -> f32
+pub fn cubic_positive_modulo(num: f32, modulus: f32) -> f32 {
+    return (((num % modulus) + modulus) % modulus)
+}
+/// fn lerp(a: f32, b: f32, t: f32) -> f32
+pub fn cubic_lerp(a: f32, b: f32, t: f32) -> f32 {
+    return (((1.0 - t) * a) + (t * b))
+}
+/// fn cross(a: Vec2, b: Vec2) -> f32
+pub fn cross(a: ui.canvas.Pt, b: ui.canvas.Pt) -> f32 {
+    return ((a.x * b.y) - (a.y * b.x))
+}
+/// fn progress_distance(p1: f32, p2: f32) -> f32
+pub fn morph_progress_distance(p1: f32, p2: f32) -> f32 {
+    let d = std.f32.abs((p1 - p2))
+    return std.f32.min(d, (1.0 - d))
+}
+/// fn center(&self) -> Vec2
+pub fn RoundedPolygon.center(this: material3.shapes.RoundedPolygon) -> ui.canvas.Pt {
+    return this.center.clone()
+}
+/// fn expected_cut(&self) -> f32
+pub fn RoundedCorner.expected_cut(this: material3.shapes.RoundedCorner) -> f32 {
+    return ((1.0 + this.smoothing) * this.expected_round_cut)
+}
+/// fn actual_smoothing(&self, allowed_cut: f32) -> f32
+pub fn RoundedCorner.actual_smoothing(this: material3.shapes.RoundedCorner, allowed_cut: f32) -> f32 {
+    let v_1: f32 = 0.0
+    let t_5: f32 = 0.0
+    let v_3: f32 = 0.0
+    let b_6: f32 = 0.0
+    let r_2 = material3.shapes.RoundedCorner.expected_cut(this)
+    if (allowed_cut > r_2) {
+        v_1 = this.smoothing
+    } else {
+        if (allowed_cut > this.expected_round_cut) {
+            t_5 = (this.smoothing * (allowed_cut - this.expected_round_cut))
+            let r_4 = material3.shapes.RoundedCorner.expected_cut(this)
+            v_3 = (t_5 / (r_4 - this.expected_round_cut))
+        } else {
+            b_6 = 0.0
+            v_3 = b_6
+        }
+        v_1 = v_3
+    }
+    return v_1
+}

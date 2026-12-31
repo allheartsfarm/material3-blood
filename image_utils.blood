@@ -1,0 +1,8 @@
+/// image_utils: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.image_utils
+
+pub const MATERIAL_ICONS_LOCAL_LAUNDRY_SERVICE: str = ""
+pub const MATERIAL_ICONS_ACCOUNT_CIRCLE: str = ""
+pub const MATERIAL_ICONS_LINK: str = ""
+pub const MATERIAL_ICONS_GOOGLE: str = ""
+pub const MATERIAL_ICONS_EVENT: str = ""

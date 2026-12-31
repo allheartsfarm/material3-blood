@@ -1,0 +1,28 @@
+/// drawer: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.drawer
+
+pub const DRAWER_WIDTH: f32 = 360.0
+pub const ITEM_HEIGHT: f32 = 56.0
+pub const ITEM_INSET: f32 = 12.0
+pub const ICON_SIZE: f32 = 24.0
+pub const HEADLINE_INSET: f32 = 28.0
+/// enum drawer::DrawerVariant
+pub enum DrawerVariant {
+    Permanent
+    Dismissible
+    Modal
+}
+/// enum drawer::DrawerAlignment
+pub enum DrawerAlignment {
+    Start
+    End
+}
+/// struct drawer::DrawerHeader
+pub struct DrawerHeader {
+    decoration_color: Option<ui.Color>
+    margin: f32
+    padding: ui.canvas.Pt
+    height: f32
+    title: Option<str>
+    subtitle: Option<str>
+}

@@ -1,0 +1,16 @@
+/// split_button: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.split_button
+
+pub const SPLIT_GAP: f32 = 2.0
+/// struct split_button::SplitButtonMetrics
+pub struct SplitButtonMetrics {
+    height: f32
+    leading_button_leading_space: f32
+    leading_button_trailing_space: f32
+    trailing_button_leading_space: f32
+    trailing_button_trailing_space: f32
+    trailing_icon_size: f32
+    inner_corner: material3.tokens.CornerSize
+    inner_hovered_corner: material3.tokens.CornerSize
+    inner_pressed_corner: material3.tokens.CornerSize
+}

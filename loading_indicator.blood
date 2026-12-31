@@ -1,0 +1,27 @@
+/// loading_indicator: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.loading_indicator
+
+pub const CONTAINER_SIZE: f32 = 48.0
+pub const ACTIVE_SIZE: f32 = 38.0
+pub const MORPH_INTERVAL: f64 = 0.650
+pub const GLOBAL_ROTATION_DURATION: f64 = 4.666
+pub const QUARTER_ROTATION: f64 = 90.0
+/// enum loading_indicator::Style
+pub enum Style {
+    Plain
+    Contained
+}
+/// struct loading_indicator::IndicatorFrame
+pub struct IndicatorFrame {
+    morph_index: u64
+    progress: f32
+    rotation_degrees: f32
+}
+/// struct loading_indicator::LoadingIndicator
+pub struct LoadingIndicator {
+    style: material3.loading_indicator.Style
+    progress: Option<f32>
+    color: Option<ui.Color>
+    container_color: Option<ui.Color>
+    label: Option<str>
+}

@@ -1,0 +1,56 @@
+/// button: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.button
+
+/// enum button::types::MaterialButtonVariant
+pub enum MaterialButtonVariant {
+    Filled
+    Outlined
+    Text
+    Elevated
+    FilledTonal
+}
+/// enum button::types::ButtonSize
+pub enum ButtonSize {
+    ExtraSmall
+    Small
+    Medium
+    Large
+    ExtraLarge
+}
+/// enum button::types::ButtonShape
+pub enum ButtonShape {
+    Round
+    Square
+}
+/// enum button::types::SideCorners
+pub enum SideCorners {
+    Outer
+    Inner { _0: f32, _1: f32, _2: f32, _3: bool }
+}
+/// struct button::tokens::ButtonMetrics
+pub struct ButtonMetrics {
+    height: f32
+    leading_space: f32
+    trailing_space: f32
+    icon_size: f32
+    icon_label_space: f32
+    outline_width: f32
+    label: material3.tokens.TypeRole
+    square_shape: material3.tokens.CornerSize
+    pressed_shape: material3.tokens.CornerSize
+    selected_round_shape: material3.tokens.CornerSize
+    selected_square_shape: material3.tokens.CornerSize
+    icon_padding_shrinks: bool
+}
+/// struct button::tokens::ButtonColors
+pub struct ButtonColors {
+    container: ui.Color
+    content: ui.Color
+    outline: Option<ui.Color>
+}
+/// struct button::types::SegmentCorners
+pub struct SegmentCorners {
+    start: material3.button.SideCorners
+    r#end: material3.button.SideCorners
+    selected: bool
+}

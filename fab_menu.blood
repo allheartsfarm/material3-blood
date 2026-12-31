@@ -1,0 +1,17 @@
+/// fab_menu: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.fab_menu
+
+pub const CLOSE_BUTTON_SIZE: f32 = 56.0
+pub const CLOSE_BUTTON_ICON_SIZE: f32 = 20.0
+pub const CLOSE_BUTTON_BETWEEN_SPACE: f32 = 8.0
+pub const ITEM_HEIGHT: f32 = 56.0
+pub const ITEM_BETWEEN_SPACE: f32 = 4.0
+pub const ITEM_HORIZONTAL_SPACE: f32 = 24.0
+pub const ITEM_ICON_SIZE: f32 = 24.0
+pub const ITEM_ICON_LABEL_SPACE: f32 = 8.0
+/// enum fab_menu::FabMenuColors
+pub enum FabMenuColors {
+    Primary
+    Secondary
+    Tertiary
+}

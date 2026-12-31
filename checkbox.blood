@@ -1,0 +1,15 @@
+/// checkbox: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.checkbox
+
+pub const CONTAINER_SIZE: f32 = 18.0
+pub const OUTLINE_WIDTH: f32 = 2.0
+pub const MARK_STROKE_WIDTH: f32 = 2.0
+pub const STATE_LAYER_SIZE: f32 = 40.0
+pub const TOUCH_TARGET: f32 = 48.0
+pub const CHECK_ANIMATION_SECONDS: f32 = 0.1
+/// enum checkbox::ToggleableState
+pub enum ToggleableState {
+    On
+    Off
+    Indeterminate
+}

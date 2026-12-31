@@ -1,0 +1,23 @@
+/// divider: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.divider
+
+pub const DIVIDER_THICKNESS: f32 = 1.0
+pub const DIVIDER_INSET: f32 = 16.0
+/// enum divider::DividerOrientation
+pub enum DividerOrientation {
+    Horizontal
+    Vertical
+}
+/// struct divider::MaterialDivider
+pub struct MaterialDivider {
+    orientation: material3.divider.DividerOrientation
+    inset_start: f32
+    inset_end: f32
+    thickness: f32
+    color: Option<ui.Color>
+    length: Option<f32>
+}
+/// fn orientation(&self) -> DividerOrientation
+pub fn MaterialDivider.orientation(this: material3.divider.MaterialDivider) -> material3.divider.DividerOrientation {
+    return this.orientation.clone()
+}

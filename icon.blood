@@ -1,0 +1,11 @@
+/// icon: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.icon
+
+/// struct icon::SymbolOptions
+pub struct SymbolOptions {
+    filled: bool
+    weight: u16
+    grade: f32
+    style: material3.fonts.SymbolStyle
+    mirrored: bool
+}

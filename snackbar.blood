@@ -1,0 +1,65 @@
+/// snackbar: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.snackbar
+
+pub const CONTAINER_MAX_WIDTH: f32 = 600.0
+pub const CONTAINER_HEIGHT: f32 = 48.0
+pub const LARGE_CONTAINER_HEIGHT: f32 = 68.0
+pub const HORIZONTAL_SPACING: f32 = 16.0
+pub const TEXT_END_EXTRA_SPACING: f32 = 8.0
+pub const VERTICAL_PADDING: f32 = 14.0
+pub const SEPARATE_BUTTON_EXTRA_Y: f32 = 2.0
+pub const ACTION_BUTTON_BOTTOM_PADDING: f32 = 4.0
+pub const HOST_PADDING: f32 = 12.0
+pub const ICON_SIZE: f32 = 24.0
+pub const ICON_BUTTON_SIZE: f32 = 48.0
+pub const ICON_BUTTON_STATE_LAYER: f32 = 40.0
+pub const ACTION_HEIGHT: f32 = 40.0
+pub const ACTION_MIN_WIDTH: f32 = 58.0
+pub const ACTION_PADDING: f32 = 12.0
+pub const ENTER_SCALE: f32 = 0.8
+/// enum snackbar::SnackBarBehavior
+pub enum SnackBarBehavior {
+    Fixed
+    Floating
+}
+/// enum snackbar::SnackbarPosition
+pub enum SnackbarPosition {
+    Bottom
+    Top
+}
+/// enum snackbar::SnackbarDuration
+pub enum SnackbarDuration {
+    Short
+    Long
+    Indefinite
+}
+/// enum snackbar::Phase
+pub enum Phase {
+    Hidden
+    Dismissed
+    TimedOut
+    Showing { _0: bool }
+}
+/// enum snackbar::SnackbarResult
+pub enum SnackbarResult {
+    Dismissed
+    ActionPerformed
+}
+/// struct snackbar::TimerState
+pub struct TimerState {
+    shown_at: f64
+    dismissed: bool
+    last_pass: u64
+}
+/// struct snackbar::SnackbarVisuals
+pub struct SnackbarVisuals {
+    message: str
+    action_label: Option<str>
+    with_dismiss_action: bool
+    duration: material3.snackbar.SnackbarDuration
+}
+/// struct snackbar::SnackbarHost
+pub struct SnackbarHost {
+    id: ui.Id
+    position: material3.snackbar.SnackbarPosition
+}

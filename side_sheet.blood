@@ -1,0 +1,10 @@
+/// side_sheet: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.side_sheet
+
+pub const SIDE_SHEET_WIDTH: f32 = 320.0
+pub const SIDE_SHEET_PADDING: f32 = 24.0
+/// enum side_sheet::SideSheetKind
+pub enum SideSheetKind {
+    Standard
+    Modal
+}

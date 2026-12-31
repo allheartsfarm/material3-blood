@@ -1,0 +1,37 @@
+/// chips: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.chips
+
+pub const CONTAINER_HEIGHT: f32 = 32.0
+pub const SMALL_HEIGHT: f32 = 24.0
+pub const ICON_SIZE: f32 = 18.0
+pub const AVATAR_SIZE: f32 = 24.0
+pub const CONTENT_PADDING: f32 = 8.0
+pub const INPUT_COMPACT_PADDING: f32 = 4.0
+pub const HORIZONTAL_SPACING: f32 = 8.0
+pub const OUTLINE_WIDTH: f32 = 1.0
+pub const DISABLED_CONTAINER_OPACITY: f32 = 0.12
+pub const DISABLED_OUTLINE_OPACITY: f32 = 0.12
+pub const DISABLED_CONTENT_OPACITY: f32 = 0.38
+pub const CHIP_SET_SPACING: f32 = 8.0
+/// enum chips::ChipVariant
+pub enum ChipVariant {
+    Assist
+    Filter
+    Input
+    Suggestion
+}
+/// struct chips::ChipLayout
+pub struct ChipLayout {
+    width: f32
+    leading_x: f32
+    label_x: f32
+    trailing_x: Option<f32>
+}
+/// struct chips::ChipColors
+pub struct ChipColors {
+    container: ui.Color
+    outline: Option<ui.Color>
+    label: ui.Color
+    leading: ui.Color
+    trailing: ui.Color
+}

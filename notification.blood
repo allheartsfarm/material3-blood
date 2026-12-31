@@ -1,0 +1,15 @@
+/// notification: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.notification
+
+/// enum notification::NotificationAlign
+pub enum NotificationAlign {
+    Left
+    Center
+    Right
+}
+/// struct notification::NotificationTimer
+pub struct NotificationTimer {
+    shown_at: f64
+    dismissed: bool
+    last_pass: u64
+}

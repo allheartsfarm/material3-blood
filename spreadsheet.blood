@@ -1,0 +1,30 @@
+/// spreadsheet: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.spreadsheet
+
+/// enum spreadsheet::ColumnType
+pub enum ColumnType {
+    Text
+    Integer
+    Real
+    Boolean
+}
+/// enum spreadsheet::FileFormat
+pub enum FileFormat {
+    Csv
+    Excel
+}
+/// struct spreadsheet::ColumnDef
+pub struct ColumnDef {
+    name: str
+    col_type: material3.spreadsheet.ColumnType
+    width: f32
+}
+/// struct spreadsheet::RowData
+pub struct RowData {
+    id: u64
+    values: Vec<str>
+}
+/// fn test_data_model_operations()
+pub fn tests_test_data_model_operations() {
+    return
+}

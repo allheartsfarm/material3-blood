@@ -1,0 +1,24 @@
+/// select: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.select
+
+pub const MENU_CORNER_RADIUS: f32 = 4.0
+pub const MENU_VERTICAL_PADDING: f32 = 8.0
+pub const MENU_ITEM_HEIGHT: f32 = 48.0
+pub const MENU_ITEM_HORIZONTAL_PADDING: f32 = 12.0
+pub const TYPEAHEAD_RESET_SECONDS: f64 = 1.0
+pub const MENU_SCREEN_MARGIN: f32 = 8.0
+/// enum select::SelectVariant
+pub enum SelectVariant {
+    Filled
+    Outlined
+}
+/// enum select::MenuAlignment
+pub enum MenuAlignment {
+    Start
+    End
+}
+/// struct select::SelectOption
+pub struct SelectOption {
+    value: u64
+    text: str
+}

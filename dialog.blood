@@ -1,0 +1,33 @@
+/// dialog: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.dialog
+
+pub const DIALOG_MIN_WIDTH: f32 = 280.0
+pub const DIALOG_MAX_WIDTH: f32 = 560.0
+pub const DIALOG_PADDING: f32 = 24.0
+pub const ICON_TITLE_GAP: f32 = 16.0
+pub const TEXT_ACTIONS_GAP: f32 = 24.0
+pub const ACTIONS_SPACING: f32 = 8.0
+pub const ICON_SIZE: f32 = 24.0
+pub const CLOSE_BUTTON_SIZE: f32 = 48.0
+pub const FULL_SCREEN_HEADER_HEIGHT: f32 = 56.0
+/// enum dialog::DialogType
+pub enum DialogType {
+    Standard
+    Alert
+    Confirm
+    Form
+}
+/// enum dialog::DialogCloseReason
+pub enum DialogCloseReason {
+    Escape
+    Scrim
+    Action { _0: u64 }
+    CloseButton
+    Content
+}
+/// enum dialog::ActionType
+pub enum ActionType {
+    Text
+    FilledTonal
+    Filled
+}

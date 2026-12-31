@@ -1,0 +1,14 @@
+/// dashcounter: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.dashcounter
+
+/// struct dashcounter::CounterCard
+pub struct CounterCard {
+    category: str
+    sub_counter: u64
+    total_counter: u64
+    sub_description: Option<str>
+    total_description: Option<str>
+    category_color: Option<ui.Color>
+    counter_color: Option<ui.Color>
+    description_color: Option<ui.Color>
+}

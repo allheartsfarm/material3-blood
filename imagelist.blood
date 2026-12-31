@@ -1,0 +1,13 @@
+/// imagelist: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.imagelist
+
+/// enum imagelist::ImageListVariant
+pub enum ImageListVariant {
+    Standard
+    Masonry
+    Woven
+}
+/// fn download(_url: &str) -> Option<Vec<u8>>
+pub fn download_2(_url: str) -> Option<Vec<u8>> {
+    return .None
+}

@@ -1,0 +1,68 @@
+/// theme: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.theme
+
+pub const DEFAULT_FONT: str = "Roboto"
+/// enum theme::ContrastLevel
+pub enum ContrastLevel {
+    Normal
+    Medium
+    High
+}
+/// enum theme::ThemeMode
+pub enum ThemeMode {
+    Light
+    Dark
+    Auto
+}
+/// struct theme::MaterialScheme
+pub struct MaterialScheme {
+    primary: str
+    surface_tint: str
+    on_primary: str
+    primary_container: str
+    on_primary_container: str
+    secondary: str
+    on_secondary: str
+    secondary_container: str
+    on_secondary_container: str
+    tertiary: str
+    on_tertiary: str
+    tertiary_container: str
+    on_tertiary_container: str
+    error: str
+    on_error: str
+    error_container: str
+    on_error_container: str
+    background: str
+    on_background: str
+    surface: str
+    on_surface: str
+    surface_variant: str
+    on_surface_variant: str
+    outline: str
+    outline_variant: str
+    shadow: str
+    scrim: str
+    inverse_surface: str
+    inverse_on_surface: str
+    inverse_primary: str
+    primary_fixed: str
+    on_primary_fixed: str
+    primary_fixed_dim: str
+    on_primary_fixed_variant: str
+    secondary_fixed: str
+    on_secondary_fixed: str
+    secondary_fixed_dim: str
+    on_secondary_fixed_variant: str
+    tertiary_fixed: str
+    on_tertiary_fixed: str
+    tertiary_fixed_dim: str
+    on_tertiary_fixed_variant: str
+    surface_dim: str
+    surface_bright: str
+    surface_container_lowest: str
+    surface_container_low: str
+    surface_container: str
+    surface_container_high: str
+    surface_container_highest: str
+}

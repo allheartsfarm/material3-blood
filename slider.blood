@@ -1,0 +1,103 @@
+/// slider: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.slider
+
+pub const HANDLE_WIDTH: f32 = 4.0
+pub const HANDLE_PRESSED_WIDTH: f32 = 2.0
+pub const HANDLE_GAP: f32 = 6.0
+pub const TRACK_INSIDE_CORNER: f32 = 2.0
+pub const STOP_INDICATOR_SIZE: f32 = 4.0
+pub const VALUE_INDICATOR_BOTTOM_SPACE: f32 = 12.0
+pub const LABEL_AREA: f32 = 100.0
+pub const ROUND_THUMB_DIAMETER: f32 = 20.0
+/// enum slider::SliderSize
+pub enum SliderSize {
+    ExtraSmall
+    Small
+    Medium
+    Large
+    ExtraLarge
+}
+/// enum slider::SliderInteraction
+pub enum SliderInteraction {
+    TapAndSlide
+    TapOnly
+    SlideOnly
+    SlideThumb
+}
+/// enum slider::ThumbShape
+pub enum ThumbShape {
+    Handle
+    Round
+}
+/// enum slider::Thumb
+pub enum Thumb {
+    Start
+    End
+}
+/// struct slider::SliderMetrics
+pub struct SliderMetrics {
+    track_height: f32
+    handle_height: f32
+    track_corner: f32
+    icon_size: Option<f32>
+}
+/// struct slider::RangeValues
+pub struct RangeValues {
+    start: f32
+    r#end: f32
+}
+/// struct slider::Scale
+pub struct Scale {
+    min: f32
+    max: f32
+    step: Option<f32>
+}
+/// struct slider::Palette
+pub struct Palette {
+    active: ui.Color
+    inactive: ui.Color
+    handle: ui.Color
+    stop_on_active: ui.Color
+    stop_on_inactive: ui.Color
+}
+/// struct slider::Handle
+pub struct Handle {
+    along: f32
+    width: f32
+}
+/// struct slider::IconColors
+pub struct IconColors {
+    on_active: ui.Color
+    on_inactive: ui.Color
+}
+/// enum slider::Layout
+pub enum Layout {
+    Standard { _0: material3.slider.Handle }
+    Centered { _0: material3.slider.Handle }
+    Range { _0: material3.slider.Handle, _1: material3.slider.Handle }
+}
+/// fn span(&self) -> f32
+pub fn Scale.span(this: material3.slider.Scale) -> f32 {
+    return (this.max - this.min)
+}
+/// fn fraction(&self, value: f32) -> f32
+pub fn Scale.fraction(this: material3.slider.Scale, value_: f32) -> f32 {
+    let t_4: f32 = 0.0
+    let v_1: f32 = 0.0
+    let b_5: f32 = 0.0
+    let r_2 = material3.slider.Scale.span(this)
+    if (r_2 > 0.0) {
+        t_4 = (value_ - this.min)
+        let r_3 = material3.slider.Scale.span(this)
+        v_1 = std.f32.clamp((t_4 / r_3), 0.0, 1.0)
+    } else {
+        b_5 = 0.0
+        v_1 = b_5
+    }
+    return v_1
+}
+/// fn key_step(&self) -> f32
+pub fn Scale.key_step(this: material3.slider.Scale) -> f32 {
+    let r_1 = material3.slider.Scale.span(this)
+    return (this.step.clone() ?? (r_1 / 100.0))
+}

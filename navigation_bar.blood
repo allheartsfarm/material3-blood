@@ -1,0 +1,18 @@
+/// navigation_bar: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.navigation_bar
+
+pub const BAR_HEIGHT: f32 = 80.0
+pub const FLEXIBLE_BAR_HEIGHT: f32 = 64.0
+pub const ICON_SIZE: f32 = 24.0
+pub const INDICATOR_WIDTH: f32 = 56.0
+pub const INDICATOR_HEIGHT: f32 = 32.0
+pub const HORIZONTAL_INDICATOR_HEIGHT: f32 = 40.0
+pub const INDICATOR_LABEL_SPACE: f32 = 4.0
+pub const HORIZONTAL_EDGE_SPACE: f32 = 16.0
+pub const HORIZONTAL_ICON_LABEL_SPACE: f32 = 4.0
+/// enum navigation_bar::NavigationBarVariant
+pub enum NavigationBarVariant {
+    Baseline
+    Flexible
+    FlexibleHorizontal
+}

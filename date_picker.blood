@@ -1,0 +1,151 @@
+/// date_picker: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.date_picker
+
+pub const TOKENS_CONTAINER_WIDTH: f32 = 360.0
+pub const TOKENS_HEADER_HEIGHT: f32 = 120.0
+pub const TOKENS_RANGE_HEADER_HEIGHT: f32 = 128.0
+pub const TOKENS_DATE_CONTAINER_SIZE: f32 = 40.0
+pub const TOKENS_DATE_TODAY_OUTLINE_WIDTH: f32 = 1.0
+pub const TOKENS_RANGE_ACTIVE_INDICATOR_HEIGHT: f32 = 40.0
+pub const TOKENS_YEAR_CONTAINER_WIDTH: f32 = 72.0
+pub const TOKENS_YEAR_CONTAINER_HEIGHT: f32 = 36.0
+pub const TOKENS_CELL_SIZE: f32 = 48.0
+pub const TOKENS_MONTH_YEAR_HEIGHT: f32 = 56.0
+pub const TOKENS_HORIZONTAL_PADDING: f32 = 12.0
+pub const TOKENS_YEARS_VERTICAL_PADDING: f32 = 16.0
+pub const TOKENS_HEADER_START_PADDING: f32 = 24.0
+pub const TOKENS_HEADER_END_PADDING: f32 = 12.0
+pub const TOKENS_TITLE_TOP_PADDING: f32 = 16.0
+pub const TOKENS_HEADLINE_BOTTOM_PADDING: f32 = 12.0
+pub const TOKENS_ICON_SIZE: f32 = 24.0
+pub const TOKENS_ICON_BUTTON_SIZE: f32 = 48.0
+pub const TOKENS_INPUT_CONTAINER_WIDTH: f32 = 328.0
+pub const TOKENS_INPUT_HEADER_HEIGHT: f32 = 120.0
+pub const TOKENS_INPUT_FIELD_PADDING: f32 = 24.0
+pub const TOKENS_INPUT_FIELD_TOP_PADDING: f32 = 10.0
+pub const TOKENS_FIELD_HEIGHT: f32 = 56.0
+pub const TOKENS_FIELD_OUTLINE_WIDTH: f32 = 1.0
+pub const TOKENS_FIELD_FOCUS_OUTLINE_WIDTH: f32 = 3.0
+pub const TOKENS_FIELD_HORIZONTAL_PADDING: f32 = 16.0
+pub const TOKENS_BUTTONS_BOTTOM_PADDING: f32 = 8.0
+pub const TOKENS_BUTTONS_END_PADDING: f32 = 6.0
+pub const TOKENS_BUTTONS_SPACING: f32 = 8.0
+pub const TOKENS_BUTTONS_ROW_HEIGHT: f32 = 52.0
+/// enum date_picker::common::Glyph
+pub enum Glyph {
+    ChevronLeft
+    ChevronRight
+    DropDown
+    DropUp
+    Edit
+    Calendar
+    Keyboard
+    Clock
+}
+/// enum date_picker::common::DialogAction
+pub enum DialogAction {
+    Open
+    Confirmed
+    Dismissed
+}
+/// enum date_picker::date::Weekday
+pub enum Weekday {
+    Monday
+    Tuesday
+    Wednesday
+    Thursday
+    Friday
+    Saturday
+    Sunday
+}
+/// enum date_picker::date::DateOrder
+pub enum DateOrder {
+    YearMonthDay
+    MonthDayYear
+    DayMonthYear
+}
+/// enum date_picker::date::DateParseError
+pub enum DateParseError {
+    Pattern
+    YearRange
+    NotAllowed
+}
+/// enum date_picker::DisplayMode
+pub enum DisplayMode {
+    Picker
+    Input
+}
+/// struct date_picker::date::Date
+pub struct Date {
+    year: i32
+    month: u8
+    day: u8
+}
+/// struct date_picker::date::DateRange
+pub struct DateRange {
+    start: Option<material3.date_picker.Date>
+    r#end: Option<material3.date_picker.Date>
+}
+/// struct date_picker::date::DateFormat
+pub struct DateFormat {
+    order: material3.date_picker.DateOrder
+    separator: u32
+}
+/// struct date_picker::DatePickerStrings
+pub struct DatePickerStrings {
+    months: [str; 12]
+    months_short: [str; 12]
+    weekdays: [str; 7]
+    weekdays_narrow: [str; 7]
+    title_select_date: str
+    title_select_dates: str
+    title_enter_date: str
+    title_enter_dates: str
+    headline_no_date: str
+    start_date: str
+    end_date: str
+    date: str
+    today: str
+    previous_month: str
+    next_month: str
+    switch_to_year: str
+    switch_to_day: str
+    switch_to_input: str
+    switch_to_calendar: str
+    open_calendar: str
+    error_pattern: str
+    error_year_range: str
+    error_not_allowed: str
+    error_range: str
+    confirm: str
+    dismiss: str
+}
+/// enum date_picker::Value
+pub enum Value {
+    Single { _0: Option<material3.date_picker.Date> }
+    Range { _0: material3.date_picker.DateRange }
+}
+/// struct date_picker::State
+pub struct State {
+    displayed: Option<material3.date_picker.Date>
+    mode: Option<material3.date_picker.DisplayMode>
+    years_open: bool
+    scroll_to_year: bool
+    focus_request: Option<material3.date_picker.Date>
+    focused: Option<material3.date_picker.Date>
+    start_text: str
+    end_text: str
+    synced: Option<material3.date_picker.Value>
+}
+/// const fn year(self) -> i32
+pub fn Date.year(this: material3.date_picker.Date) -> i32 {
+    return this.year
+}
+/// const fn month(self) -> u8
+pub fn Date.month(this: material3.date_picker.Date) -> u8 {
+    return this.month
+}
+/// const fn day(self) -> u8
+pub fn Date.day(this: material3.date_picker.Date) -> u8 {
+    return this.day
+}

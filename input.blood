@@ -1,0 +1,47 @@
+/// input: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.input
+
+pub const CONTAINER_HEIGHT: f32 = 56.0
+pub const FILLED_INDICATOR_WIDTH: f32 = 1.0
+pub const FILLED_FOCUS_INDICATOR_WIDTH: f32 = 2.0
+pub const OUTLINE_WIDTH: f32 = 1.0
+pub const OUTLINE_FOCUS_WIDTH: f32 = 3.0
+pub const FILLED_DISABLED_CONTAINER_OPACITY: f32 = 0.04
+pub const OUTLINED_DISABLED_OUTLINE_OPACITY: f32 = 0.12
+pub const ICON_SIZE: f32 = 24.0
+pub const ICON_PADDING: f32 = 12.0
+pub const HORIZONTAL_PADDING: f32 = 16.0
+pub const NOTCH_PADDING: f32 = 4.0
+pub const SUPPORTING_TOP_PADDING: f32 = 4.0
+pub const PREFIX_SUFFIX_PADDING: f32 = 2.0
+/// enum input::InputVariant
+pub enum InputVariant {
+    Filled
+    Outlined
+}
+/// struct input::FieldState
+pub struct FieldState {
+    enabled: bool
+    error: bool
+    focused: bool
+    hovered: bool
+}
+/// struct input::FieldColors
+pub struct FieldColors {
+    container: ui.Color
+    indicator: ui.Color
+    indicator_width: f32
+    label: ui.Color
+    input: ui.Color
+    placeholder: ui.Color
+    affix: ui.Color
+    leading_icon: ui.Color
+    trailing_icon: ui.Color
+    supporting: ui.Color
+    caret: ui.Color
+}
+/// struct input::LabelGeometry
+pub struct LabelGeometry {
+    rest: ui.canvas.Pt
+    floated: ui.canvas.Pt
+}

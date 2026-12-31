@@ -1,0 +1,45 @@
+/// tooltip: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.tooltip
+
+pub const MAX_WIDTH: f32 = 320.0
+pub const MIN_WIDTH: f32 = 40.0
+pub const MIN_HEIGHT: f32 = 24.0
+pub const GAP: f32 = 4.0
+pub const RICH_HORIZONTAL_PADDING: f32 = 16.0
+pub const BASELINE_FROM_TOP: f32 = 16.0
+pub const HEIGHT_TO_SUBHEAD_FIRST_LINE: f32 = 28.0
+pub const HEIGHT_FROM_SUBHEAD_TO_TEXT_FIRST_LINE: f32 = 24.0
+pub const TEXT_BOTTOM_PADDING: f32 = 16.0
+pub const ACTION_LABEL_MIN_HEIGHT: f32 = 36.0
+pub const ACTION_LABEL_BOTTOM_PADDING: f32 = 8.0
+pub const ACTION_PADDING: f32 = 12.0
+/// enum tooltip::TooltipPosition
+pub enum TooltipPosition {
+    Top
+    Bottom
+    Left
+    Right
+    Auto
+}
+/// struct tooltip::MaterialTooltip
+pub struct MaterialTooltip {
+    text: str
+    position: material3.tooltip.TooltipPosition
+    max_width: f32
+    padding: ui.canvas.Pt
+    font_size: Option<f32>
+}
+/// struct tooltip::RichTooltipResponse
+pub struct RichTooltipResponse {
+    shown: bool
+    action_clicked: Option<u64>
+}
+/// struct tooltip::RichTooltip
+pub struct RichTooltip {
+    subhead: Option<str>
+    text: str
+    actions: Vec<str>
+    position: material3.tooltip.TooltipPosition
+    max_width: f32
+    persistent: bool
+}

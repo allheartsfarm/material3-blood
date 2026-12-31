@@ -1,0 +1,33 @@
+/// badge: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.badge
+
+pub const DOT_SIZE: f32 = 6.0
+pub const LARGE_SIZE: f32 = 16.0
+pub const HORIZONTAL_PADDING: f32 = 4.0
+pub const WITH_CONTENT_HORIZONTAL_OFFSET: f32 = 12.0
+pub const WITH_CONTENT_VERTICAL_OFFSET: f32 = 14.0
+pub const DOT_OFFSET: f32 = 6.0
+pub const DOT_DESCRIPTION: str = "New"
+/// enum badge::BadgeColor
+pub enum BadgeColor {
+    Primary
+    Error
+    Success
+    Warning
+    Neutral
+    Custom { _0: ui.Color, _1: ui.Color }
+}
+/// enum badge::BadgeSize
+pub enum BadgeSize {
+    Small
+    Regular
+    Large
+}
+/// enum badge::BadgePosition
+pub enum BadgePosition {
+    TopRight
+    TopLeft
+    BottomRight
+    BottomLeft
+    Custom { _0: ui.canvas.Pt }
+}

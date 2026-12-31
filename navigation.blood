@@ -1,0 +1,32 @@
+/// navigation: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.navigation
+
+pub const SCRIM_OPACITY: f32 = 0.32
+pub const BADGE_SMALL_SIZE: f32 = 6.0
+pub const BADGE_LARGE_SIZE: f32 = 16.0
+pub const BADGE_LARGE_PADDING: f32 = 4.0
+pub const BADGE_LARGE_HORIZONTAL_OFFSET: f32 = 12.0
+pub const BADGE_LARGE_VERTICAL_OFFSET: f32 = 14.0
+pub const BADGE_SMALL_OFFSET: f32 = 6.0
+/// enum navigation::NavigationBadge
+pub enum NavigationBadge {
+    Small
+    Large { _0: str }
+}
+/// enum navigation::RoveAxis
+pub enum RoveAxis {
+    Horizontal
+    Vertical
+}
+/// struct navigation::NavigationItem
+pub struct NavigationItem {
+    icon: str
+    selected_icon: Option<str>
+    label: str
+    enabled: bool
+    badge: Option<material3.navigation.NavigationBadge>
+}
+/// fn label(&self) -> &str
+pub fn NavigationItem.label(this: material3.navigation.NavigationItem) -> str {
+    return this.label.clone()
+}

@@ -1,0 +1,31 @@
+/// tabs: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.tabs
+
+pub const TAB_HEIGHT: f32 = 48.0
+pub const TAB_HEIGHT_WITH_ICON_AND_LABEL: f32 = 64.0
+pub const TAB_ICON_SIZE: f32 = 24.0
+pub const PRIMARY_INDICATOR_HEIGHT: f32 = 3.0
+pub const SECONDARY_INDICATOR_HEIGHT: f32 = 2.0
+pub const PRIMARY_INDICATOR_MIN_WIDTH: f32 = 24.0
+pub const TAB_HORIZONTAL_PADDING: f32 = 16.0
+pub const SCROLLABLE_MIN_TAB_WIDTH: f32 = 90.0
+pub const SCROLLABLE_EDGE_PADDING: f32 = 52.0
+pub const DIVIDER_HEIGHT: f32 = 1.0
+pub const ICON_LABEL_SPACE: f32 = 2.0
+/// enum tabs::Container
+pub enum Container {
+    Theme
+    Color { _0: ui.Color }
+    Transparent
+}
+/// enum tabs::TabVariant
+pub enum TabVariant {
+    Primary
+    Secondary
+}
+/// enum tabs::TabLayout
+pub enum TabLayout {
+    Fixed
+    Content
+    Scrollable
+}

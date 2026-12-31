@@ -1,0 +1,9 @@
+/// fonts: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.fonts
+
+/// enum fonts::SymbolStyle
+pub enum SymbolStyle {
+    Outlined
+    Rounded
+    Sharp
+}

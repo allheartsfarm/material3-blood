@@ -1,0 +1,48 @@
+/// fab: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.fab
+
+/// enum fab::FabVariant
+pub enum FabVariant {
+    Surface
+    Primary
+    Secondary
+    Tertiary
+    PrimaryContainer
+    SecondaryContainer
+    TertiaryContainer
+    Branded
+}
+/// enum fab::FabSize
+pub enum FabSize {
+    Small
+    Regular
+    Medium
+    Large
+    Extended
+}
+/// struct fab::FabMetrics
+pub struct FabMetrics {
+    size: f32
+    icon_size: f32
+    shape: material3.tokens.CornerSize
+}
+/// struct fab::ExtendedFabMetrics
+pub struct ExtendedFabMetrics {
+    height: f32
+    icon_size: f32
+    icon_label_space: f32
+    leading_space: f32
+    trailing_space: f32
+    shape: material3.tokens.CornerSize
+    label: material3.tokens.TypeRole
+}
+/// struct fab::SvgPath
+pub struct SvgPath {
+    path: str
+    fill: ui.Color
+}
+/// struct fab::SvgIcon
+pub struct SvgIcon {
+    paths: Vec<material3.fab.SvgPath>
+    viewbox_size: ui.canvas.Pt
+}

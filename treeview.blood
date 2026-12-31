@@ -1,0 +1,6 @@
+/// treeview: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.treeview
+
+pub const CHEVRON_SIZE: f32 = 24.0
+pub const ICON_SIZE: f32 = 24.0
+pub const GAP: f32 = 12.0

@@ -1,0 +1,49 @@
+/// iconbutton: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.iconbutton
+
+pub const MIN_TOUCH_TARGET: f32 = 48.0
+/// enum iconbutton::IconButtonVariant
+pub enum IconButtonVariant {
+    Standard
+    Filled
+    FilledTonal
+    Outlined
+}
+/// enum iconbutton::IconButtonSize
+pub enum IconButtonSize {
+    ExtraSmall
+    Small
+    Medium
+    Large
+    ExtraLarge
+    Custom { _0: f32 }
+}
+/// enum iconbutton::IconButtonWidth
+pub enum IconButtonWidth {
+    Narrow
+    Default
+    Wide
+}
+/// enum iconbutton::IconButtonShape
+pub enum IconButtonShape {
+    Round
+    Square
+}
+/// struct iconbutton::IconButtonMetrics
+pub struct IconButtonMetrics {
+    height: f32
+    icon_size: f32
+    narrow_space: f32
+    default_space: f32
+    wide_space: f32
+    outline_width: f32
+    square_shape: material3.tokens.CornerSize
+    pressed_shape: material3.tokens.CornerSize
+    selected_round_shape: material3.tokens.CornerSize
+}
+/// struct iconbutton::IconButtonColors
+pub struct IconButtonColors {
+    container: ui.Color
+    content: ui.Color
+    outline: ui.Color
+}

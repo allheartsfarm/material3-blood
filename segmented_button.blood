@@ -1,0 +1,23 @@
+/// segmented_button: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.segmented_button
+
+pub const SEGMENTED_BUTTON_HEIGHT: f32 = 40.0
+pub const SEGMENTED_BUTTON_OUTLINE_WIDTH: f32 = 1.0
+pub const SEGMENTED_BUTTON_ICON_SIZE: f32 = 18.0
+pub const ICON_SPACING: f32 = 8.0
+pub const CONTENT_PADDING: f32 = 12.0
+pub const MIN_SEGMENT_WIDTH: f32 = 58.0
+pub const DISABLED_OUTLINE_OPACITY: f32 = 0.12
+/// struct segmented_button::Segment
+pub struct Segment {
+    label: str
+    icon: Option<str>
+    enabled: bool
+    accessible_label: Option<str>
+}
+/// struct segmented_button::SegmentColors
+pub struct SegmentColors {
+    container: ui.Color
+    content: ui.Color
+    outline: ui.Color
+}

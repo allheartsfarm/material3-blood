@@ -1,0 +1,47 @@
+/// list: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.list
+
+pub const RENDERING_LEADING_SPACE: f32 = 16.0
+pub const RENDERING_TRAILING_SPACE: f32 = 16.0
+pub const RENDERING_BETWEEN_SPACE: f32 = 12.0
+pub const RENDERING_VERTICAL_SPACE: f32 = 10.0
+pub const RENDERING_MEDIA_VERTICAL_PADDING: f32 = 8.0
+pub const RENDERING_ICON_SIZE: f32 = 24.0
+pub const RENDERING_AVATAR_SIZE: f32 = 40.0
+pub const RENDERING_SEGMENTED_GAP: f32 = 2.0
+pub const RENDERING_TRAILING_WIDGET_WIDTH: f32 = 150.0
+pub const RENDERING_MIN_CONTENT_WIDTH: f32 = 200.0
+pub const RENDERING_MAX_CONTENT_WIDTH: f32 = 800.0
+pub const RENDERING_EXPAND_CONTAINER: f32 = 32.0
+/// enum list::types::ListTileStyle
+pub enum ListTileStyle {
+    List
+    Drawer
+}
+/// enum list::types::ListTileTitleAlignment
+pub enum ListTileTitleAlignment {
+    ThreeLine
+    TitleHeight
+    Top
+    Center
+    Bottom
+}
+/// struct list::rendering::ItemColors
+pub struct ItemColors {
+    container: ui.Color
+    label: ui.Color
+    supporting: ui.Color
+    icon: ui.Color
+}
+/// struct list::types::VisualDensity
+pub struct VisualDensity {
+    horizontal: f32
+    vertical: f32
+}
+/// struct list::rendering::ItemStyles
+pub struct ItemStyles {
+    overline: material3.tokens.TypeStyle
+    primary: material3.tokens.TypeStyle
+    secondary: material3.tokens.TypeStyle
+    trailing: material3.tokens.TypeStyle
+}

@@ -1,0 +1,7 @@
+/// svg_emoji: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.svg_emoji
+
+/// struct svg_emoji::SvgCollection
+pub struct SvgCollection {
+    icons: Vec<material3.fab.SvgIcon>
+}

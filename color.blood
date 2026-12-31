@@ -1,0 +1,530 @@
+/// color: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.color
+
+/// enum color::dynamic_color::TonePolarity
+pub enum TonePolarity {
+    Darker
+    Lighter
+    Nearer
+    Farther
+    RelativeDarker
+    RelativeLighter
+}
+/// enum color::dynamic_color::DeltaConstraint
+pub enum DeltaConstraint {
+    Exact
+    Nearer
+    Farther
+}
+/// enum color::dynamic_color::DynamicColor
+pub enum DynamicColor {
+    PrimaryPaletteKeyColor
+    SecondaryPaletteKeyColor
+    TertiaryPaletteKeyColor
+    NeutralPaletteKeyColor
+    NeutralVariantPaletteKeyColor
+    ErrorPaletteKeyColor
+    Background
+    OnBackground
+    Surface
+    SurfaceDim
+    SurfaceBright
+    SurfaceContainerLowest
+    SurfaceContainerLow
+    SurfaceContainer
+    SurfaceContainerHigh
+    SurfaceContainerHighest
+    OnSurface
+    SurfaceVariant
+    OnSurfaceVariant
+    InverseSurface
+    InverseOnSurface
+    Outline
+    OutlineVariant
+    Shadow
+    Scrim
+    SurfaceTint
+    Primary
+    PrimaryDim
+    OnPrimary
+    PrimaryContainer
+    OnPrimaryContainer
+    InversePrimary
+    Secondary
+    SecondaryDim
+    OnSecondary
+    SecondaryContainer
+    OnSecondaryContainer
+    Tertiary
+    TertiaryDim
+    OnTertiary
+    TertiaryContainer
+    OnTertiaryContainer
+    Error
+    ErrorDim
+    OnError
+    ErrorContainer
+    OnErrorContainer
+    PrimaryFixed
+    PrimaryFixedDim
+    OnPrimaryFixed
+    OnPrimaryFixedVariant
+    SecondaryFixed
+    SecondaryFixedDim
+    OnSecondaryFixed
+    OnSecondaryFixedVariant
+    TertiaryFixed
+    TertiaryFixedDim
+    OnTertiaryFixed
+    OnTertiaryFixedVariant
+}
+/// enum color::scheme::Variant
+pub enum Variant {
+    Monochrome
+    Neutral
+    TonalSpot
+    Vibrant
+    Expressive
+    Fidelity
+    Content
+    Rainbow
+    FruitSalad
+}
+/// enum color::scheme::SpecVersion
+pub enum SpecVersion {
+    Spec2021
+    Spec2025
+}
+/// enum color::scheme::PaletteRole
+pub enum PaletteRole {
+    Primary
+    Secondary
+    Tertiary
+    Neutral
+    NeutralVariant
+    Error
+}
+/// struct color::cam16::ViewingConditions
+pub struct ViewingConditions {
+    n: f64
+    aw: f64
+    nbb: f64
+    ncb: f64
+    c: f64
+    nc: f64
+    rgb_d: [f64; 3]
+    fl: f64
+    fl_root: f64
+    z: f64
+}
+/// struct color::cam16::Cam16
+pub struct Cam16 {
+    hue: f64
+    chroma: f64
+    j: f64
+    q: f64
+    m: f64
+    s: f64
+    jstar: f64
+    astar: f64
+    bstar: f64
+}
+/// struct color::dynamic_color::ContrastCurve
+pub struct ContrastCurve {
+    low: f64
+    normal: f64
+    medium: f64
+    high: f64
+}
+/// struct color::dynamic_color::ToneDeltaPair
+pub struct ToneDeltaPair {
+    role_a: material3.color.DynamicColor
+    role_b: material3.color.DynamicColor
+    delta: f64
+    polarity: material3.color.TonePolarity
+    stay_together: bool
+    constraint: material3.color.DeltaConstraint
+}
+/// struct color::hct::Hct
+pub struct Hct {
+    hue: f64
+    chroma: f64
+    tone: f64
+    argb: u32
+}
+/// struct color::ColorGroup
+pub struct ColorGroup {
+    color: ui.Color
+    on_color: ui.Color
+    color_container: ui.Color
+    on_color_container: ui.Color
+}
+/// struct color::CustomColorGroup
+pub struct CustomColorGroup {
+    name: str
+    value: ui.Color
+    light: material3.color.ColorGroup
+    dark: material3.color.ColorGroup
+}
+/// struct color::scheme::ColorSpec
+pub struct ColorSpec {
+    palette: material3.color.PaletteRole
+    is_background: bool
+    chroma_multiplier: f64
+    background: Option<material3.color.DynamicColor>
+    second_background: Option<material3.color.DynamicColor>
+    contrast_curve: Option<material3.color.ContrastCurve>
+    tone_delta_pair: Option<material3.color.ToneDeltaPair>
+}
+/// struct color::tonal_palette::TonalPalette
+pub struct TonalPalette {
+    hue: f64
+    chroma: f64
+    key_color: material3.color.Hct
+}
+/// struct color::scheme::palettes::Palettes
+pub struct Palettes {
+    primary: material3.color.TonalPalette
+    secondary: material3.color.TonalPalette
+    tertiary: material3.color.TonalPalette
+    neutral: material3.color.TonalPalette
+    neutral_variant: material3.color.TonalPalette
+    error: material3.color.TonalPalette
+}
+/// struct color::scheme::DynamicScheme
+pub struct DynamicScheme {
+    source: material3.color.Hct
+    variant: material3.color.Variant
+    is_dark: bool
+    contrast_level: f64
+    spec_version: material3.color.SpecVersion
+    palettes: material3.color.Palettes
+}
+/// fn ratio_of_tones(tone_a: f64, tone_b: f64) -> f64
+pub fn contrast_ratio_of_tones(tone_a: f64, tone_b: f64) -> f64 {
+    let r_1 = material3.color.utils_clamp_double(0.0, 100.0, tone_a)
+    let a = r_1
+    let r_2 = material3.color.utils_clamp_double(0.0, 100.0, tone_b)
+    let b = r_2
+    let r_3 = material3.color.utils_y_from_lstar(a)
+    let r_4 = material3.color.utils_y_from_lstar(b)
+    let r_5 = material3.color.contrast_ratio_of_ys(r_3, r_4)
+    return r_5
+}
+/// fn ratio_of_ys(y1: f64, y2: f64) -> f64
+pub fn contrast_ratio_of_ys(y1: f64, y2: f64) -> f64 {
+    let v_1: f64 = 0.0
+    let b_2: f64 = 0.0
+    let v_4: f64 = 0.0
+    let b_5: f64 = 0.0
+    if (y1 > y2) {
+        v_1 = y1
+    } else {
+        b_2 = y2
+        v_1 = b_2
+    }
+    let lighter = v_1
+    if (lighter == y2) {
+        v_4 = y1
+    } else {
+        b_5 = y2
+        v_4 = b_5
+    }
+    let darker = v_4
+    return ((lighter + 5.0) / (darker + 5.0))
+}
+/// fn get(&self, contrast_level: f64) -> f64
+pub fn ContrastCurve.get(this: material3.color.ContrastCurve, contrast_level: f64) -> f64 {
+    let v_1: f64 = 0.0
+    let v_2: f64 = 0.0
+    let v_4: f64 = 0.0
+    let v_6: f64 = 0.0
+    let b_8: f64 = 0.0
+    if (contrast_level <= (- 1.0)) {
+        v_1 = this.low
+    } else {
+        if (contrast_level < 0.0) {
+            let r_3 = material3.color.utils_lerp(this.low, this.normal, (contrast_level + 1.0))
+            v_2 = r_3
+        } else {
+            if (contrast_level < 0.5) {
+                let r_5 = material3.color.utils_lerp(this.normal, this.medium, (contrast_level / 0.5))
+                v_4 = r_5
+            } else {
+                if (contrast_level < 1.0) {
+                    let r_7 = material3.color.utils_lerp(this.medium, this.high, ((contrast_level - 0.5) / 0.5))
+                    v_6 = r_7
+                } else {
+                    b_8 = this.high
+                    v_6 = b_8
+                }
+                v_4 = v_6
+            }
+            v_2 = v_4
+        }
+        v_1 = v_2
+    }
+    return v_1
+}
+/// fn tone_prefers_light_foreground(tone: f64) -> bool
+pub fn dynamic_color_tone_prefers_light_foreground(tone: f64) -> bool {
+    let r_1 = material3.color.utils_js_round(tone)
+    return (r_1 < 60.0)
+}
+/// fn tone_allows_light_foreground(tone: f64) -> bool
+pub fn dynamic_color_tone_allows_light_foreground(tone: f64) -> bool {
+    let r_1 = material3.color.utils_js_round(tone)
+    return (r_1 <= 49.0)
+}
+/// fn enable_light_foreground(tone: f64) -> f64
+pub fn dynamic_color_enable_light_foreground(tone: f64) -> f64 {
+    let v_1: f64 = 0.0
+    let b_5: f64 = 0.0
+    let r_2 = material3.color.dynamic_color_tone_prefers_light_foreground(tone)
+    let t_4 = r_2
+    if t_4 {
+        let r_3 = material3.color.dynamic_color_tone_allows_light_foreground(tone)
+        t_4 = !r_3
+    }
+    if t_4 {
+        v_1 = 49.0
+    } else {
+        b_5 = tone
+        v_1 = b_5
+    }
+    return v_1
+}
+/// fn hue(&self) -> f64
+pub fn Hct.hue(this: material3.color.Hct) -> f64 {
+    return this.hue
+}
+/// fn chroma(&self) -> f64
+pub fn Hct.chroma(this: material3.color.Hct) -> f64 {
+    return this.chroma
+}
+/// fn tone(&self) -> f64
+pub fn Hct.tone(this: material3.color.Hct) -> f64 {
+    return this.tone
+}
+/// fn to_argb(&self) -> u32
+pub fn Hct.to_argb(this: material3.color.Hct) -> u32 {
+    return this.argb
+}
+/// fn is_blue(hue: f64) -> bool
+pub fn Hct.is_blue(hue: f64) -> bool {
+    return (hue >= 250.0 && hue < 270.0)
+}
+/// fn is_yellow(hue: f64) -> bool
+pub fn Hct.is_yellow(hue: f64) -> bool {
+    return (hue >= 105.0 && hue < 125.0)
+}
+/// fn is_cyan(hue: f64) -> bool
+pub fn Hct.is_cyan(hue: f64) -> bool {
+    return (hue >= 170.0 && hue < 207.0)
+}
+/// fn intercept(source: f64, mid: f64, target: f64) -> f64
+pub fn hct_solver_intercept(source: f64, mid: f64, target: f64) -> f64 {
+    return ((mid - source) / (target - source))
+}
+/// fn is_bounded(x: f64) -> bool
+pub fn hct_solver_is_bounded(x: f64) -> bool {
+    return (x >= 0.0 && x <= 100.0)
+}
+/// fn critical_plane_below(x: f64) -> i32
+pub fn hct_solver_critical_plane_below(x: f64) -> i32 {
+    return std.f64.floor((x - 0.5)).to_i32()
+}
+/// fn critical_plane_above(x: f64) -> i32
+pub fn hct_solver_critical_plane_above(x: f64) -> i32 {
+    return std.f64.ceil((x - 0.5)).to_i32()
+}
+/// fn source(&self) -> Hct
+pub fn DynamicScheme.source(this: material3.color.DynamicScheme) -> material3.color.Hct {
+    return this.source.clone()
+}
+/// fn variant(&self) -> Variant
+pub fn DynamicScheme.variant(this: material3.color.DynamicScheme) -> material3.color.Variant {
+    return this.variant.clone()
+}
+/// fn is_dark(&self) -> bool
+pub fn DynamicScheme.is_dark(this: material3.color.DynamicScheme) -> bool {
+    return this.is_dark
+}
+/// fn contrast_level(&self) -> f64
+pub fn DynamicScheme.contrast_level(this: material3.color.DynamicScheme) -> f64 {
+    return this.contrast_level
+}
+/// fn spec_version(&self) -> SpecVersion
+pub fn DynamicScheme.spec_version(this: material3.color.DynamicScheme) -> material3.color.SpecVersion {
+    return this.spec_version.clone()
+}
+/// fn primary_palette(&self) -> TonalPalette
+pub fn DynamicScheme.primary_palette(this: material3.color.DynamicScheme) -> material3.color.TonalPalette {
+    return this.palettes.clone().primary.clone()
+}
+/// fn secondary_palette(&self) -> TonalPalette
+pub fn DynamicScheme.secondary_palette(this: material3.color.DynamicScheme) -> material3.color.TonalPalette {
+    return this.palettes.clone().secondary.clone()
+}
+/// fn tertiary_palette(&self) -> TonalPalette
+pub fn DynamicScheme.tertiary_palette(this: material3.color.DynamicScheme) -> material3.color.TonalPalette {
+    return this.palettes.clone().tertiary.clone()
+}
+/// fn neutral_palette(&self) -> TonalPalette
+pub fn DynamicScheme.neutral_palette(this: material3.color.DynamicScheme) -> material3.color.TonalPalette {
+    return this.palettes.clone().neutral.clone()
+}
+/// fn neutral_variant_palette(&self) -> TonalPalette
+pub fn DynamicScheme.neutral_variant_palette(this: material3.color.DynamicScheme) -> material3.color.TonalPalette {
+    return this.palettes.clone().neutral_variant.clone()
+}
+/// fn error_palette(&self) -> TonalPalette
+pub fn DynamicScheme.error_palette(this: material3.color.DynamicScheme) -> material3.color.TonalPalette {
+    return this.palettes.clone().error.clone()
+}
+/// fn avoid_mid_tones(tone: f64) -> f64
+pub fn scheme_avoid_mid_tones(tone: f64) -> f64 {
+    let v_1: f64 = 0.0
+    let b_3: f64 = 0.0
+    if (tone >= 57.0) {
+        let r_2 = material3.color.utils_clamp_double(65.0, 100.0, tone)
+        v_1 = r_2
+    } else {
+        let r_4 = material3.color.utils_clamp_double(0.0, 49.0, tone)
+        b_3 = r_4
+        v_1 = b_3
+    }
+    return v_1
+}
+/// fn dl(s: &DynamicScheme, dark: f64, light: f64) -> f64
+pub fn scheme_spec_2021_dl(s: material3.color.DynamicScheme, dark: f64, light: f64) -> f64 {
+    let v_1: f64 = 0.0
+    let b_2: f64 = 0.0
+    if s.is_dark {
+        v_1 = dark
+    } else {
+        b_2 = light
+        v_1 = b_2
+    }
+    return v_1
+}
+/// fn dl(s: &DynamicScheme, dark: f64, light: f64) -> f64
+pub fn scheme_spec_2025_dl(s: material3.color.DynamicScheme, dark: f64, light: f64) -> f64 {
+    let v_1: f64 = 0.0
+    let b_2: f64 = 0.0
+    if s.is_dark {
+        v_1 = dark
+    } else {
+        b_2 = light
+        v_1 = b_2
+    }
+    return v_1
+}
+/// fn hue(&self) -> f64
+pub fn TonalPalette.hue(this: material3.color.TonalPalette) -> f64 {
+    return this.hue
+}
+/// fn chroma(&self) -> f64
+pub fn TonalPalette.chroma(this: material3.color.TonalPalette) -> f64 {
+    return this.chroma
+}
+/// fn key_color(&self) -> Hct
+pub fn TonalPalette.key_color(this: material3.color.TonalPalette) -> material3.color.Hct {
+    return this.key_color.clone()
+}
+/// fn js_round(x: f64) -> f64
+pub fn utils_js_round(x: f64) -> f64 {
+    return std.f64.floor((x + 0.5))
+}
+/// fn signum(x: f64) -> f64
+pub fn utils_signum(x: f64) -> f64 {
+    let v_1: f64 = 0.0
+    let v_2: f64 = 0.0
+    let b_3: f64 = 0.0
+    if (x < 0.0) {
+        v_1 = (- 1.0)
+    } else {
+        if (x == 0.0) {
+            v_2 = 0.0
+        } else {
+            b_3 = 1.0
+            v_2 = b_3
+        }
+        v_1 = v_2
+    }
+    return v_1
+}
+/// fn lerp(start: f64, stop: f64, amount: f64) -> f64
+pub fn utils_lerp(start: f64, stop: f64, amount: f64) -> f64 {
+    return (((1.0 - amount) * start) + (amount * stop))
+}
+/// fn clamp_double(min: f64, max: f64, input: f64) -> f64
+pub fn utils_clamp_double(min_: f64, max_: f64, input: f64) -> f64 {
+    let v_1: f64 = 0.0
+    let v_2: f64 = 0.0
+    let b_3: f64 = 0.0
+    if (input < min_) {
+        v_1 = min_
+    } else {
+        if (input > max_) {
+            v_2 = max_
+        } else {
+            b_3 = input
+            v_2 = b_3
+        }
+        v_1 = v_2
+    }
+    return v_1
+}
+/// fn sanitize_degrees_double(degrees: f64) -> f64
+pub fn utils_sanitize_degrees_double(degrees: f64) -> f64 {
+    let v_1: f64 = 0.0
+    let b_2: f64 = 0.0
+    let d = (degrees % 360.0)
+    if (d < 0.0) {
+        v_1 = (d + 360.0)
+    } else {
+        b_2 = d
+        v_1 = b_2
+    }
+    return v_1
+}
+/// fn rotation_direction(from: f64, to: f64) -> f64
+pub fn utils_rotation_direction(r#from: f64, to: f64) -> f64 {
+    let v_2: f64 = 0.0
+    let b_3: f64 = 0.0
+    let r_1 = material3.color.utils_sanitize_degrees_double((to - r#from))
+    let increasing = r_1
+    if (increasing <= 180.0) {
+        v_2 = 1.0
+    } else {
+        b_3 = (- 1.0)
+        v_2 = b_3
+    }
+    return v_2
+}
+/// fn difference_degrees(a: f64, b: f64) -> f64
+pub fn utils_difference_degrees(a: f64, b: f64) -> f64 {
+    return (180.0 - std.f64.abs((std.f64.abs((a - b)) - 180.0)))
+}
+/// fn y_from_lstar(lstar: f64) -> f64
+pub fn utils_y_from_lstar(lstar: f64) -> f64 {
+    let t_2 = 100.0
+    let r_1 = material3.color.utils_lab_invf(((lstar + 16.0) / 116.0))
+    return (t_2 * r_1)
+}
+/// fn lab_invf(ft: f64) -> f64
+pub fn utils_lab_invf(ft: f64) -> f64 {
+    let v_1: f64 = 0.0
+    let b_2: f64 = 0.0
+    let E: f64 = (216.0 / 24389.0)
+    let KAPPA: f64 = (24389.0 / 27.0)
+    let ft3 = ((ft * ft) * ft)
+    if (ft3 > E) {
+        v_1 = ft3
+    } else {
+        b_2 = (((116.0 * ft) - 16.0) / KAPPA)
+        v_1 = b_2
+    }
+    return v_1
+}

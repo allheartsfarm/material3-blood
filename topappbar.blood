@@ -1,0 +1,34 @@
+/// topappbar: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.topappbar
+
+pub const COLLAPSED_HEIGHT: f32 = 64.0
+pub const HORIZONTAL_PADDING: f32 = 4.0
+pub const TITLE_INSET: f32 = 16.0
+/// enum topappbar::TopAppBarVariant
+pub enum TopAppBarVariant {
+    Regular
+    Medium
+    Large
+    CenterAligned
+    MediumFlexible
+    LargeFlexible
+}
+/// enum topappbar::TopAppBarScrollBehavior
+pub enum TopAppBarScrollBehavior {
+    Pinned
+    EnterAlways
+    ExitUntilCollapsed
+}
+/// enum topappbar::Anchor
+pub enum Anchor {
+    Start { _0: f32 }
+    End { _0: f32 }
+    Center { _0: f32 }
+}
+/// struct topappbar::Metrics
+pub struct Metrics {
+    height: f32
+    title: material3.tokens.TypeRole
+    subtitle: Option<material3.tokens.TypeRole>
+    bottom_padding: Option<f32>
+}

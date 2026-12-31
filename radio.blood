@@ -1,0 +1,19 @@
+/// radio: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.radio
+
+pub const ICON_SIZE: f32 = 20.0
+pub const RING_WIDTH: f32 = 2.0
+pub const DOT_SIZE: f32 = 12.0
+pub const STATE_LAYER_SIZE: f32 = 40.0
+pub const DOT_ANIMATION_SECONDS: f32 = 0.1
+pub const LIST_ONE_LINE_HEIGHT: f32 = 56.0
+pub const LIST_TWO_LINE_HEIGHT: f32 = 72.0
+pub const LIST_EDGE_SPACE: f32 = 16.0
+pub const LIST_BETWEEN_SPACE: f32 = 12.0
+pub const LIST_SELECTED_DISABLED_CONTAINER_OPACITY: f32 = 0.38
+pub const DENSE_REDUCTION: f32 = 8.0
+/// enum radio::ListTileControlAffinity
+pub enum ListTileControlAffinity {
+    Leading
+    Trailing
+}

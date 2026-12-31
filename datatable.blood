@@ -1,0 +1,41 @@
+/// datatable: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.datatable
+
+pub const RENDERING_NARROW_THRESHOLD: f32 = 400.0
+pub const RENDERING_COMPACT_THRESHOLD: f32 = 500.0
+/// enum datatable::types::ColumnWidth
+pub enum ColumnWidth {
+    Fixed { _0: f32 }
+    Flex { _0: f32 }
+}
+/// enum datatable::types::SortDirection
+pub enum SortDirection {
+    Ascending
+    Descending
+}
+/// enum datatable::types::CompactMode
+pub enum CompactMode {
+    Auto
+    ForceNarrow
+    ForceCompact
+    ForceWide
+}
+/// enum datatable::types::VAlign
+pub enum VAlign {
+    Top
+    Center
+    Bottom
+}
+/// enum datatable::types::HAlign
+pub enum HAlign {
+    Left
+    Center
+    Right
+}
+/// enum datatable::types::RowAction
+pub enum RowAction {
+    Edit { _0: u64 }
+    Delete { _0: u64 }
+    Save { _0: u64 }
+    Cancel { _0: u64 }
+}

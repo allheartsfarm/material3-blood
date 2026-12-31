@@ -1,0 +1,7 @@
+/// bottom_app_bar: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.bottom_app_bar
+
+pub const BOTTOM_APP_BAR_HEIGHT: f32 = 80.0
+pub const PADDING: f32 = 4.0
+pub const FAB_END_PADDING: f32 = 12.0
+pub const FAB_TOP_PADDING: f32 = 8.0

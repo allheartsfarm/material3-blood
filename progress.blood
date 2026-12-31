@@ -1,0 +1,64 @@
+/// progress: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.progress
+
+pub const LINEAR_HEIGHT: f32 = 4.0
+pub const LINEAR_LARGE_HEIGHT: f32 = 10.0
+pub const LINEAR_WIDTH: f32 = 240.0
+pub const CIRCULAR_SIZE: f32 = 40.0
+pub const CIRCULAR_LARGE_SIZE: f32 = 48.0
+pub const THICKNESS: f32 = 4.0
+pub const TRACK_GAP: f32 = 4.0
+pub const STOP_SIZE: f32 = 4.0
+pub const STOP_MAX_OFFSET: f32 = 6.0
+pub const LINEAR_WAVE_AMPLITUDE: f32 = 3.0
+pub const LINEAR_WAVELENGTH: f32 = 40.0
+pub const LINEAR_INDETERMINATE_WAVELENGTH: f32 = 20.0
+pub const CIRCULAR_WAVE_AMPLITUDE: f32 = 1.6
+pub const CIRCULAR_WAVELENGTH: f32 = 15.0
+pub const LINEAR_CYCLE_MS: f64 = 1750.0
+pub const CIRCULAR_CYCLE_MS: f64 = 6000.0
+pub const CIRCULAR_ROTATION_DELAY_MS: f32 = 1500.0
+pub const CIRCULAR_ROTATION_DURATION_MS: f32 = 300.0
+pub const CIRCULAR_GLOBAL_ROTATION: f32 = 1080.0
+pub const CIRCULAR_MIN_PROGRESS: f32 = 0.1
+pub const CIRCULAR_MAX_PROGRESS: f32 = 0.87
+pub const AMPLITUDE_ANIMATION_SECONDS: f32 = 0.5
+/// enum progress::ProgressVariant
+pub enum ProgressVariant {
+    Linear
+    Circular
+}
+/// struct progress::MaterialProgress
+pub struct MaterialProgress {
+    variant: material3.progress.ProgressVariant
+    value: f32
+    max: f32
+    buffer: Option<f32>
+    indeterminate: bool
+    four_color_enabled: bool
+    size: Option<ui.canvas.Pt>
+    active_color: Option<ui.Color>
+    track_color: Option<ui.Color>
+    buffer_color: Option<ui.Color>
+    border_radius: Option<f32>
+    stroke_width: Option<f32>
+    track_gap: Option<f32>
+    stop_indicator_radius: Option<f32>
+    stop_indicator_color: Option<ui.Color>
+    wavy: bool
+    large: bool
+    amplitude: Option<f32>
+    wavelength: Option<f32>
+    label: Option<str>
+}
+/// struct progress::Colors
+pub struct Colors {
+    active: ui.Color
+    track: ui.Color
+    buffer: ui.Color
+    stop: ui.Color
+}
+/// fn fraction(&self) -> f32
+pub fn MaterialProgress.fraction(this: material3.progress.MaterialProgress) -> f32 {
+    return std.f32.clamp((this.value / this.max), 0.0, 1.0)
+}

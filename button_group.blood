@@ -1,0 +1,13 @@
+/// button_group: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.button_group
+
+pub const STANDARD_GAP: f32 = 12.0
+pub const CONNECTED_GAP: f32 = 2.0
+pub const PRESSED_GROWTH: f32 = 0.15
+pub const CONNECTED_INNER_CORNER: f32 = 8.0
+pub const CONNECTED_PRESSED_INNER_CORNER: f32 = 4.0
+/// enum button_group::GroupKind
+pub enum GroupKind {
+    Standard
+    Connected
+}

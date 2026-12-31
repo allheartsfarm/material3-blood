@@ -1,0 +1,16 @@
+/// scrim: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.scrim
+
+pub const SCRIM_OPACITY: f32 = 0.32
+/// struct scrim::TransitionState
+pub struct TransitionState {
+    shown: bool
+    start_time: f64
+    r#from: f32
+}
+/// struct scrim::FocusReturn
+pub struct FocusReturn {
+    was_open: bool
+    previous: Option<ui.Id>
+    pending: Option<ui.Id>
+}

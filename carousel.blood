@@ -1,0 +1,142 @@
+/// carousel: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.carousel
+
+pub const KEYLINES_ANCHOR_SIZE: f32 = 10.0
+pub const KEYLINES_MEDIUM_LARGE_ITEM_DIFF_THRESHOLD: f32 = 0.85
+pub const KEYLINES_MEDIUM_ITEM_FLEX_PERCENTAGE: f32 = 0.1
+pub const MIN_SMALL_ITEM_WIDTH: f32 = 40.0
+pub const MAX_SMALL_ITEM_WIDTH: f32 = 56.0
+pub const ITEM_SPACING: f32 = 0.0
+pub const MIN_FLING_VELOCITY: f32 = 400.0
+pub const WHEEL_SETTLE_SECONDS: f64 = 0.15
+/// enum carousel::keylines::CarouselAlignment
+pub enum CarouselAlignment {
+    Start
+    Center
+}
+/// enum carousel::CarouselStrategy
+pub enum CarouselStrategy {
+    MultiBrowse { _0: f32 }
+    Uncontained { _0: f32 }
+    Hero { _0: Option<f32>, _1: bool }
+    FullScreen
+}
+/// struct carousel::keylines::Keyline
+pub struct Keyline {
+    size: f32
+    offset: f32
+    unadjusted_offset: f32
+    is_focal: bool
+    is_anchor: bool
+    is_pivot: bool
+    cutoff: f32
+}
+/// struct carousel::keylines::KeylineList
+pub struct KeylineList {
+    keylines: Vec<material3.carousel.Keyline>
+}
+/// struct carousel::keylines::Arrangement
+pub struct Arrangement {
+    priority: u32
+    small_size: f32
+    small_count: u64
+    medium_size: f32
+    medium_count: u64
+    large_size: f32
+    large_count: u64
+}
+/// struct carousel::CarouselMetrics
+pub struct CarouselMetrics {
+    viewport_width: f32
+    item_spacing: f32
+    item_count: u64
+    min_small_item_width: f32
+    max_small_item_width: f32
+}
+/// struct carousel::SnapAnimation
+pub struct SnapAnimation {
+    target: f32
+    start_time: f64
+    x0: f32
+    v0: f32
+}
+/// struct carousel::CarouselState
+pub struct CarouselState {
+    animation: Option<material3.carousel.SnapAnimation>
+    drag_start_index: u64
+    focused: Option<u64>
+    last_wheel_time: Option<f64>
+}
+/// struct carousel::strategy::Strategy
+pub struct Strategy {
+    default_keylines: material3.carousel.KeylineList
+    start_steps: Vec<material3.carousel.KeylineList>
+    end_steps: Vec<material3.carousel.KeylineList>
+    available_space: f32
+    item_spacing: f32
+    start_shift_distance: f32
+    end_shift_distance: f32
+    start_shift_points: Vec<f32>
+    end_shift_points: Vec<f32>
+}
+/// fn lerp(start: f32, stop: f32, fraction: f32) -> f32
+pub fn keylines_lerp(start: f32, stop: f32, fraction: f32) -> f32 {
+    return (((1.0 - fraction) * start) + (fraction * stop))
+}
+/// fn coerce_in(value: f32, lo: f32, hi: f32) -> f32
+pub fn keylines_coerce_in(value_: f32, lo: f32, hi: f32) -> f32 {
+    let v_1: f32 = 0.0
+    let v_2: f32 = 0.0
+    let b_3: f32 = 0.0
+    if (value_ < lo) {
+        v_1 = lo
+    } else {
+        if (value_ > hi) {
+            v_2 = hi
+        } else {
+            b_3 = value_
+            v_2 = b_3
+        }
+        v_1 = v_2
+    }
+    return v_1
+}
+/// fn into_vec(self) -> Vec<Keyline>
+pub fn KeylineList.into_vec(this: material3.carousel.KeylineList) -> Vec<material3.carousel.Keyline> {
+    return this.keylines.clone()
+}
+/// fn is_empty(&self) -> bool
+pub fn KeylineList.is_empty(this: material3.carousel.KeylineList) -> bool {
+    return this.keylines.clone().is_empty()
+}
+/// fn item_count(&self) -> usize
+pub fn Arrangement.item_count(this: material3.carousel.Arrangement) -> u64 {
+    return ((this.large_count + this.medium_count) + this.small_count)
+}
+/// fn floor_count(value: f32) -> usize
+pub fn keylines_floor_count(value_: f32) -> u64 {
+    return std.f32.floor(value_).to_u64()
+}
+/// fn ceil_count(value: f32) -> usize
+pub fn keylines_ceil_count(value_: f32) -> u64 {
+    return std.f32.ceil(value_).to_u64()
+}
+/// fn lerp_range( output_min: f32, output_max: f32, input_min: f32, input_max: f32, value: f32, ) -> f32
+pub fn strategy_lerp_range(output_min: f32, output_max: f32, input_min: f32, input_max: f32, value_: f32) -> f32 {
+    let v_1: f32 = 0.0
+    let v_2: f32 = 0.0
+    let b_3: f32 = 0.0
+    if (value_ <= input_min) {
+        v_1 = output_min
+    } else {
+        if (value_ >= input_max) {
+            v_2 = output_max
+        } else {
+            let r_4 = material3.carousel.keylines_lerp(output_min, output_max, ((value_ - input_min) / (input_max - input_min)))
+            b_3 = r_4
+            v_2 = b_3
+        }
+        v_1 = v_2
+    }
+    return v_1
+}

@@ -1,0 +1,41 @@
+/// bottom_sheet: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.bottom_sheet
+
+pub const SHEET_MAX_WIDTH: f32 = 640.0
+pub const SHEET_PEEK_HEIGHT: f32 = 56.0
+pub const DRAG_HANDLE_WIDTH: f32 = 32.0
+pub const DRAG_HANDLE_HEIGHT: f32 = 4.0
+pub const DRAG_HANDLE_VERTICAL_PADDING: f32 = 22.0
+pub const POSITIONAL_THRESHOLD: f32 = 56.0
+pub const VELOCITY_THRESHOLD: f32 = 125.0
+/// enum bottom_sheet::BottomSheetKind
+pub enum BottomSheetKind {
+    Standard
+    Modal
+}
+/// enum bottom_sheet::SheetCloseReason
+pub enum SheetCloseReason {
+    Escape
+    Scrim
+    Dragged
+    DragHandle
+    Content
+}
+/// struct bottom_sheet::SpringMotion
+pub struct SpringMotion {
+    target: f32
+    start_time: f64
+    x0: f32
+    v0: f32
+}
+/// struct bottom_sheet::SheetState
+pub struct SheetState {
+    height: f32
+    expanded: bool
+    motion: material3.bottom_sheet.SpringMotion
+    drag: Option<f32>
+}
+/// fn target(&self) -> f32
+pub fn SpringMotion.target(this: material3.bottom_sheet.SpringMotion) -> f32 {
+    return this.target
+}

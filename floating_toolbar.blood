@@ -1,0 +1,18 @@
+/// floating_toolbar: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.floating_toolbar
+
+pub const FLOATING_TOOLBAR_SIZE: f32 = 64.0
+pub const CONTENT_PADDING: f32 = 8.0
+pub const ITEM_GAP: f32 = 4.0
+pub const FAB_GAP: f32 = 8.0
+pub const SCREEN_OFFSET: f32 = 16.0
+/// enum floating_toolbar::FloatingToolbarOrientation
+pub enum FloatingToolbarOrientation {
+    Horizontal
+    Vertical
+}
+/// enum floating_toolbar::FloatingToolbarStyle
+pub enum FloatingToolbarStyle {
+    Standard
+    Vibrant
+}

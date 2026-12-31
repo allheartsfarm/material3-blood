@@ -1,0 +1,36 @@
+/// timeline: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.timeline
+
+pub const DOT_SIZE: f32 = 12.0
+pub const CONNECTOR_WIDTH: f32 = 2.0
+pub const CONTENT_PADDING: f32 = 32.0
+pub const MIN_ITEM_SPACING: f32 = 24.0
+pub const OPPOSITE_CONTENT_WIDTH: f32 = 80.0
+/// enum timeline::TimelinePosition
+pub enum TimelinePosition {
+    Left
+    Right
+    Alternate
+    AlternateReverse
+}
+/// enum timeline::Side
+pub enum Side {
+    Left
+    Right
+}
+/// enum timeline::TimelineDotVariant
+pub enum TimelineDotVariant {
+    Filled
+    Outlined
+}
+/// enum timeline::TimelineDotColor
+pub enum TimelineDotColor {
+    Grey
+    Inherit
+    Primary
+    Secondary
+    Error
+    Info
+    Success
+    Warning
+}

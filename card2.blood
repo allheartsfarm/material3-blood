@@ -1,0 +1,17 @@
+/// card2: written from its BPMN by the Blood library writer. Edit the model, not this file.
+namespace material3.card2
+
+pub const CHECK_ICON_SIZE: f32 = 24.0
+pub const CHECK_ICON_MARGIN: f32 = 8.0
+pub const SELECTED_OVERLAY_OPACITY: f32 = 0.16
+pub const OUTLINE_WIDTH: f32 = 1.0
+pub const DISABLED_CONTAINER_OPACITY: f32 = 0.38
+pub const DISABLED_OUTLINE_OPACITY: f32 = 0.12
+pub const SECTION_PADDING: f32 = 16.0
+pub const ACTIONS_PADDING: f32 = 8.0
+/// enum card2::Card2Variant
+pub enum Card2Variant {
+    Elevated
+    Filled
+    Outlined
+}
